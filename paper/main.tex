@@ -203,7 +203,7 @@ We could not run Syft, Trivy, cdxgen, cve-bin-tool or EMBA. The machine this wor
 
 \emph{Data.} \nImages{} official OpenWrt images (releases 23.05.5, 24.10.8 and 25.12.6; targets ath79, ramips, filogic, x86-64 and bcm2711), each with the CycloneDX SBOM OpenWrt publishes for its target.
 
-\emph{Ground truth.} The published build recipe (target defaults plus each device's packages), closed over dependencies. It is independent of our rules.
+\emph{Ground truth.} The published build recipe (target defaults plus device packages), closed over dependencies.
 
 \emph{Scope, not defects.} \nMissing{} of \nInstalled{} installed packages are not in the SBOM: up to \missMax\% of one image, including \nKmods{} kernel modules and \nBlobs{} firmware packages. The recipe attributes all of them to the device's package list and none to the target defaults. The SBOM is therefore complete \emph{for its stated scope}, the target. The real finding is that no published file describes the image a user flashes. The \nPhantom{} phantoms are packages that the device recipe removes.
 
@@ -213,7 +213,7 @@ We could not run Syft, Trivy, cdxgen, cve-bin-tool or EMBA. The machine this wor
 \item dropbear bundles libtomcrypt and libtommath, and no SBOM lists them. This cross-BOM finding holds on all \nImages{} images. Constant tables reveal the libraries even in 25.12, where the package data no longer lists their licence files.
 \end{itemize}
 
-\emph{Quality gaps.} No image's SBOM has a supplier, hashes, a subject or a dependency graph. \nNoId{} components have no CPE or PURL, and \nLicNonSPDX{} licence entries are not SPDX. We have prepared a report with reproduction steps for the OpenWrt developers.
+\emph{Quality gaps.} No image's SBOM has a supplier, hashes, a subject or a dependency graph. \nNoId{} components have no CPE or PURL, and \nLicNonSPDX{} licence entries are not SPDX. We reported the three points, with reproduction steps, to the OpenWrt developers' mailing list on 7~December~2026 (\url{https://lists.openwrt.org/pipermail/openwrt-devel/2026-December/045320.html}).
 
 \textbf{RQ3: Is crypto evidence better than keyword scanning?} We labelled every (algorithm, file) pair that either method reported, for the eight deprecated primitives keyword search can name. The labels cover \cbAllImgs{} images from four targets and three releases. One image was used for rule development; the other three were labelled after the rules were frozen (\cbHoN{} held-out true pairs).
 
@@ -235,7 +235,6 @@ Our misses are gaps in rule coverage on targets we had not seen: 3DES in DES ker
   \begin{itemize}
   \item \tool{} finds \aiRpiModels{} model containers (IMX500 \texttt{.rpk}, Hailo \texttt{.hef}), and their embedded checksums verify.
   \item \aiRpiLicReview{} YOLO-family models are declared MIT, while upstream YOLO is AGPL or GPL (needs review).
-  \item One package mixes models for two accelerator generations without declaring which runtime each needs.
   \end{itemize}
 \end{itemize}
 
@@ -254,8 +253,6 @@ Our misses are gaps in rule coverage on targets we had not seen: 3DES in DES ker
 \end{table}
 
 \section{Discussion and Limitations}
-\textbf{What a judge can check.} Every number comes from a script in the repository, and the harness proves the core claim in one command.
-
 \textbf{Limitations.}
 \begin{itemize}
 \item Third-party tools were not run (see RQ1).
@@ -266,15 +263,10 @@ Our misses are gaps in rule coverage on targets we had not seen: 3DES in DES ker
 \item OpenWrt is one vendor, but it is the base of many commercial router firmwares, and the checks are driven by formats, not by OpenWrt.
 \end{itemize}
 
-\textbf{Impact.}
-\begin{itemize}
-\item Manufacturers can gate releases on \tool{}; a per-image SBOM fixes the largest gap found here.
-\item Auditors get findings that name the file and hash.
-\item Buyers and regulators get a check that does not trust the device to describe itself.
-\end{itemize}
+\textbf{Impact.} Manufacturers can gate releases on \tool{} (a per-image SBOM fixes the largest gap found here); auditors get findings that name the file and hash; buyers and regulators get a check that does not trust the device to describe itself.
 
 \section{Conclusion}
-A BOM verified against the device's own database is verified against a witness that an attacker, or the faulty build, can control. With the publisher's signatures as the anchor, \tool{} keeps its verdicts when the database lies or is gone. It applies the same evidence-first checking to crypto and to models in shipping edge-AI firmware. The code, rules, labels and pipeline stage are open source (MIT).
+A BOM checked against the device's own database is checked against a witness that an attacker or a faulty build controls. Anchored in the publisher's signatures, \tool{} keeps its verdicts when that database lies or is gone, and applies the same evidence-first checks to crypto and to models in shipping edge-AI firmware. Code, rules, labels and the pipeline stage are open source (MIT).
 
 \bibliographystyle{ACM-Reference-Format}
 \begin{thebibliography}{99}
@@ -308,6 +300,8 @@ A BOM verified against the device's own database is verified against a witness t
 \noindent\textbf{``The AI-BOM evaluation is synthetic.''} RQ4 uses shipping firmware and vendor packages. The carved models match the published files by hash.
 
 \noindent\textbf{``Does it fit the SafeIoT pipeline?''} \texttt{pipeline/} mirrors the four stages. The harness ends in \texttt{PASS} with a tamper proof, and the SARIF output feeds code scanning.
+
+\noindent\textbf{``What does it add over other verifiers?''} (1) It names the lying database record (\texttt{SBOM-DEVICE-\allowbreak DB-CONFLICT}) instead of only bypassing it, and it detects 1-byte patches on opkg images, which carry no file digests. (2) CBOM detection is measured against manual labels on four images, not checked for self-consistency. (3) AI-BOM claims are tested on models carved from shipping firmware and matched to the published files by hash, not by file presence. (4) It covers apk-based OpenWrt 25.12 and the full SBOM-quality layer (schema, NTIA elements, SPDX licences, identifiers, dependency graph). (5) Its real-data study separates out-of-scope omissions from true defects, using the vendor's own build recipes as the ground truth.
 
 \section{Reproducing the Results}
 From the repository root (the full list is in \texttt{REPRODUCE.md}):

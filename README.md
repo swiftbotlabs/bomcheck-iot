@@ -181,6 +181,18 @@ As a gate in a firmware repository's workflow (full file: [`ci/github-action.yml
 A sample SARIF file is [`pipeline/4_analysis_output/bomcheck-iot/report.sarif`](pipeline/4_analysis_output/bomcheck-iot/report.sarif).
 Each finding class is a SARIF rule, and the verification level is a rule property.
 
+## What it adds over database-reconciling verifiers
+
+1. It names the lying database record (`SBOM-DEVICE-DB-CONFLICT`) instead of only bypassing it, and it detects 1-byte
+   patches on opkg images, which carry no file digests.
+2. CBOM detection is measured against manual labels on four images, not checked for self-consistency.
+3. AI-BOM claims are tested on models carved from shipping firmware and matched to the published files by hash, not
+   by file presence.
+4. It covers apk-based OpenWrt 25.12 and the full SBOM-quality layer (schema, NTIA elements, SPDX licences,
+   identifiers, dependency graph).
+5. Its real-data study separates out-of-scope omissions from true defects, using the vendor's own build recipes as
+   the ground truth.
+
 ## Evaluation and reproducibility
 
 Every number in the paper comes from the scripts below. The step-by-step commands are in [REPRODUCE.md](REPRODUCE.md).
@@ -195,6 +207,10 @@ Every number in the paper comes from the scripts below. The step-by-step command
 
 Tests: `python3 -m pytest tests`. They include positive and negative controls for signature checks, carving and
 tampering.
+
+The vendor-SBOM gaps (wrong backport versions, undeclared libtomcrypt/libtommath in dropbear, target-scope SBOMs)
+were reported to the OpenWrt developers on 2026-12-07:
+https://lists.openwrt.org/pipermail/openwrt-devel/2026-December/045320.html
 
 ## Limitations
 
