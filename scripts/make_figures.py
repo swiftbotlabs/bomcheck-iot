@@ -192,3 +192,65 @@ with open(f"{OUT}/numbers.tex", "a") as f:
         f.write(f"\\newcommand{{\\{k}}}{{{v:,}}}\n".replace(",", "{,}"))
 with open(f"{OUT}/numbers.tex", "a") as f:
     f.write(f"\\newcommand{{\\hardFlagTotal}}{{{sum(v.get('flagged_unverifiable', 0) for v in hard.values())}}}\n")
+
+# Adversarial benchmark (held-out images; rules frozen before the run), CBOM labels on 4 images, edge-AI study
+def _load(p):
+    return json.load(open(p)) if os.path.exists(p) else None
+ADV = _load(f"{R}/adv_heldout.json")
+ADVT = _load(f"{R}/adv_tuning.json")
+M = {}
+if ADV:
+    TL = [("db", "device DB"), ("pkgdb-diff", "DB diff"), ("ref", "ref"), ("ref+sibling", "ref+sib")]
+    A = [r"\setlength{\tabcolsep}{2.2pt}\begin{tabular}{@{}lr" + "c" * len(TL) + "@{}}", r"\toprule",
+         r"DB state & $n$ & " + " & ".join(t[1] for t in TL) + r" \\", r"\midrule"]
+    for st in ["honest", "colluding", "stripped", "unaware", "all"]:
+        n = ADV["cells"][f"{st}|db"]["n"]
+        cells = []
+        for t, _ in TL:
+            c = ADV["cells"][f"{st}|{t}"]
+            cells.append(f"{c['recall']:.2f} ({c['precision']:.2f})")
+        if st == "all":
+            A.append(r"\midrule")
+        A.append(f"{st} & {n} & " + " & ".join(cells) + r" \\")
+    A += [r"\bottomrule", r"\end{tabular}"]
+    open(f"{OUT}/adv_table.tex", "w").write("\n".join(A) + "\n")
+    M["advN"] = ADV["rows"]
+    M["advImages"] = len(ADV["images"])
+    for st in ["honest", "colluding", "stripped", "unaware", "all"]:
+        for t, k in (("db", "Db"), ("ref", "Ref"), ("ref+sibling", "Sib"), ("pkgdb-diff", "Diff")):
+            c = ADV["cells"][f"{st}|{t}"]
+            M[f"adv{st.capitalize()}{k}R"] = f"{c['recall']:.2f}"
+            M[f"adv{st.capitalize()}{k}P"] = f"{c['precision']:.2f}"
+            M[f"adv{st.capitalize()}{k}TP"] = c["tp"]
+            M[f"adv{st.capitalize()}N"] = c["n"]
+        lo, hi = ADV["cells"][f"{st}|ref"]["recall_ci"]
+        M[f"adv{st.capitalize()}RefCI"] = f"{lo:.2f}--{hi:.2f}"
+    for t, k in (("db", "Db"), ("ref", "Ref"), ("ref+sibling", "Sib"), ("pkgdb-diff", "Diff")):
+        M[f"advClean{k}"] = ADV["clean"][t]["total"]
+        M[f"advClean{k}Auto"] = ADV["clean"][t].get("automated", ADV["clean"][t]["total"])
+if ADVT:
+    M["advTuneN"] = ADVT["rows"]
+    M["advTuneImages"] = len(ADVT["images"])
+    M["advTuneRefR"] = f"{ADVT['cells']['all|ref']['recall']:.2f}"
+    M["advTuneSibR"] = f"{ADVT['cells']['all|ref+sibling']['recall']:.2f}"
+CA = _load(f"{R}/cbom_all.json")
+if CA:
+    for key, nm in (("pooled_heldout", "Ho"), ("pooled_all", "All")):
+        b, g = CA[key]["bomcheck"], CA[key]["crypto-grep"]
+        M[f"cb{nm}P"], M[f"cb{nm}R"] = f"{b['precision']:.2f}", f"{b['recall']:.2f}"
+        M[f"grep{nm}P"], M[f"grep{nm}R"] = f"{g['precision']:.2f}", f"{g['recall']:.2f}"
+        M[f"cb{nm}N"] = b["tp"] + b["fn"]
+        M[f"cb{nm}FP"] = b["fp"]
+        M[f"cb{nm}Imgs"] = len(CA[key]["images"])
+EA = _load(f"{R}/edgeai.json")
+if EA:
+    pe, box, rpi = EA["sources"][:3]
+    M["aiPeModels"] = pe["comparison"]["found"]
+    M["aiPeMatch"] = sum(1 for m in EA["official_mww_models"] if m["sha256"] in {x["sha256"] for x in pe["models"]})
+    M["aiBoxModels"] = box["comparison"]["found"]
+    M["aiRpiModels"] = rpi["comparison"]["found"]
+    M["aiRpiLicReview"] = len(rpi["comparison"].get("license_needs_review", []))
+with open(f"{OUT}/numbers.tex", "a") as f:
+    for k, v in M.items():
+        f.write(f"\\newcommand{{\\{k}}}{{{v}}}\n")
+print(json.dumps(M, indent=1))

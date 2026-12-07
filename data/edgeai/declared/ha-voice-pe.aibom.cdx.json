@@ -1,0 +1,418 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.6",
+ "serialNumber": "urn:uuid:b34eb106-60a3-4baf-bb3f-5d534bf8fa2d",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-12-07T06:42:41Z",
+  "tools": {
+   "components": [
+    {
+     "type": "application",
+     "name": "edgeai_study.py"
+    }
+   ]
+  },
+  "component": {
+   "type": "firmware",
+   "name": "Nabu Casa.Home Assistant Voice PE",
+   "version": "26.9.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "557651452f49f335bc38e7dbed793547e535ee920b660fcbe860a2e3f1d1a842"
+    }
+   ]
+  },
+  "properties": [
+   {
+    "name": "bomcheck:declared_from",
+    "value": "device YAML (dev branch) + official micro-wake-word model manifests"
+   }
+  ]
+ },
+ "components": [
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "model/okay_nabu",
+   "name": "okay_nabu.tflite",
+   "version": "okay_nabu_20241226.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d89128c4d16a72de429119fb2254ce46649553c2a24f5dd840175c80d7b9d094"
+    }
+   ],
+   "properties": [
+    {
+     "name": "bomcheck:format",
+     "value": "tflite"
+    },
+    {
+     "name": "mww:id",
+     "value": "okay_nabu"
+    },
+    {
+     "name": "mww:yaml_pin",
+     "value": "okay_nabu_20241226.3 (kahrendt/microWakeWord release)"
+    },
+    {
+     "name": "mww:wake_word",
+     "value": "Okay Nabu"
+    },
+    {
+     "name": "mww:author",
+     "value": "Kevin Ahrendt"
+    },
+    {
+     "name": "mww:manifest_version",
+     "value": "2"
+    },
+    {
+     "name": "mww:trained_languages",
+     "value": "en,nl,fr,de,it,es,sv"
+    },
+    {
+     "name": "mww:probability_cutoff",
+     "value": "0.85"
+    },
+    {
+     "name": "mww:sliding_window_size",
+     "value": "5"
+    },
+    {
+     "name": "mww:feature_step_size",
+     "value": "10"
+    },
+    {
+     "name": "mww:tensor_arena_size",
+     "value": "37000"
+    },
+    {
+     "name": "mww:minimum_esphome_version",
+     "value": "2024.7.0"
+    }
+   ],
+   "supplier": {
+    "name": "Kevin Ahrendt"
+   },
+   "modelCard": {
+    "modelParameters": {
+     "task": "wake-word detection"
+    }
+   }
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "model/hey_jarvis",
+   "name": "hey_jarvis.tflite",
+   "version": "v2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77"
+    }
+   ],
+   "properties": [
+    {
+     "name": "bomcheck:format",
+     "value": "tflite"
+    },
+    {
+     "name": "mww:id",
+     "value": "hey_jarvis"
+    },
+    {
+     "name": "mww:yaml_pin",
+     "value": "v2 (esphome/micro-wake-word-models main)"
+    },
+    {
+     "name": "mww:wake_word",
+     "value": "Hey Jarvis"
+    },
+    {
+     "name": "mww:author",
+     "value": "Kevin Ahrendt"
+    },
+    {
+     "name": "mww:manifest_version",
+     "value": "2"
+    },
+    {
+     "name": "mww:trained_languages",
+     "value": "en"
+    },
+    {
+     "name": "mww:probability_cutoff",
+     "value": "0.97"
+    },
+    {
+     "name": "mww:sliding_window_size",
+     "value": "5"
+    },
+    {
+     "name": "mww:feature_step_size",
+     "value": "10"
+    },
+    {
+     "name": "mww:tensor_arena_size",
+     "value": "22860"
+    },
+    {
+     "name": "mww:minimum_esphome_version",
+     "value": "2024.7.0"
+    }
+   ],
+   "supplier": {
+    "name": "Kevin Ahrendt"
+   },
+   "modelCard": {
+    "modelParameters": {
+     "task": "wake-word detection"
+    }
+   }
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "model/hey_mycroft",
+   "name": "hey_mycroft.tflite",
+   "version": "v2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571"
+    }
+   ],
+   "properties": [
+    {
+     "name": "bomcheck:format",
+     "value": "tflite"
+    },
+    {
+     "name": "mww:id",
+     "value": "hey_mycroft"
+    },
+    {
+     "name": "mww:yaml_pin",
+     "value": "v2 (esphome/micro-wake-word-models main)"
+    },
+    {
+     "name": "mww:wake_word",
+     "value": "Hey Mycroft"
+    },
+    {
+     "name": "mww:author",
+     "value": "Kevin Ahrendt"
+    },
+    {
+     "name": "mww:manifest_version",
+     "value": "2"
+    },
+    {
+     "name": "mww:trained_languages",
+     "value": "en"
+    },
+    {
+     "name": "mww:probability_cutoff",
+     "value": "0.95"
+    },
+    {
+     "name": "mww:sliding_window_size",
+     "value": "5"
+    },
+    {
+     "name": "mww:feature_step_size",
+     "value": "10"
+    },
+    {
+     "name": "mww:tensor_arena_size",
+     "value": "23628"
+    },
+    {
+     "name": "mww:minimum_esphome_version",
+     "value": "2024.7.0"
+    }
+   ],
+   "supplier": {
+    "name": "Kevin Ahrendt"
+   },
+   "modelCard": {
+    "modelParameters": {
+     "task": "wake-word detection"
+    }
+   }
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "model/stop",
+   "name": "stop.tflite",
+   "version": "stop",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b5a18c4ad681a89950dfade31011e1631bdcb333e93c84519a1a63ff4f071146"
+    }
+   ],
+   "properties": [
+    {
+     "name": "bomcheck:format",
+     "value": "tflite"
+    },
+    {
+     "name": "mww:id",
+     "value": "stop"
+    },
+    {
+     "name": "mww:yaml_pin",
+     "value": "stop (kahrendt/microWakeWord release), internal"
+    },
+    {
+     "name": "mww:wake_word",
+     "value": "Stop"
+    },
+    {
+     "name": "mww:author",
+     "value": "Kevin Ahrendt"
+    },
+    {
+     "name": "mww:manifest_version",
+     "value": "2"
+    },
+    {
+     "name": "mww:trained_languages",
+     "value": "en"
+    },
+    {
+     "name": "mww:probability_cutoff",
+     "value": "0.5"
+    },
+    {
+     "name": "mww:sliding_window_size",
+     "value": "5"
+    },
+    {
+     "name": "mww:feature_step_size",
+     "value": "10"
+    },
+    {
+     "name": "mww:tensor_arena_size",
+     "value": "21000"
+    },
+    {
+     "name": "mww:minimum_esphome_version",
+     "value": "2024.7.0"
+    }
+   ],
+   "supplier": {
+    "name": "Kevin Ahrendt"
+   },
+   "modelCard": {
+    "modelParameters": {
+     "task": "stop-word detection"
+    }
+   }
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "model/vad",
+   "name": "vad.tflite",
+   "version": "v2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f"
+    }
+   ],
+   "properties": [
+    {
+     "name": "bomcheck:format",
+     "value": "tflite"
+    },
+    {
+     "name": "mww:id",
+     "value": "vad"
+    },
+    {
+     "name": "mww:yaml_pin",
+     "value": "v2 (esphome/micro-wake-word-models main)"
+    },
+    {
+     "name": "mww:wake_word",
+     "value": "vad"
+    },
+    {
+     "name": "mww:author",
+     "value": "Kevin Ahrendt"
+    },
+    {
+     "name": "mww:manifest_version",
+     "value": "2"
+    },
+    {
+     "name": "mww:trained_languages",
+     "value": "en"
+    },
+    {
+     "name": "mww:probability_cutoff",
+     "value": "0.5"
+    },
+    {
+     "name": "mww:sliding_window_size",
+     "value": "5"
+    },
+    {
+     "name": "mww:feature_step_size",
+     "value": "10"
+    },
+    {
+     "name": "mww:tensor_arena_size",
+     "value": "16772"
+    },
+    {
+     "name": "mww:minimum_esphome_version",
+     "value": "2024.7.0"
+    }
+   ],
+   "supplier": {
+    "name": "Kevin Ahrendt"
+   },
+   "modelCard": {
+    "modelParameters": {
+     "task": "voice activity detection"
+    }
+   }
+  }
+ ],
+ "dependencies": [
+  {
+   "ref": "model/okay_nabu",
+   "dependsOn": [
+    "ai-runtime/tensorflow-lite"
+   ]
+  },
+  {
+   "ref": "model/hey_jarvis",
+   "dependsOn": [
+    "ai-runtime/tensorflow-lite"
+   ]
+  },
+  {
+   "ref": "model/hey_mycroft",
+   "dependsOn": [
+    "ai-runtime/tensorflow-lite"
+   ]
+  },
+  {
+   "ref": "model/stop",
+   "dependsOn": [
+    "ai-runtime/tensorflow-lite"
+   ]
+  },
+  {
+   "ref": "model/vad",
+   "dependsOn": [
+    "ai-runtime/tensorflow-lite"
+   ]
+  }
+ ]
+}

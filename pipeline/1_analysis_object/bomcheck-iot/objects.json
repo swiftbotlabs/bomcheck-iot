@@ -1,0 +1,12 @@
+{
+  "_doc": "Analysis objects of the bomcheck-iot harness. Official OpenWrt 24.10.8 files; each SHA-256 is the one in the release's signed targets/ath79/generic/sha256sums. Downloaded by fetch.sh, never committed.",
+  "base": "https://downloads.openwrt.org/releases/24.10.8/targets/ath79/generic",
+  "objects": [
+    {"role": "image", "file": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v2-squashfs-sysupgrade.bin",
+     "sha256": "6a1d16dd3cb7c6457edf873e39e724e8dd1ba4ca670b843d37b0d42b31902919", "size": 7012677},
+    {"role": "sibling", "file": "openwrt-24.10.8-ath79-generic-glinet_gl-ar300m16-squashfs-sysupgrade.bin",
+     "sha256": "77c9ab59b139f8c7efc80bb5c44a62695c9101a823803ea94f28c4527a25f050", "size": 6684995},
+    {"role": "sbom", "file": "openwrt-24.10.8-ath79-generic.bom.cdx.json",
+     "sha256": "26439502a4aebd6be62a0913c1d3a679a1acc547cbd51b3d8b596dd8d562808d", "size": 18649}
+  ]
+}

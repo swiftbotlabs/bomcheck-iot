@@ -24,7 +24,8 @@ RUNTIMES = {
     "hailort": re.compile(r"libhailort\.so"),
 }
 FORMAT_RUNTIME = {"onnx": ["onnxruntime", "openvino"], "tflite": ["tensorflow-lite", "edgetpu"],
-                  "gguf": ["ggml", "llama.cpp"], "rknn": ["rknn-runtime"], "ncnn": ["ncnn"], "safetensors": []}
+                  "gguf": ["ggml", "llama.cpp"], "rknn": ["rknn-runtime"], "ncnn": ["ncnn"], "safetensors": [],
+                  "hailo-hef": ["hailort"]}
 # minimum onnxruntime release that implements a default-domain opset (ORT compatibility table)
 ORT_OPSET = {7: "0.1", 8: "0.2", 9: "0.3", 10: "1.0", 11: "1.1", 12: "1.3", 13: "1.6", 14: "1.8", 15: "1.9", 16: "1.11",
              17: "1.12", 18: "1.14", 19: "1.16", 20: "1.17", 21: "1.18", 22: "1.20", 23: "1.22", 24: "1.23"}
@@ -115,6 +116,13 @@ def tflite_meta(b: bytes) -> dict:
         mv = re.search(rb"(\d+\.\d+\.\d+)\x00", b[max(0, idx - 4096):idx + 4096])
     if mv:
         m["min_runtime_version"] = mv.group(1).decode()
+    try:   # the flatbuffer parser reads the metadata buffer itself; the string search above can pick the converter's
+        from . import carve   # version from CONVERSION_METADATA (2.15.1 instead of 2.6.0 on the ESPHome wake-word models)
+        exact = carve.parse_tflite(b).get("min_runtime_version")
+        if exact:
+            m["min_runtime_version"] = exact
+    except Exception:  # noqa: BLE001  (malformed model: keep the heuristic value)
+        pass
     m["edgetpu"] = b"edgetpu-custom-op" in b
     return m
 

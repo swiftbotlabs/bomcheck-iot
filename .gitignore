@@ -5,12 +5,11 @@ __pycache__/
 build/
 dist/
 work/
-results/
+results/*
+!results/*.json
 out/
 data/openwrt/
 data/nvd/
 data/ai/
 !data/labels/
-paper/*.aux
-paper/*.log
-paper/*.out
+.pipeline-work/

@@ -1,0 +1,85 @@
+{
+ "_doc": "Findings the harness requires on OpenWrt 24.10.8 TP-Link Archer C7 v2 checked against openwrt-24.10.8-ath79-generic.bom.cdx.json with --reference auto --sibling (GL-AR300M16).",
+ "expected": [
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "ath10k-board-qca988x",
+   "why": "device package not in the per-target SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "ath10k-firmware-qca988x-ct",
+   "why": "device package not in the per-target SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-MISMATCH",
+   "subject": "kmod-ath",
+   "why": "backported Wi-Fi stack declared at the kernel version"
+  },
+  {
+   "cls": "SBOM-VERSION-MISMATCH",
+   "subject": "kmod-ath9k",
+   "why": "backported Wi-Fi stack declared at the kernel version"
+  },
+  {
+   "cls": "SBOM-VERSION-MISMATCH",
+   "subject": "kmod-ath9k-common",
+   "why": "backported Wi-Fi stack declared at the kernel version"
+  },
+  {
+   "cls": "SBOM-VERSION-MISMATCH",
+   "subject": "kmod-cfg80211",
+   "why": "backported Wi-Fi stack declared at the kernel version"
+  },
+  {
+   "cls": "SBOM-VERSION-MISMATCH",
+   "subject": "kmod-mac80211",
+   "why": "backported Wi-Fi stack declared at the kernel version"
+  },
+  {
+   "cls": "XBOM-CRYPTO-LIB-UNDECLARED",
+   "subject": "libtomcrypt",
+   "why": "crypto library vendored in the SSH server"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-ath10k-ct",
+   "why": "device package not in the per-target SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-hwmon-core",
+   "why": "device package not in the per-target SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-nls-base",
+   "why": "device package not in the per-target SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-phy-ath79-usb",
+   "why": "device package not in the per-target SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-usb-core",
+   "why": "device package not in the per-target SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-usb-ehci",
+   "why": "device package not in the per-target SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-usb-ledtrig-usbport",
+   "why": "device package not in the per-target SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-usb2",
+   "why": "device package not in the per-target SBOM"
+  }
+ ]
+}

@@ -28,7 +28,7 @@ def ntia(sbom_path, root=None, ev=None):
 def pkgdb_diff(sbom_path, root, ev):
     b = bommod.load(sbom_path)
     dec = {c.name: c.version for c in b.components if c.ctype not in ("cryptographic-asset", "machine-learning-model")}
-    inst = {p.name: p.version for p in ev.packages.values()}
+    inst = {p.canonical: p.version for p in ev.packages.values()}   # ABI suffixes removed, as in the SBOMs
     F = []
     for n in sorted(set(inst) - set(dec)):
         F.append(Finding("SBOM-MISSING-COMPONENT", n, "in package DB, not in SBOM"))

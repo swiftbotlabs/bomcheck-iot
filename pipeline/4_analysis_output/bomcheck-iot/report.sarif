@@ -1,0 +1,8090 @@
+{
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "bomcheck-iot",
+     "version": "0.1.0",
+     "rules": [
+      {
+       "id": "SBOM-MISSING-COMPONENT",
+       "name": "SbomMissingComponent",
+       "shortDescription": {
+        "text": "Installed component missing from SBOM"
+       },
+       "properties": {
+        "bom": "SBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       }
+      },
+      {
+       "id": "SBOM-PHANTOM-COMPONENT",
+       "name": "SbomPhantomComponent",
+       "shortDescription": {
+        "text": "Declared component not present in firmware"
+       },
+       "properties": {
+        "bom": "SBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       }
+      },
+      {
+       "id": "SBOM-VERSION-MISMATCH",
+       "name": "SbomVersionMismatch",
+       "shortDescription": {
+        "text": "Declared version differs from installed version"
+       },
+       "properties": {
+        "bom": "SBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       }
+      },
+      {
+       "id": "SBOM-VERSION-INCOMPLETE",
+       "name": "SbomVersionIncomplete",
+       "shortDescription": {
+        "text": "Declared version omits the package revision"
+       },
+       "properties": {
+        "bom": "SBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       }
+      },
+      {
+       "id": "SBOM-UNDECLARED-DEPENDENCY",
+       "name": "SbomUndeclaredDependency",
+       "shortDescription": {
+        "text": "Bundled or linked dependency not declared"
+       },
+       "properties": {
+        "bom": "SBOM",
+        "verification": "needs-review"
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       }
+      },
+      {
+       "id": "SBOM-NO-DEPENDENCY-GRAPH",
+       "name": "SbomNoDependencyGraph",
+       "shortDescription": {
+        "text": "SBOM has no dependency relationships"
+       },
+       "properties": {
+        "bom": "SBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       }
+      },
+      {
+       "id": "SBOM-BINARY-VERSION-CONFLICT",
+       "name": "SbomBinaryVersionConflict",
+       "shortDescription": {
+        "text": "Version found in binary differs from declared version"
+       },
+       "properties": {
+        "bom": "SBOM",
+        "verification": "needs-review"
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       }
+      },
+      {
+       "id": "SBOM-UNOWNED-FILE",
+       "name": "SbomUnownedFile",
+       "shortDescription": {
+        "text": "Executable not owned by any declared/installed package"
+       },
+       "properties": {
+        "bom": "SBOM",
+        "verification": "needs-review"
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       }
+      },
+      {
+       "id": "SBOM-INTEGRITY",
+       "name": "SbomIntegrity",
+       "shortDescription": {
+        "text": "File content differs from package checksum / publisher package"
+       },
+       "properties": {
+        "bom": "SBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       }
+      },
+      {
+       "id": "SBOM-DEVICE-DB-CONFLICT",
+       "name": "SbomDeviceDbConflict",
+       "shortDescription": {
+        "text": "Device package database contradicts the bytes (stale, edited or stripped)"
+       },
+       "properties": {
+        "bom": "SBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       }
+      },
+      {
+       "id": "SBOM-VULNERABLE-COMPONENT",
+       "name": "SbomVulnerableComponent",
+       "shortDescription": {
+        "text": "Component version has known vulnerabilities"
+       },
+       "properties": {
+        "bom": "SBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       }
+      },
+      {
+       "id": "SBOM-LICENSE-MISSING",
+       "name": "SbomLicenseMissing",
+       "shortDescription": {
+        "text": "Component has no licence"
+       },
+       "properties": {
+        "bom": "SBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       }
+      },
+      {
+       "id": "SBOM-LICENSE-NONSPDX",
+       "name": "SbomLicenseNonspdx",
+       "shortDescription": {
+        "text": "Licence is a free-text name or deprecated SPDX id"
+       },
+       "properties": {
+        "bom": "SBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       }
+      },
+      {
+       "id": "SBOM-LICENSE-MISMATCH",
+       "name": "SbomLicenseMismatch",
+       "shortDescription": {
+        "text": "Declared licence differs from package metadata"
+       },
+       "properties": {
+        "bom": "SBOM",
+        "verification": "needs-review"
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       }
+      },
+      {
+       "id": "SBOM-NO-IDENTIFIER",
+       "name": "SbomNoIdentifier",
+       "shortDescription": {
+        "text": "No CPE/PURL: component invisible to vulnerability scanners"
+       },
+       "properties": {
+        "bom": "SBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       }
+      },
+      {
+       "id": "SBOM-INTEGRITY-UNVERIFIABLE",
+       "name": "SbomIntegrityUnverifiable",
+       "shortDescription": {
+        "text": "Packaged files cannot be integrity-checked (package DB stores no digests)"
+       },
+       "properties": {
+        "bom": "SBOM",
+        "verification": "unverifiable"
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       }
+      },
+      {
+       "id": "SBOM-PROVENANCE-UNVERIFIABLE",
+       "name": "SbomProvenanceUnverifiable",
+       "shortDescription": {
+        "text": "Provenance claim cannot be verified (no hash/supplier/subject)"
+       },
+       "properties": {
+        "bom": "SBOM",
+        "verification": "unverifiable"
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       }
+      },
+      {
+       "id": "SBOM-NTIA-MINIMUM",
+       "name": "SbomNtiaMinimum",
+       "shortDescription": {
+        "text": "NTIA minimum element missing"
+       },
+       "properties": {
+        "bom": "SBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       }
+      },
+      {
+       "id": "SBOM-SCHEMA",
+       "name": "SbomSchema",
+       "shortDescription": {
+        "text": "Document does not validate against its CycloneDX schema"
+       },
+       "properties": {
+        "bom": "SBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       }
+      },
+      {
+       "id": "CBOM-DEPRECATED-PRIMITIVE",
+       "name": "CbomDeprecatedPrimitive",
+       "shortDescription": {
+        "text": "Deprecated cryptographic primitive in use"
+       },
+       "properties": {
+        "bom": "CBOM",
+        "verification": "needs-review"
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       }
+      },
+      {
+       "id": "CBOM-WEAK-KEY",
+       "name": "CbomWeakKey",
+       "shortDescription": {
+        "text": "Key size below current minimum"
+       },
+       "properties": {
+        "bom": "CBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       }
+      },
+      {
+       "id": "CBOM-CERT-EXPIRED",
+       "name": "CbomCertExpired",
+       "shortDescription": {
+        "text": "Expired certificate"
+       },
+       "properties": {
+        "bom": "CBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       }
+      },
+      {
+       "id": "CBOM-CERT-SELF-SIGNED",
+       "name": "CbomCertSelfSigned",
+       "shortDescription": {
+        "text": "Self-signed non-CA certificate"
+       },
+       "properties": {
+        "bom": "CBOM",
+        "verification": "needs-review"
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       }
+      },
+      {
+       "id": "CBOM-CERT-WEAK-SIGNATURE",
+       "name": "CbomCertWeakSignature",
+       "shortDescription": {
+        "text": "Certificate signed with MD5/SHA-1"
+       },
+       "properties": {
+        "bom": "CBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       }
+      },
+      {
+       "id": "CBOM-HARDCODED-PRIVATE-KEY",
+       "name": "CbomHardcodedPrivateKey",
+       "shortDescription": {
+        "text": "Private key embedded in firmware"
+       },
+       "properties": {
+        "bom": "CBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       }
+      },
+      {
+       "id": "CBOM-UNDECLARED-ASSET",
+       "name": "CbomUndeclaredAsset",
+       "shortDescription": {
+        "text": "Cryptographic asset found but not declared"
+       },
+       "properties": {
+        "bom": "CBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       }
+      },
+      {
+       "id": "CBOM-PHANTOM-ASSET",
+       "name": "CbomPhantomAsset",
+       "shortDescription": {
+        "text": "Declared cryptographic asset not found"
+       },
+       "properties": {
+        "bom": "CBOM",
+        "verification": "needs-review"
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       }
+      },
+      {
+       "id": "CBOM-ASSET-MISMATCH",
+       "name": "CbomAssetMismatch",
+       "shortDescription": {
+        "text": "Declared crypto parameters differ from evidence"
+       },
+       "properties": {
+        "bom": "CBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       }
+      },
+      {
+       "id": "CBOM-QUANTUM-VULNERABLE",
+       "name": "CbomQuantumVulnerable",
+       "shortDescription": {
+        "text": "Quantum-vulnerable public-key algorithm (PQC migration)"
+       },
+       "properties": {
+        "bom": "CBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       }
+      },
+      {
+       "id": "XBOM-CRYPTO-LIB-UNDECLARED",
+       "name": "XbomCryptoLibUndeclared",
+       "shortDescription": {
+        "text": "Crypto implementation in CBOM evidence missing from SBOM"
+       },
+       "properties": {
+        "bom": "XBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       }
+      },
+      {
+       "id": "XBOM-CRYPTO-LIB-VERSION",
+       "name": "XbomCryptoLibVersion",
+       "shortDescription": {
+        "text": "CBOM provider version differs from SBOM component version"
+       },
+       "properties": {
+        "bom": "XBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       }
+      },
+      {
+       "id": "AIBOM-OPAQUE-BLOB",
+       "name": "AibomOpaqueBlob",
+       "shortDescription": {
+        "text": "Unowned high-entropy file of unknown format (possible encrypted model)"
+       },
+       "properties": {
+        "bom": "AIBOM",
+        "verification": "unverifiable"
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       }
+      },
+      {
+       "id": "AIBOM-UNDECLARED-MODEL",
+       "name": "AibomUndeclaredModel",
+       "shortDescription": {
+        "text": "AI model file not declared in AI-BOM"
+       },
+       "properties": {
+        "bom": "AIBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       }
+      },
+      {
+       "id": "AIBOM-PHANTOM-MODEL",
+       "name": "AibomPhantomModel",
+       "shortDescription": {
+        "text": "Declared AI model not present"
+       },
+       "properties": {
+        "bom": "AIBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       }
+      },
+      {
+       "id": "AIBOM-MODEL-HASH-MISMATCH",
+       "name": "AibomModelHashMismatch",
+       "shortDescription": {
+        "text": "Model file hash differs from AI-BOM"
+       },
+       "properties": {
+        "bom": "AIBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       }
+      },
+      {
+       "id": "AIBOM-MISSING-METADATA",
+       "name": "AibomMissingMetadata",
+       "shortDescription": {
+        "text": "Model card / metadata fields missing"
+       },
+       "properties": {
+        "bom": "AIBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       }
+      },
+      {
+       "id": "AIBOM-RUNTIME-INCONSISTENT",
+       "name": "AibomRuntimeInconsistent",
+       "shortDescription": {
+        "text": "Model/runtime dependency inconsistent with SBOM"
+       },
+       "properties": {
+        "bom": "AIBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       }
+      },
+      {
+       "id": "AIBOM-UNDECLARED-RUNTIME",
+       "name": "AibomUndeclaredRuntime",
+       "shortDescription": {
+        "text": "AI runtime library present but not declared"
+       },
+       "properties": {
+        "bom": "AIBOM",
+        "verification": "automated"
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       }
+      }
+     ]
+    }
+   },
+   "results": [
+    {
+     "ruleId": "SBOM-NTIA-MINIMUM",
+     "level": "warning",
+     "message": {
+      "text": "element:supplier: 140/140 components lack supplier"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NTIA-MINIMUM",
+     "level": "warning",
+     "message": {
+      "text": "element:unique identifier (purl/cpe/hash): 87/140 components lack unique identifier (purl/cpe/hash)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NTIA-MINIMUM",
+     "level": "warning",
+     "message": {
+      "text": "element:author: document names no SBOM author"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-DEPENDENCY-GRAPH",
+     "level": "warning",
+     "message": {
+      "text": "document: 0 dependency relationships for 140 components"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-PROVENANCE-UNVERIFIABLE",
+     "level": "warning",
+     "message": {
+      "text": "document: no metadata.component: SBOM does not say which device/image it describes"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "unverifiable",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-PROVENANCE-UNVERIFIABLE",
+     "level": "warning",
+     "message": {
+      "text": "document: no component hashes: declared artefacts cannot be bound to the shipped bytes"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "unverifiable",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-PROVENANCE-UNVERIFIABLE",
+     "level": "warning",
+     "message": {
+      "text": "document: document is unsigned"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "unverifiable",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-MISSING-COMPONENT",
+     "level": "error",
+     "message": {
+      "text": "ath10k-board-qca988x: installed firmware blob ath10k-board-qca988x  not in SBOM"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-MISSING-COMPONENT",
+     "level": "error",
+     "message": {
+      "text": "ath10k-firmware-qca988x-ct: installed firmware blob ath10k-firmware-qca988x-ct  not in SBOM"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-MISSING-COMPONENT",
+     "level": "warning",
+     "message": {
+      "text": "kmod-ath10k-ct: installed kernel module kmod-ath10k-ct 6.6.144.2024.07.30~ac71b14d-r2 not in SBOM"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-MISSING-COMPONENT",
+     "level": "warning",
+     "message": {
+      "text": "kmod-hwmon-core: installed kernel module kmod-hwmon-core 6.6.144-r1 not in SBOM"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-MISSING-COMPONENT",
+     "level": "warning",
+     "message": {
+      "text": "kmod-nls-base: installed kernel module kmod-nls-base 6.6.144-r1 not in SBOM"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-MISSING-COMPONENT",
+     "level": "warning",
+     "message": {
+      "text": "kmod-phy-ath79-usb: installed kernel module kmod-phy-ath79-usb 6.6.144-r1 not in SBOM"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-MISSING-COMPONENT",
+     "level": "warning",
+     "message": {
+      "text": "kmod-usb-core: installed kernel module kmod-usb-core 6.6.144-r1 not in SBOM"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-MISSING-COMPONENT",
+     "level": "warning",
+     "message": {
+      "text": "kmod-usb-ehci: installed kernel module kmod-usb-ehci 6.6.144-r1 not in SBOM"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-MISSING-COMPONENT",
+     "level": "warning",
+     "message": {
+      "text": "kmod-usb-ledtrig-usbport: installed kernel module kmod-usb-ledtrig-usbport 6.6.144-r1 not in SBOM"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-MISSING-COMPONENT",
+     "level": "warning",
+     "message": {
+      "text": "kmod-usb2: installed kernel module kmod-usb2 6.6.144-r1 not in SBOM"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "base-files: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "base-files: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "busybox: declared '1.36.1', installed '1.36.1-r3'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "busybox: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "ca-bundle: declared '20260601', installed '20260601-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "ca-bundle: valid SPDX id 'GPL-2.0-or-later' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "ca-bundle: valid SPDX id 'MPL-2.0' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "ca-bundle: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "cgi-io: declared '2026.07.21~31cb3c89', installed '2026.07.21~31cb3c89-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "cgi-io: valid SPDX id 'GPL-2.0-or-later' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "cgi-io: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "dnsmasq: declared '2.93', installed '2.93-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "dnsmasq: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "dropbear: declared '2024.86', installed '2024.86-r3'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "dropbear: valid SPDX id 'MIT' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "firewall4: declared '2024.12.18~18fc0ead', installed '2024.12.18~18fc0ead-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "firewall4: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "firewall4: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "fstools: declared '2024.07.14~408c2cc4', installed '2024.07.14~408c2cc4-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "fstools: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "fstools: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "fwtool: declared '2019.11.12~8f7fe925', installed '2019.11.12~8f7fe925-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "fwtool: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "fwtool: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "getrandom: declared '2024.04.26~85f10530', installed '2024.04.26~85f10530-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "getrandom: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "getrandom: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "hostapd-common: declared '2024.09.15~5ace39b0', installed '2024.09.15~5ace39b0-r3'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "hostapd-common: valid SPDX id 'BSD-3-Clause' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "iw: declared '6.9', installed '6.9-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "iw: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "iwinfo: declared '2024.10.20~b94f066e', installed '2024.10.20~b94f066e-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "iwinfo: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "iwinfo: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "jansson: declared '2.14', installed '2.14-r3'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "jansson: valid SPDX id 'MIT' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "jshn: declared '2025.07.23~49056d17', installed '2025.07.23~49056d17-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "jshn: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "jshn: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "jsonfilter: declared '2025.04.18~8a86fb78', installed '2025.04.18~8a86fb78-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "jsonfilter: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "jsonfilter: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kernel: declared '6.6.144', installed '6.6.144~70248021204b78344d5fb62a0e7f5bea-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kernel: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-MISMATCH",
+     "level": "error",
+     "message": {
+      "text": "kmod-ath: declared '6.6.144', installed '6.6.144.6.12.96-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-ath: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "kmod-ath: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-MISMATCH",
+     "level": "error",
+     "message": {
+      "text": "kmod-ath9k: declared '6.6.144', installed '6.6.144.6.12.96-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-ath9k: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "kmod-ath9k: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-MISMATCH",
+     "level": "error",
+     "message": {
+      "text": "kmod-ath9k-common: declared '6.6.144', installed '6.6.144.6.12.96-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-ath9k-common: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "kmod-ath9k-common: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-MISMATCH",
+     "level": "error",
+     "message": {
+      "text": "kmod-cfg80211: declared '6.6.144', installed '6.6.144.6.12.96-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-cfg80211: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "kmod-cfg80211: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-acompress: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-acompress: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-aead: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-aead: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-ccm: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-ccm: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-cmac: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-cmac: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-crc32c: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-crc32c: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-ctr: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-ctr: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-gcm: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-gcm: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-geniv: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-geniv: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-gf128: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-gf128: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-ghash: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-ghash: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-hash: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-hash: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-hmac: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-hmac: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-manager: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-manager: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-null: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-null: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-rng: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-rng: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-seqiv: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-seqiv: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-sha3: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-sha3: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-sha512: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-crypto-sha512: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-gpio-button-hotplug: declared '6.6.144', installed '6.6.144-r5'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-gpio-button-hotplug: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "kmod-gpio-button-hotplug: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-lib-crc-ccitt: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-lib-crc-ccitt: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-lib-crc32c: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-lib-crc32c: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-lib-lzo: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-lib-lzo: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-MISMATCH",
+     "level": "error",
+     "message": {
+      "text": "kmod-mac80211: declared '6.6.144', installed '6.6.144.6.12.96-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-mac80211: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "kmod-mac80211: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-nf-conntrack: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-nf-conntrack: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-nf-conntrack6: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-nf-flow: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-nf-flow: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-nf-log: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-nf-log: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-nf-log6: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-nf-nat: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-nf-nat: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-nf-reject: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-nf-reject: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-nf-reject6: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-nf-reject6: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-nfnetlink: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-nfnetlink: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-nft-core: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-nft-core: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-nft-fib: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-nft-fib: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-nft-nat: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-nft-nat: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-nft-offload: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-nft-offload: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-ppp: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-ppp: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-pppoe: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-pppoe: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-pppox: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-pppox: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-random-core: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "kmod-slhc: declared '6.6.144', installed '6.6.144-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "kmod-slhc: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "libblobmsg-json: declared '2025.07.23~49056d17', installed '2025.07.23~49056d17-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "libblobmsg-json: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "libblobmsg-json: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "libc: declared '1.2.5', installed '1.2.5-r4'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "libc: deprecated SPDX id 'GPL-3.0-with-GCC-exception'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "libc: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "libgcc: declared '13.3.0', installed '13.3.0-r4'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "libgcc: deprecated SPDX id 'GPL-3.0-with-GCC-exception'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "libgcc: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "libiwinfo: declared '2024.10.20~b94f066e', installed '2024.10.20~b94f066e-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "libiwinfo: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "libiwinfo: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "libiwinfo-data: declared '2024.10.20~b94f066e', installed '2024.10.20~b94f066e-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "libiwinfo-data: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "libiwinfo-data: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "libjson-c: declared '0.18', installed '0.18-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "libjson-c: valid SPDX id 'MIT' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "libjson-script: declared '2025.07.23~49056d17', installed '2025.07.23~49056d17-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "libjson-script: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "libjson-script: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "liblucihttp: declared '2023.03.15~9b5b683f', installed '2023.03.15~9b5b683f-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "liblucihttp: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "liblucihttp: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "liblucihttp-ucode: declared '2023.03.15~9b5b683f', installed '2023.03.15~9b5b683f-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "liblucihttp-ucode: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "liblucihttp-ucode: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "libmbedtls: declared '3.6.6', installed '3.6.6-r2'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "libmbedtls: valid SPDX id 'GPL-2.0-or-later' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "libmnl: declared '1.0.5', installed '1.0.5-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "libmnl: deprecated SPDX id 'LGPL-2.1+'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "libnftnl: declared '1.2.8', installed '1.2.8-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "libnftnl: valid SPDX id 'GPL-2.0-or-later' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "libnl-tiny: declared '2025.03.19~c0df580a', installed '2025.03.19~c0df580a-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "libnl-tiny: deprecated SPDX id 'LGPL-2.1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "libnl-tiny: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "libpthread: deprecated SPDX id 'GPL-3.0-with-GCC-exception'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "libpthread: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "libubox: declared '2025.07.23~49056d17', installed '2025.07.23~49056d17-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "libubox: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "libubox: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "libubus: declared '2025.10.17~60e04048', installed '2025.10.17~60e04048-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "libubus: deprecated SPDX id 'LGPL-2.1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "libubus: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "libuci: declared '2025.01.20~16ff0bad', installed '2025.01.20~16ff0bad-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "libuci: deprecated SPDX id 'LGPL-2.1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "libuci: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "libuclient: declared '2024.10.22~88ae8f20', installed '2024.10.22~88ae8f20-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "libuclient: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "libuclient: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "libucode: declared '2025.07.18~3f64c808', installed '2025.07.18~3f64c808-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "libucode: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "libucode: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "libudebug: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "libudebug: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "libustream-mbedtls: declared '2024.07.28~99bd3d2b', installed '2024.07.28~99bd3d2b-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "libustream-mbedtls: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "libustream-mbedtls: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "logd: declared '2024.04.26~85f10530', installed '2024.04.26~85f10530-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "logd: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "logd: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "luci: valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "luci: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "luci-app-firewall: valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "luci-app-firewall: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "luci-app-package-manager: valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "luci-app-package-manager: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "luci-base: valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "luci-base: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "luci-light: valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "luci-light: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "luci-mod-admin-full: valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "luci-mod-admin-full: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "luci-mod-network: valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "luci-mod-network: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "luci-mod-status: valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "luci-mod-status: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "luci-mod-system: valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "luci-mod-system: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "luci-proto-ipv6: valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "luci-proto-ipv6: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "luci-proto-ppp: valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "luci-proto-ppp: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "luci-ssl: valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "luci-ssl: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "luci-theme-bootstrap: valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "luci-theme-bootstrap: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "mtd: deprecated SPDX id 'GPL-2.0+'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "mtd: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "netifd: declared '2025.05.23~7901e66c', installed '2025.05.23~7901e66c-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "netifd: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "netifd: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "nftables-json: declared '1.1.1', installed '1.1.1-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "nftables-json: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "nftables-json: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "odhcp6c: declared '2024.09.25~b6ae9ffa', installed '2024.09.25~b6ae9ffa-r2'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "odhcp6c: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "odhcp6c: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "odhcpd-ipv6only: declared '2025.10.02~b14cf98c', installed '2025.10.02~b14cf98c-r3'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "odhcpd-ipv6only: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "odhcpd-ipv6only: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "openwrt-keyring: declared '2024.11.01~fbae29d7', installed '2024.11.01~fbae29d7-r2'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "openwrt-keyring: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "openwrt-keyring: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "opkg: declared '2024.10.16~38eccbb1', installed '2024.10.16~38eccbb1-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "opkg: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "opkg: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "ppp: declared '2.5.1', installed '2.5.1-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "ppp: valid SPDX id 'BSD-4-Clause' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "ppp-mod-pppoe: declared '2.5.1', installed '2.5.1-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "ppp-mod-pppoe: valid SPDX id 'BSD-4-Clause' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "procd: declared '2026.03.14~c59f2d80', installed '2026.03.14~c59f2d80-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "procd: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "procd: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "procd-seccomp: declared '2026.03.14~c59f2d80', installed '2026.03.14~c59f2d80-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "procd-seccomp: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "procd-seccomp: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "procd-ujail: declared '2026.03.14~c59f2d80', installed '2026.03.14~c59f2d80-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "procd-ujail: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "procd-ujail: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "px5g-mbedtls: deprecated SPDX id 'LGPL-2.1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "px5g-mbedtls: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "rpcd: declared '2025.09.01~bba95191', installed '2025.09.01~bba95191-r2'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "rpcd: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "rpcd: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "rpcd-mod-file: declared '2025.09.01~bba95191', installed '2025.09.01~bba95191-r2'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "rpcd-mod-file: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "rpcd-mod-file: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "rpcd-mod-iwinfo: declared '2025.09.01~bba95191', installed '2025.09.01~bba95191-r2'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "rpcd-mod-iwinfo: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "rpcd-mod-iwinfo: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "rpcd-mod-luci: declared '20240305', installed '20240305-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "rpcd-mod-luci: valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "rpcd-mod-luci: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "rpcd-mod-rrdns: valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "rpcd-mod-rrdns: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "rpcd-mod-ucode: declared '2025.09.01~bba95191', installed '2025.09.01~bba95191-r2'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "rpcd-mod-ucode: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "rpcd-mod-ucode: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "swconfig: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "swconfig: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "uboot-envtools: declared '2024.07', installed '2024.07-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "uboot-envtools: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "uboot-envtools: deprecated SPDX id 'GPL-2.0+'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "uboot-envtools: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "ubox: declared '2024.04.26~85f10530', installed '2024.04.26~85f10530-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "ubox: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "ubox: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "ubus: declared '2025.10.17~60e04048', installed '2025.10.17~60e04048-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "ubus: deprecated SPDX id 'LGPL-2.1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "ubus: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "ubusd: declared '2025.10.17~60e04048', installed '2025.10.17~60e04048-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "ubusd: deprecated SPDX id 'LGPL-2.1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "ubusd: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "uci: declared '2025.01.20~16ff0bad', installed '2025.01.20~16ff0bad-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "uci: deprecated SPDX id 'LGPL-2.1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "uci: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "uclient-fetch: declared '2024.10.22~88ae8f20', installed '2024.10.22~88ae8f20-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "uclient-fetch: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "uclient-fetch: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "ucode: declared '2025.07.18~3f64c808', installed '2025.07.18~3f64c808-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "ucode: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "ucode: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "ucode-mod-fs: declared '2025.07.18~3f64c808', installed '2025.07.18~3f64c808-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "ucode-mod-fs: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "ucode-mod-fs: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "ucode-mod-html: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "ucode-mod-html: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "ucode-mod-math: declared '2025.07.18~3f64c808', installed '2025.07.18~3f64c808-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "ucode-mod-math: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "ucode-mod-math: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "ucode-mod-nl80211: declared '2025.07.18~3f64c808', installed '2025.07.18~3f64c808-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "ucode-mod-nl80211: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "ucode-mod-nl80211: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "ucode-mod-rtnl: declared '2025.07.18~3f64c808', installed '2025.07.18~3f64c808-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "ucode-mod-rtnl: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "ucode-mod-rtnl: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "ucode-mod-ubus: declared '2025.07.18~3f64c808', installed '2025.07.18~3f64c808-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "ucode-mod-ubus: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "ucode-mod-ubus: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "ucode-mod-uci: declared '2025.07.18~3f64c808', installed '2025.07.18~3f64c808-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "ucode-mod-uci: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "ucode-mod-uci: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "ucode-mod-uloop: declared '2025.07.18~3f64c808', installed '2025.07.18~3f64c808-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "ucode-mod-uloop: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "ucode-mod-uloop: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "uhttpd: declared '2025.07.06~7e64e8ba', installed '2025.07.06~7e64e8ba-r5'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "uhttpd: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "uhttpd: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "uhttpd-mod-ubus: declared '2025.07.06~7e64e8ba', installed '2025.07.06~7e64e8ba-r5'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "uhttpd-mod-ubus: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "uhttpd-mod-ubus: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "urandom-seed: valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "urandom-seed: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "urngd: declared '2023.11.01~44365eb1', installed '2023.11.01~44365eb1-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "urngd: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "urngd: valid SPDX id 'BSD-3-Clause' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "urngd: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "usign: declared '2020.05.23~f1f65026', installed '2020.05.23~f1f65026-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "usign: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "usign: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "wifi-scripts: declared '1.0', installed '1.0-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "wifi-scripts: deprecated SPDX id 'GPL-2.0'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "wifi-scripts: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "wireless-regdb: declared '2026.05.30', installed '2026.05.30-r1'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "wireless-regdb: valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-NO-IDENTIFIER",
+     "level": "warning",
+     "message": {
+      "text": "wireless-regdb: no cpe or purl"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-VERSION-INCOMPLETE",
+     "level": "note",
+     "message": {
+      "text": "wpad-basic-mbedtls: declared '2024.09.15~5ace39b0', installed '2024.09.15~5ace39b0-r3'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "SBOM-LICENSE-NONSPDX",
+     "level": "note",
+     "message": {
+      "text": "wpad-basic-mbedtls: valid SPDX id 'BSD-3-Clause' placed in license.name (not license.id): tools treat it as free text"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "$WORK/objects/openwrt-24.10.8-ath79-generic.bom.cdx.json"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "SBOM"
+     }
+    },
+    {
+     "ruleId": "CBOM-DEPRECATED-PRIMITIVE",
+     "level": "warning",
+     "message": {
+      "text": "Blowfish: Blowfish: 64-bit block (Sweet32); used by 1 file(s)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "lib/libc.so"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "needs-review",
+      "bom": "CBOM"
+     }
+    },
+    {
+     "ruleId": "CBOM-DEPRECATED-PRIMITIVE",
+     "level": "warning",
+     "message": {
+      "text": "DES: DES: 56-bit key; used by 1 file(s)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "lib/functions/system.sh"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "needs-review",
+      "bom": "CBOM"
+     }
+    },
+    {
+     "ruleId": "CBOM-QUANTUM-VULNERABLE",
+     "level": "note",
+     "message": {
+      "text": "DH-group14-SHA256: DH-group14-SHA256 is not post-quantum safe"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "usr/lib/libmbedtls.so.3.6.6"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "CBOM"
+     }
+    },
+    {
+     "ruleId": "CBOM-QUANTUM-VULNERABLE",
+     "level": "note",
+     "message": {
+      "text": "ECDH: ECDH is not post-quantum safe"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "usr/lib/libmbedtls.so.3.6.6"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "CBOM"
+     }
+    },
+    {
+     "ruleId": "CBOM-QUANTUM-VULNERABLE",
+     "level": "note",
+     "message": {
+      "text": "Ed25519: Ed25519 is not post-quantum safe"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "usr/sbin/dropbear"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "CBOM"
+     }
+    },
+    {
+     "ruleId": "CBOM-DEPRECATED-PRIMITIVE",
+     "level": "warning",
+     "message": {
+      "text": "MD5: MD5: collisions (RFC 6151); used by 19 file(s)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "bin/busybox"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "needs-review",
+      "bom": "CBOM"
+     }
+    },
+    {
+     "ruleId": "CBOM-DEPRECATED-PRIMITIVE",
+     "level": "warning",
+     "message": {
+      "text": "RC4: RC4: RFC 7465 prohibits; used by 2 file(s)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "lib/netifd/netifd-wireless.sh"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "needs-review",
+      "bom": "CBOM"
+     }
+    },
+    {
+     "ruleId": "CBOM-QUANTUM-VULNERABLE",
+     "level": "note",
+     "message": {
+      "text": "RSA: RSA is not post-quantum safe"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "usr/sbin/dropbear"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "CBOM"
+     }
+    },
+    {
+     "ruleId": "CBOM-DEPRECATED-PRIMITIVE",
+     "level": "warning",
+     "message": {
+      "text": "SHA-1: SHA-1: collisions; NIST SP 800-131A r2 disallows for signatures, retires SHA-1 by 2030; used by 5 file(s)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "bin/busybox"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "needs-review",
+      "bom": "CBOM"
+     }
+    },
+    {
+     "ruleId": "CBOM-DEPRECATED-PRIMITIVE",
+     "level": "warning",
+     "message": {
+      "text": "TKIP: TKIP: deprecated by IEEE 802.11-2012; used by 2 file(s)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "lib/netifd/netifd-wireless.sh"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "needs-review",
+      "bom": "CBOM"
+     }
+    },
+    {
+     "ruleId": "CBOM-QUANTUM-VULNERABLE",
+     "level": "note",
+     "message": {
+      "text": "X25519: X25519 is not post-quantum safe"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "usr/sbin/dropbear"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "CBOM"
+     }
+    },
+    {
+     "ruleId": "CBOM-DEPRECATED-PRIMITIVE",
+     "level": "warning",
+     "message": {
+      "text": "ssh-rsa (SHA-1 sig): ssh-rsa (SHA-1 sig): RFC 8332/9142: SHA-1 RSA signatures. Evidence is the string ssh-rsa, which is also the RSA key-type name used with rsa-sha2-256/512; whether SHA-1 signatures are offered depends on the build option (dropbear DROPBEAR_RSA_SHA1), so confirm against the build config; used by 1 file(s)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "usr/sbin/dropbear"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "needs-review",
+      "bom": "CBOM"
+     }
+    },
+    {
+     "ruleId": "CBOM-QUANTUM-VULNERABLE",
+     "level": "note",
+     "message": {
+      "text": "ssh-rsa (SHA-1 sig): ssh-rsa (SHA-1 sig) is not post-quantum safe"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "usr/sbin/dropbear"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "CBOM"
+     }
+    },
+    {
+     "ruleId": "CBOM-CERT-EXPIRED",
+     "level": "warning",
+     "message": {
+      "text": "etc/ssl/certs/ca-certificates.crt#456b5054: expired 2026-11-27 (CN=Entrust Root Certification Authority,OU=(c) 2006 Entrust\\) in trust store"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "etc/ssl/certs/ca-certificates.crt"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "CBOM"
+     }
+    },
+    {
+     "ruleId": "XBOM-CRYPTO-LIB-UNDECLARED",
+     "level": "error",
+     "message": {
+      "text": "libtomcrypt: crypto provider libtomcrypt (in usr/sbin/dropbear) has no SBOM component; vendored inside dropbear"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "usr/sbin/dropbear"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "automated",
+      "bom": "XBOM"
+     }
+    }
+   ]
+  }
+ ]
+}

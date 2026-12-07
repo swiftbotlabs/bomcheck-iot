@@ -17,6 +17,14 @@ CORPUS = {
     "bcm27xx/bcm2711": ["rpi-4"],
 }
 RELEASES = ["23.05.5", "24.10.8", "25.12.6"]
+# held-out set for the adversarial benchmark: targets never used while the rules were written; two devices per target
+# so each image has an official sibling of the same release and target
+HELDOUT = {
+    "ipq40xx/generic": ["glinet_gl-b1300", "avm_fritzbox-4040"],
+    "mvebu/cortexa9": ["linksys_wrt3200acm", "linksys_wrt1900acs"],
+    "rockchip/armv8": ["friendlyarm_nanopi-r4s", "radxa_rock-pi-4a"],
+}
+HELDOUT_RELEASES = ["23.05.5", "24.10.8"]
 IMG_PREF = ["sysupgrade", "squashfs-sysupgrade", "squashfs-combined", "factory", "combined"]
 
 
@@ -48,10 +56,10 @@ def pick_image(images):
     return pool[0]
 
 
-def main(out):
+def main(out, corpus=None, releases=None):
     index = []
-    for rel in RELEASES:
-        for tgt, devs in CORPUS.items():
+    for rel in releases or RELEASES:
+        for tgt, devs in (corpus or CORPUS).items():
             d = os.path.join(out, rel, tgt.replace("/", "-"))
             os.makedirs(d, exist_ok=True)
             base = ARCHIVE if rel in ARCHIVED else BASE
@@ -84,4 +92,8 @@ def main(out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "data/openwrt")
+    if "--heldout" in sys.argv:
+        sys.argv.remove("--heldout")
+        main(sys.argv[1] if len(sys.argv) > 1 else "data/openwrt-heldout", HELDOUT, HELDOUT_RELEASES)
+    else:
+        main(sys.argv[1] if len(sys.argv) > 1 else "data/openwrt")

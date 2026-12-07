@@ -250,7 +250,7 @@ def collect(root: str, hash_kinds=("elf", "pem", "model"), check_integrity: bool
                 data = f.read() if st.st_size < 64 << 20 else f.read(1 << 20)
             kind = classify(rel, data[:64])
             rec = {"size": st.st_size, "owner": owner.get(rel), "kind": kind}
-            if kind in hash_kinds:
+            if hash_kinds is None or kind in hash_kinds:
                 rec["sha256"] = hashlib.sha256(data).hexdigest()
             ev.files[rel] = rec
             if rel not in owner and not PKGDB_PATHS.match(rel):

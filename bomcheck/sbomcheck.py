@@ -182,16 +182,20 @@ def check(bom: Bom, ev: Evidence, image_name: str = "", schema: bool = True) -> 
         return any(b.lower().startswith(("lib" + n2 + ".so", "lib" + n2 + "-", n2 + ".so")) or b.lower() == n2
                    for b in file_names)
 
+    unverifiable = set()
+    if ev.pkgdb == "reference":
+        # meta packages (no files) cannot be confirmed or refuted from the bytes
+        unverifiable = set(getattr(ev, "reference", {}).get("empty_packages", []))
     if ev.packages:
         for dn, c in sorted(declared.items()):
-            if dn in inst_names or dn in ev.packages or file_evidenced(dn):
+            if dn in inst_names or dn in ev.packages or file_evidenced(dn) or dn in unverifiable:
                 continue
             F.append(Finding("SBOM-PHANTOM-COMPONENT", dn, f"declared {dn} {c.version} not installed in {image_name or 'image'}"))
 
     # versions + licences + identifiers
     for dn, c in sorted(declared.items()):
         p = installed.get(dn)
-        if p:
+        if p and p.version:
             dv, iv = (c.version or "").strip(), p.version.strip()
             if dv != iv:
                 if upstream(dv) == upstream(iv) and dv != upstream(dv) and iv != upstream(iv):
@@ -287,7 +291,17 @@ def check(bom: Bom, ev: Evidence, image_name: str = "", schema: bool = True) -> 
     for f in ev.integrity.get("mismatched", []):
         if f.startswith("etc/"):
             continue  # conffiles rewritten by postinst at image build
-        F.append(Finding("SBOM-INTEGRITY", f, "content differs from package-manager checksum", evidence=[f]))
+        src = (getattr(ev, "reference", None) or {}).get("differ_sources", {}).get(f)
+        if src and src[1] == "feed":
+            # a shared feed can rebuild a package without a version bump; only a sibling image settles it
+            F.append(Finding("SBOM-INTEGRITY", f, f"content differs from the signed feed build of {src[0]}; a same-version "
+                             "feed rebuild cannot be excluded without an official sibling image (--sibling)",
+                             evidence=[f], severity="medium", verification="needs review"))
+        elif src:
+            F.append(Finding("SBOM-INTEGRITY", f, f"content differs from the publisher's signed build of {src[0]} "
+                             f"({src[1]})", evidence=[f]))
+        else:
+            F.append(Finding("SBOM-INTEGRITY", f, "content differs from package-manager checksum", evidence=[f]))
     return F
 
 

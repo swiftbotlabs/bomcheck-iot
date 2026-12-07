@@ -1,0 +1,5022 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.6",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-12-07T06:40:27Z",
+  "tools": {
+   "components": [
+    {
+     "type": "application",
+     "name": "bomcheck-iot",
+     "version": "0.1.0"
+    }
+   ]
+  },
+  "component": {
+   "type": "firmware",
+   "name": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v2-squashfs-sysupgrade.bin",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "6a1d16dd3cb7c6457edf873e39e724e8dd1ba4ca670b843d37b0d42b31902919"
+    }
+   ]
+  }
+ },
+ "serialNumber": "urn:uuid:c1061d35-270f-4496-853d-de658720e476",
+ "components": [
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/3DES",
+   "name": "3DES",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "block-cipher"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libmbedcrypto.so.3.6.6",
+      "additionalContext": "provides (symbol:mbedtls_des3_)"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:deprecated",
+     "value": "true"
+    },
+    {
+     "name": "bomcheck:in-use",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/AES",
+   "name": "AES",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "block-cipher"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libmbedcrypto.so.3.6.6",
+      "additionalContext": "provides (symbol:mbedtls_aes_)"
+     },
+     {
+      "location": "usr/sbin/dropbear",
+      "additionalContext": "uses (string:aes128-ctr)"
+     },
+     {
+      "location": "usr/sbin/wpad",
+      "additionalContext": "uses (symbol:mbedtls_aes_)"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:deprecated",
+     "value": "false"
+    },
+    {
+     "name": "bomcheck:in-use",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/Blowfish",
+   "name": "Blowfish",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "block-cipher"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/libc.so",
+      "additionalContext": "uses (constant)"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:deprecated",
+     "value": "true"
+    },
+    {
+     "name": "bomcheck:in-use",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/CCMP",
+   "name": "CCMP",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "ae"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.6.144/mac80211.ko",
+      "additionalContext": "provides (kmod)"
+     },
+     {
+      "location": "usr/sbin/wpad",
+      "additionalContext": "uses (string:CCMP)"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:deprecated",
+     "value": "false"
+    },
+    {
+     "name": "bomcheck:in-use",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/ChaCha20-Poly1305",
+   "name": "ChaCha20-Poly1305",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "ae"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libmbedcrypto.so.3.6.6",
+      "additionalContext": "provides (symbol:mbedtls_chachapoly)"
+     },
+     {
+      "location": "usr/sbin/dropbear",
+      "additionalContext": "uses (string:chacha20-poly1305@openssh.com)"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:deprecated",
+     "value": "false"
+    },
+    {
+     "name": "bomcheck:in-use",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/DES",
+   "name": "DES",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "block-cipher"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/functions/system.sh",
+      "additionalContext": "uses (script:des-ecb)"
+     },
+     {
+      "location": "usr/lib/libmbedcrypto.so.3.6.6",
+      "additionalContext": "provides (symbol:mbedtls_des_)"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:deprecated",
+     "value": "true"
+    },
+    {
+     "name": "bomcheck:in-use",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/DH-group14-SHA256",
+   "name": "DH-group14-SHA256",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "key-agree",
+     "nistQuantumSecurityLevel": 0
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libmbedcrypto.so.3.6.6",
+      "additionalContext": "provides (symbol:mbedtls_dhm_)"
+     },
+     {
+      "location": "usr/lib/libmbedtls.so.3.6.6",
+      "additionalContext": "uses (symbol:mbedtls_dhm_)"
+     },
+     {
+      "location": "usr/sbin/dropbear",
+      "additionalContext": "uses (string:diffie-hellman-group14-sha256)"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:deprecated",
+     "value": "false"
+    },
+    {
+     "name": "bomcheck:in-use",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/ECDH",
+   "name": "ECDH",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "key-agree",
+     "nistQuantumSecurityLevel": 0
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libmbedcrypto.so.3.6.6",
+      "additionalContext": "provides (symbol:mbedtls_ecdh_)"
+     },
+     {
+      "location": "usr/lib/libmbedtls.so.3.6.6",
+      "additionalContext": "uses (symbol:mbedtls_ecdh_)"
+     },
+     {
+      "location": "usr/sbin/wpad",
+      "additionalContext": "uses (symbol:mbedtls_ecdh_)"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:deprecated",
+     "value": "false"
+    },
+    {
+     "name": "bomcheck:in-use",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/ECDSA",
+   "name": "ECDSA",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature",
+     "nistQuantumSecurityLevel": 0
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libmbedcrypto.so.3.6.6",
+      "additionalContext": "provides (symbol:mbedtls_ecdsa_)"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:deprecated",
+     "value": "false"
+    },
+    {
+     "name": "bomcheck:in-use",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/Ed25519",
+   "name": "Ed25519",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature",
+     "nistQuantumSecurityLevel": 0
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/sbin/dropbear",
+      "additionalContext": "uses (string:ssh-ed25519)"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:deprecated",
+     "value": "false"
+    },
+    {
+     "name": "bomcheck:in-use",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/HMAC-SHA256",
+   "name": "HMAC-SHA256",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "mac"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/sbin/dropbear",
+      "additionalContext": "uses (string:hmac-sha2-256)"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:deprecated",
+     "value": "false"
+    },
+    {
+     "name": "bomcheck:in-use",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/MD5",
+   "name": "MD5",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "bin/busybox",
+      "additionalContext": "uses (constant)"
+     },
+     {
+      "location": "bin/opkg",
+      "additionalContext": "uses (symbol:md5sum)"
+     },
+     {
+      "location": "etc/init.d/dnsmasq",
+      "additionalContext": "uses (script-tool:\\bmd5sum\\b)"
+     },
+     {
+      "location": "lib/libc.so",
+      "additionalContext": "uses (constant)"
+     },
+     {
+      "location": "lib/libfstools.so",
+      "additionalContext": "uses (symbol:md5sum)"
+     },
+     {
+      "location": "lib/libubox.so.20240329",
+      "additionalContext": "provides (symbol:md5_end)"
+     },
+     {
+      "location": "lib/netifd/hostapd.sh",
+      "additionalContext": "uses (script-tool:\\bmd5sum\\b)"
+     },
+     {
+      "location": "lib/upgrade/dualboot_datachk.sh",
+      "additionalContext": "uses (script-tool:\\bmd5sum\\b)"
+     },
+     {
+      "location": "lib/upgrade/failsafe_datachk.sh",
+      "additionalContext": "uses (script-tool:\\bmd5sum\\b)"
+     },
+     {
+      "location": "lib/upgrade/openmesh.sh",
+      "additionalContext": "uses (script-tool:\\bmd5sum\\b)"
+     },
+     {
+      "location": "lib/upgrade/stage2",
+      "additionalContext": "uses (script-tool:\\bmd5sum\\b)"
+     },
+     {
+      "location": "sbin/mtd",
+      "additionalContext": "uses (symbol:md5_hash)"
+     },
+     {
+      "location": "sbin/procd",
+      "additionalContext": "uses (symbol:md5_end)"
+     },
+     {
+      "location": "sbin/reload_config",
+      "additionalContext": "uses (script-tool:\\bmd5sum\\b)"
+     },
+     {
+      "location": "usr/lib/libmbedcrypto.so.3.6.6",
+      "additionalContext": "provides (symbol:mbedtls_md5)"
+     },
+     {
+      "location": "usr/lib/libuclient.so",
+      "additionalContext": "uses (symbol:md5_hash)"
+     },
+     {
+      "location": "usr/lib/rpcd/file.so",
+      "additionalContext": "uses (symbol:md5sum)"
+     },
+     {
+      "location": "usr/sbin/odhcp6c",
+      "additionalContext": "uses (symbol:md5_end)"
+     },
+     {
+      "location": "usr/sbin/odhcpd",
+      "additionalContext": "uses (symbol:md5_end)"
+     },
+     {
+      "location": "usr/sbin/pppd",
+      "additionalContext": "uses (constant)"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:deprecated",
+     "value": "true"
+    },
+    {
+     "name": "bomcheck:in-use",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/RC4",
+   "name": "RC4",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "stream-cipher"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.6.144/mac80211.ko",
+      "additionalContext": "provides (implied-by:TKIP)"
+     },
+     {
+      "location": "lib/netifd/netifd-wireless.sh",
+      "additionalContext": "uses (implied-by:TKIP)"
+     },
+     {
+      "location": "usr/sbin/wpad",
+      "additionalContext": "uses (message:WPA: RC4 )"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:deprecated",
+     "value": "true"
+    },
+    {
+     "name": "bomcheck:in-use",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/RSA",
+   "name": "RSA",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "pke",
+     "nistQuantumSecurityLevel": 0
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libmbedcrypto.so.3.6.6",
+      "additionalContext": "provides (symbol:mbedtls_rsa_)"
+     },
+     {
+      "location": "usr/sbin/dropbear",
+      "additionalContext": "uses (string:rsa-sha2-256)"
+     },
+     {
+      "location": "usr/sbin/px5g",
+      "additionalContext": "uses (symbol:mbedtls_rsa_)"
+     },
+     {
+      "location": "usr/sbin/wpad",
+      "additionalContext": "uses (symbol:mbedtls_rsa_)"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:deprecated",
+     "value": "false"
+    },
+    {
+     "name": "bomcheck:in-use",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/SHA-1",
+   "name": "SHA-1",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "bin/busybox",
+      "additionalContext": "uses (constant)"
+     },
+     {
+      "location": "lib/modules/6.6.144/drbg.ko",
+      "additionalContext": "provides (kmod)"
+     },
+     {
+      "location": "usr/lib/libmbedcrypto.so.3.6.6",
+      "additionalContext": "provides (symbol:mbedtls_sha1)"
+     },
+     {
+      "location": "usr/sbin/dropbear",
+      "additionalContext": "uses (implied-by:ssh-rsa (SHA-1 sig))"
+     },
+     {
+      "location": "usr/sbin/pppd",
+      "additionalContext": "uses (constant)"
+     },
+     {
+      "location": "usr/sbin/wpad",
+      "additionalContext": "uses (implied-by:CCMP)"
+     },
+     {
+      "location": "usr/share/hostap/hostapd.uc",
+      "additionalContext": "uses (script-tool:\\.sha1\\()"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:deprecated",
+     "value": "true"
+    },
+    {
+     "name": "bomcheck:in-use",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/SHA-256",
+   "name": "SHA-256",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "bin/busybox",
+      "additionalContext": "uses (constant)"
+     },
+     {
+      "location": "lib/libc.so",
+      "additionalContext": "uses (constant)"
+     },
+     {
+      "location": "lib/modules/6.6.144/drbg.ko",
+      "additionalContext": "provides (kmod)"
+     },
+     {
+      "location": "usr/lib/libmbedcrypto.so.3.6.6",
+      "additionalContext": "provides (symbol:mbedtls_sha256)"
+     },
+     {
+      "location": "usr/sbin/dropbear",
+      "additionalContext": "uses (constant)"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:deprecated",
+     "value": "false"
+    },
+    {
+     "name": "bomcheck:in-use",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/SHA-512",
+   "name": "SHA-512",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "hash"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/libc.so",
+      "additionalContext": "uses (constant)"
+     },
+     {
+      "location": "lib/modules/6.6.144/sha512_generic.ko",
+      "additionalContext": "provides (kmod)"
+     },
+     {
+      "location": "usr/lib/libmbedcrypto.so.3.6.6",
+      "additionalContext": "provides (symbol:mbedtls_sha512)"
+     },
+     {
+      "location": "usr/sbin/dropbear",
+      "additionalContext": "uses (constant)"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:deprecated",
+     "value": "false"
+    },
+    {
+     "name": "bomcheck:in-use",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/TKIP",
+   "name": "TKIP",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "stream-cipher"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.6.144/mac80211.ko",
+      "additionalContext": "provides (kmod)"
+     },
+     {
+      "location": "lib/netifd/netifd-wireless.sh",
+      "additionalContext": "uses (script-tool:wpa_cipher=\"[^\"]*TKIP)"
+     },
+     {
+      "location": "usr/sbin/wpad",
+      "additionalContext": "uses (message:TKIP countermeasures)"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:deprecated",
+     "value": "true"
+    },
+    {
+     "name": "bomcheck:in-use",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/WEP",
+   "name": "WEP",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "stream-cipher"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.6.144/cfg80211.ko",
+      "additionalContext": "provides (kmod)"
+     },
+     {
+      "location": "lib/modules/6.6.144/mac80211.ko",
+      "additionalContext": "provides (kmod)"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:deprecated",
+     "value": "true"
+    },
+    {
+     "name": "bomcheck:in-use",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/X25519",
+   "name": "X25519",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "key-agree",
+     "nistQuantumSecurityLevel": 0
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/sbin/dropbear",
+      "additionalContext": "uses (string:curve25519-sha256)"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:deprecated",
+     "value": "false"
+    },
+    {
+     "name": "bomcheck:in-use",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/ssh-rsa (SHA-1 sig)",
+   "name": "ssh-rsa (SHA-1 sig)",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "algorithmProperties": {
+     "primitive": "signature",
+     "nistQuantumSecurityLevel": 0
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/sbin/dropbear",
+      "additionalContext": "uses (string:ssh-rsa)"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:deprecated",
+     "value": "true"
+    },
+    {
+     "name": "bomcheck:in-use",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/9a6ec012e1a7da9d",
+   "name": "C=ES,O=ACCV,OU=PKIACCV,CN=ACCVRAIZ1",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "C=ES,O=ACCV,OU=PKIACCV,CN=ACCVRAIZ1",
+     "issuerName": "C=ES,O=ACCV,OU=PKIACCV,CN=ACCVRAIZ1",
+     "notValidAfter": "2030-12-31T09:37:37+00:00",
+     "signatureAlgorithmRef": "sha1",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "9a6ec012e1a7da9dbe34194d478ad7c0db1822fb071df12981496ed104384113"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/ebc5570c29018c4d",
+   "name": "OU=AC RAIZ FNMT-RCM,O=FNMT-RCM,C=ES",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "OU=AC RAIZ FNMT-RCM,O=FNMT-RCM,C=ES",
+     "issuerName": "OU=AC RAIZ FNMT-RCM,O=FNMT-RCM,C=ES",
+     "notValidAfter": "2030-01-01T00:00:00+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "ebc5570c29018c4d67b1aa127baf12f703b4611ebc17b7dab5573894179b93fa"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/554153b13d2cf9dd",
+   "name": "CN=AC RAIZ FNMT-RCM SERVIDORES SEGUROS,2.5.4.97=VATES-Q2826004J,OU=Ceres,O=FNMT-RCM,C=ES",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=AC RAIZ FNMT-RCM SERVIDORES SEGUROS,2.5.4.97=VATES-Q2826004J,OU=Ceres,O=FNMT-RCM,C=ES",
+     "issuerName": "CN=AC RAIZ FNMT-RCM SERVIDORES SEGUROS,2.5.4.97=VATES-Q2826004J,OU=Ceres,O=FNMT-RCM,C=ES",
+     "notValidAfter": "2043-12-20T09:37:33+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "554153b13d2cf9ddb753bfbe1a4e0ae08d0aa4187058fe60a2b862b2e4b87bcb"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/fb8fec759169b910",
+   "name": "CN=ANF Secure Server Root CA,OU=ANF CA Raiz,O=ANF Autoridad de Certificacion,C=ES,2.5.4.5=G63287510",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=ANF Secure Server Root CA,OU=ANF CA Raiz,O=ANF Autoridad de Certificacion,C=ES,2.5.4.5=G63287510",
+     "issuerName": "CN=ANF Secure Server Root CA,OU=ANF CA Raiz,O=ANF Autoridad de Certificacion,C=ES,2.5.4.5=G63287510",
+     "notValidAfter": "2039-08-30T10:00:38+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "fb8fec759169b9106b1e511644c618c51304373f6c0643088d8beffd1b997599"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/55926084ec963a64",
+   "name": "CN=Actalis Authentication Root CA,O=Actalis S.p.A./03358520967,L=Milan,C=IT",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Actalis Authentication Root CA,O=Actalis S.p.A./03358520967,L=Milan,C=IT",
+     "issuerName": "CN=Actalis Authentication Root CA,O=Actalis S.p.A./03358520967,L=Milan,C=IT",
+     "notValidAfter": "2030-09-22T11:22:02+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "55926084ec963a64b96e2abe01ce0ba86a64fbfebcc7aab5afc155b37fd76066"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/8ecde6884f3d87b1",
+   "name": "CN=Amazon Root CA 1,O=Amazon,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Amazon Root CA 1,O=Amazon,C=US",
+     "issuerName": "CN=Amazon Root CA 1,O=Amazon,C=US",
+     "notValidAfter": "2038-01-17T00:00:00+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "8ecde6884f3d87b1125ba31ac3fcb13d7016de7f57cc904fe1cb97c6ae98196e"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-2048"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/1ba5b2aa8c65401a",
+   "name": "CN=Amazon Root CA 2,O=Amazon,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Amazon Root CA 2,O=Amazon,C=US",
+     "issuerName": "CN=Amazon Root CA 2,O=Amazon,C=US",
+     "notValidAfter": "2040-05-26T00:00:00+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "1ba5b2aa8c65401a82960118f80bec4f62304d83cec4713a19c39c011ea46db4"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/18ce6cfe7bf14e60",
+   "name": "CN=Amazon Root CA 3,O=Amazon,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Amazon Root CA 3,O=Amazon,C=US",
+     "issuerName": "CN=Amazon Root CA 3,O=Amazon,C=US",
+     "notValidAfter": "2040-05-26T00:00:00+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "18ce6cfe7bf14e60b2e347b8dfe868cb31d02ebb3ada271569f50343b46db3a4"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-256"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/e35d28419ed02025",
+   "name": "CN=Amazon Root CA 4,O=Amazon,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Amazon Root CA 4,O=Amazon,C=US",
+     "issuerName": "CN=Amazon Root CA 4,O=Amazon,C=US",
+     "notValidAfter": "2040-05-26T00:00:00+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e35d28419ed02025cfa69038cd623962458da5c695fbdea3c22b0bfb25897092"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/f356bea244b7a91e",
+   "name": "C=DE,O=Atos,CN=Atos TrustedRoot 2011",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "C=DE,O=Atos,CN=Atos TrustedRoot 2011",
+     "issuerName": "C=DE,O=Atos,CN=Atos TrustedRoot 2011",
+     "notValidAfter": "2030-12-31T23:59:59+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f356bea244b7a91eb35d53ca9ad7864ace018e2d35d5f8f96ddf68a6f41aa474"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-2048"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/b2fae53e14ccd7ab",
+   "name": "C=DE,O=Atos,CN=Atos TrustedRoot Root CA ECC TLS 2021",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "C=DE,O=Atos,CN=Atos TrustedRoot Root CA ECC TLS 2021",
+     "issuerName": "C=DE,O=Atos,CN=Atos TrustedRoot Root CA ECC TLS 2021",
+     "notValidAfter": "2041-04-17T09:26:22+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b2fae53e14ccd7ab9212064701ae279c1d8988facb775fa8a008914e663988a8"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/81a9088ea59fb364",
+   "name": "C=DE,O=Atos,CN=Atos TrustedRoot Root CA RSA TLS 2021",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "C=DE,O=Atos,CN=Atos TrustedRoot Root CA RSA TLS 2021",
+     "issuerName": "C=DE,O=Atos,CN=Atos TrustedRoot Root CA RSA TLS 2021",
+     "notValidAfter": "2041-04-17T09:21:09+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "81a9088ea59fb364c548a6f85559099b6f0405efbf18e5324ec9f457ba00112f"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/57de0583efd2b26e",
+   "name": "CN=Autoridad de Certificacion Firmaprofesional CIF A62634068,C=ES",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Autoridad de Certificacion Firmaprofesional CIF A62634068,C=ES",
+     "issuerName": "CN=Autoridad de Certificacion Firmaprofesional CIF A62634068,C=ES",
+     "notValidAfter": "2036-05-05T15:22:07+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "57de0583efd2b26e0361da99da9df4648def7ee8441c3b728afa9bcde0f9b26a"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/f3896f88fe7c0a88",
+   "name": "CN=BJCA Global Root CA1,O=BEIJING CERTIFICATE AUTHORITY,C=CN",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=BJCA Global Root CA1,O=BEIJING CERTIFICATE AUTHORITY,C=CN",
+     "issuerName": "CN=BJCA Global Root CA1,O=BEIJING CERTIFICATE AUTHORITY,C=CN",
+     "notValidAfter": "2044-12-12T03:16:17+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f3896f88fe7c0a882766a7fa6ad2749fb57a7f3e98fb769c1fa7b09c2c44d5ae"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/574df6931e278039",
+   "name": "CN=BJCA Global Root CA2,O=BEIJING CERTIFICATE AUTHORITY,C=CN",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=BJCA Global Root CA2,O=BEIJING CERTIFICATE AUTHORITY,C=CN",
+     "issuerName": "CN=BJCA Global Root CA2,O=BEIJING CERTIFICATE AUTHORITY,C=CN",
+     "notValidAfter": "2044-12-12T03:18:21+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "574df6931e278039667b720afdc1600fc27eb66dd3092979fb73856487212882"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/9a114025197c5bb9",
+   "name": "CN=Buypass Class 2 Root CA,O=Buypass AS-983163327,C=NO",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Buypass Class 2 Root CA,O=Buypass AS-983163327,C=NO",
+     "issuerName": "CN=Buypass Class 2 Root CA,O=Buypass AS-983163327,C=NO",
+     "notValidAfter": "2040-10-26T08:38:03+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "9a114025197c5bb95d94e63d55cd43790847b646b23cdf11ada4a00eff15fb48"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/edf7ebbca27a2a38",
+   "name": "CN=Buypass Class 3 Root CA,O=Buypass AS-983163327,C=NO",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Buypass Class 3 Root CA,O=Buypass AS-983163327,C=NO",
+     "issuerName": "CN=Buypass Class 3 Root CA,O=Buypass AS-983163327,C=NO",
+     "notValidAfter": "2040-10-26T08:28:58+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "edf7ebbca27a2a384d387b7d4010c666e2edb4843e4c29b4ae1d5b9332e6b24d"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/e23d4a036d7b70e9",
+   "name": "CN=CA Disig Root R2,O=Disig a.s.,L=Bratislava,C=SK",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=CA Disig Root R2,O=Disig a.s.,L=Bratislava,C=SK",
+     "issuerName": "CN=CA Disig Root R2,O=Disig a.s.,L=Bratislava,C=SK",
+     "notValidAfter": "2042-07-19T09:15:30+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e23d4a036d7b70e9f595b1422079d2b91edfbb1fb651a0633eaa8a9dc5f80703"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/5cc3d78e4e1d5e45",
+   "name": "CN=CFCA EV ROOT,O=China Financial Certification Authority,C=CN",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=CFCA EV ROOT,O=China Financial Certification Authority,C=CN",
+     "issuerName": "CN=CFCA EV ROOT,O=China Financial Certification Authority,C=CN",
+     "notValidAfter": "2029-12-31T03:07:01+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5cc3d78e4e1d5e45547a04e6873e64f90cf9536d1ccc2ef800f355c4c5fd70fd"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/1793927a06145497",
+   "name": "CN=COMODO ECC Certification Authority,O=COMODO CA Limited,L=Salford,ST=Greater Manchester,C=GB",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=COMODO ECC Certification Authority,O=COMODO CA Limited,L=Salford,ST=Greater Manchester,C=GB",
+     "issuerName": "CN=COMODO ECC Certification Authority,O=COMODO CA Limited,L=Salford,ST=Greater Manchester,C=GB",
+     "notValidAfter": "2038-01-18T23:59:59+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "1793927a0614549789adce2f8f34f7f0b66d0f3ae3a3b84d21ec15dbba4fadc7"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/52f0e1c4e58ec629",
+   "name": "CN=COMODO RSA Certification Authority,O=COMODO CA Limited,L=Salford,ST=Greater Manchester,C=GB",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=COMODO RSA Certification Authority,O=COMODO CA Limited,L=Salford,ST=Greater Manchester,C=GB",
+     "issuerName": "CN=COMODO RSA Certification Authority,O=COMODO CA Limited,L=Salford,ST=Greater Manchester,C=GB",
+     "notValidAfter": "2038-01-18T23:59:59+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "52f0e1c4e58ec629291b60317f074671b85d7ea80d5b07273463534b32b40234"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/b4585f22e4ac756a",
+   "name": "CN=Certainly Root E1,O=Certainly,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Certainly Root E1,O=Certainly,C=US",
+     "issuerName": "CN=Certainly Root E1,O=Certainly,C=US",
+     "notValidAfter": "2046-04-01T00:00:00+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b4585f22e4ac756a4e8612a1361c5d9d031a93fd84febb778fa3068b0fc42dc2"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/77b82cd8644c4305",
+   "name": "CN=Certainly Root R1,O=Certainly,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Certainly Root R1,O=Certainly,C=US",
+     "issuerName": "CN=Certainly Root R1,O=Certainly,C=US",
+     "notValidAfter": "2046-04-01T00:00:00+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "77b82cd8644c4305f7acc5cb156b45675004033d51c60c6202a8e0c33467d3a0"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/d48d3d23eedb50a4",
+   "name": "CN=Certigna Root CA,OU=0002 48146308100036,O=Dhimyotis,C=FR",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Certigna Root CA,OU=0002 48146308100036,O=Dhimyotis,C=FR",
+     "issuerName": "CN=Certigna Root CA,OU=0002 48146308100036,O=Dhimyotis,C=FR",
+     "notValidAfter": "2033-10-01T08:32:27+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d48d3d23eedb50a459e55197601c27774b9d7b18c94d5a059511a10250b93168"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/6b328085625318aa",
+   "name": "CN=Certum EC-384 CA,OU=Certum Certification Authority,O=Asseco Data Systems S.A.,C=PL",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Certum EC-384 CA,OU=Certum Certification Authority,O=Asseco Data Systems S.A.,C=PL",
+     "issuerName": "CN=Certum EC-384 CA,OU=Certum Certification Authority,O=Asseco Data Systems S.A.,C=PL",
+     "notValidAfter": "2043-03-26T07:24:54+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "6b328085625318aa50d173c98d8bda09d57e27413d114cf787a0f5d06c030cf6"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/5c58468d55f58e49",
+   "name": "CN=Certum Trusted Network CA,OU=Certum Certification Authority,O=Unizeto Technologies S.A.,C=PL",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Certum Trusted Network CA,OU=Certum Certification Authority,O=Unizeto Technologies S.A.,C=PL",
+     "issuerName": "CN=Certum Trusted Network CA,OU=Certum Certification Authority,O=Unizeto Technologies S.A.,C=PL",
+     "notValidAfter": "2029-12-31T12:07:37+00:00",
+     "signatureAlgorithmRef": "sha1",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5c58468d55f58e497e743982d2b50010b6d165374acf83a7d4a32db768c4408e"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-2048"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/b676f2eddae8775c",
+   "name": "CN=Certum Trusted Network CA 2,OU=Certum Certification Authority,O=Unizeto Technologies S.A.,C=PL",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Certum Trusted Network CA 2,OU=Certum Certification Authority,O=Unizeto Technologies S.A.,C=PL",
+     "issuerName": "CN=Certum Trusted Network CA 2,OU=Certum Certification Authority,O=Unizeto Technologies S.A.,C=PL",
+     "notValidAfter": "2046-10-06T08:39:56+00:00",
+     "signatureAlgorithmRef": "sha512",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b676f2eddae8775cd36cb0f63cd1d4603961f49e6265ba013a2f0307b6d0b804"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/fe7696573855773e",
+   "name": "CN=Certum Trusted Root CA,OU=Certum Certification Authority,O=Asseco Data Systems S.A.,C=PL",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Certum Trusted Root CA,OU=Certum Certification Authority,O=Asseco Data Systems S.A.,C=PL",
+     "issuerName": "CN=Certum Trusted Root CA,OU=Certum Certification Authority,O=Asseco Data Systems S.A.,C=PL",
+     "notValidAfter": "2043-03-16T12:10:13+00:00",
+     "signatureAlgorithmRef": "sha512",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "fe7696573855773e37a95e7ad4d9cc96c30157c15d31765ba9b15704e1ae78fd"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/e59aaa816009c22b",
+   "name": "CN=D-TRUST BR Root CA 1 2020,O=D-Trust GmbH,C=DE",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=D-TRUST BR Root CA 1 2020,O=D-Trust GmbH,C=DE",
+     "issuerName": "CN=D-TRUST BR Root CA 1 2020,O=D-Trust GmbH,C=DE",
+     "notValidAfter": "2035-02-11T09:44:59+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e59aaa816009c22bff5b25bad37df306f049797c1f81d85ab089e657bd8f0044"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/0552e6f83fdf65e8",
+   "name": "CN=D-TRUST BR Root CA 2 2023,O=D-Trust GmbH,C=DE",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=D-TRUST BR Root CA 2 2023,O=D-Trust GmbH,C=DE",
+     "issuerName": "CN=D-TRUST BR Root CA 2 2023,O=D-Trust GmbH,C=DE",
+     "notValidAfter": "2038-05-09T08:56:30+00:00",
+     "signatureAlgorithmRef": "sha512",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "0552e6f83fdf65e8fa9670e666df28a4e21340b510cbe52566f97c4fb94b2bd1"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/08170d1aa3645390",
+   "name": "CN=D-TRUST EV Root CA 1 2020,O=D-Trust GmbH,C=DE",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=D-TRUST EV Root CA 1 2020,O=D-Trust GmbH,C=DE",
+     "issuerName": "CN=D-TRUST EV Root CA 1 2020,O=D-Trust GmbH,C=DE",
+     "notValidAfter": "2035-02-11T09:59:59+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "08170d1aa36453901a2f959245e347db0c8d37abaabc56b81aa100dc958970db"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/8e8221b2e7d40078",
+   "name": "CN=D-TRUST EV Root CA 2 2023,O=D-Trust GmbH,C=DE",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=D-TRUST EV Root CA 2 2023,O=D-Trust GmbH,C=DE",
+     "issuerName": "CN=D-TRUST EV Root CA 2 2023,O=D-Trust GmbH,C=DE",
+     "notValidAfter": "2038-05-09T09:10:32+00:00",
+     "signatureAlgorithmRef": "sha512",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "8e8221b2e7d4007836a1672f0dcc299c33bc07d316f132fa1a206d587150f1ce"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/49e7a442acf0ea62",
+   "name": "CN=D-TRUST Root Class 3 CA 2 2009,O=D-Trust GmbH,C=DE",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=D-TRUST Root Class 3 CA 2 2009,O=D-Trust GmbH,C=DE",
+     "issuerName": "CN=D-TRUST Root Class 3 CA 2 2009,O=D-Trust GmbH,C=DE",
+     "notValidAfter": "2029-11-05T08:35:58+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "49e7a442acf0ea6287050054b52564b650e4f49e42e348d6aa38e039e957b1c1"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-2048"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/eec5496b988ce986",
+   "name": "CN=D-TRUST Root Class 3 CA 2 EV 2009,O=D-Trust GmbH,C=DE",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=D-TRUST Root Class 3 CA 2 EV 2009,O=D-Trust GmbH,C=DE",
+     "issuerName": "CN=D-TRUST Root Class 3 CA 2 EV 2009,O=D-Trust GmbH,C=DE",
+     "notValidAfter": "2029-11-05T08:50:46+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "eec5496b988ce98625b934092eec2908bed0b0f316c2d4730c84eaf1f3d34881"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-2048"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/7d05ebb682339f8c",
+   "name": "CN=DigiCert Assured ID Root G2,OU=www.digicert.com,O=DigiCert Inc,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=DigiCert Assured ID Root G2,OU=www.digicert.com,O=DigiCert Inc,C=US",
+     "issuerName": "CN=DigiCert Assured ID Root G2,OU=www.digicert.com,O=DigiCert Inc,C=US",
+     "notValidAfter": "2038-01-15T12:00:00+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7d05ebb682339f8c9451ee094eebfefa7953a114edb2f44949452fab7d2fc185"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-2048"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/7e37cb8b4c47090c",
+   "name": "CN=DigiCert Assured ID Root G3,OU=www.digicert.com,O=DigiCert Inc,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=DigiCert Assured ID Root G3,OU=www.digicert.com,O=DigiCert Inc,C=US",
+     "issuerName": "CN=DigiCert Assured ID Root G3,OU=www.digicert.com,O=DigiCert Inc,C=US",
+     "notValidAfter": "2038-01-15T12:00:00+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7e37cb8b4c47090cab36551ba6f45db840680fba166a952db100717f43053fc2"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/cb3ccbb76031e5e0",
+   "name": "CN=DigiCert Global Root G2,OU=www.digicert.com,O=DigiCert Inc,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=DigiCert Global Root G2,OU=www.digicert.com,O=DigiCert Inc,C=US",
+     "issuerName": "CN=DigiCert Global Root G2,OU=www.digicert.com,O=DigiCert Inc,C=US",
+     "notValidAfter": "2038-01-15T12:00:00+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "cb3ccbb76031e5e0138f8dd39a23f9de47ffc35e43c1144cea27d46a5ab1cb5f"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-2048"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/31ad6648f8104138",
+   "name": "CN=DigiCert Global Root G3,OU=www.digicert.com,O=DigiCert Inc,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=DigiCert Global Root G3,OU=www.digicert.com,O=DigiCert Inc,C=US",
+     "issuerName": "CN=DigiCert Global Root G3,OU=www.digicert.com,O=DigiCert Inc,C=US",
+     "notValidAfter": "2038-01-15T12:00:00+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "31ad6648f8104138c738f39ea4320133393e3a18cc02296ef97c2ac9ef6731d0"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/018e13f0772532cf",
+   "name": "CN=DigiCert TLS ECC P384 Root G5,O=DigiCert\\, Inc.,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=DigiCert TLS ECC P384 Root G5,O=DigiCert\\, Inc.,C=US",
+     "issuerName": "CN=DigiCert TLS ECC P384 Root G5,O=DigiCert\\, Inc.,C=US",
+     "notValidAfter": "2046-01-14T23:59:59+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "018e13f0772532cf809bd1b17281867283fc48c6e13be9c69812854a490c1b05"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/371a00dc0533b372",
+   "name": "CN=DigiCert TLS RSA4096 Root G5,O=DigiCert\\, Inc.,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=DigiCert TLS RSA4096 Root G5,O=DigiCert\\, Inc.,C=US",
+     "issuerName": "CN=DigiCert TLS RSA4096 Root G5,O=DigiCert\\, Inc.,C=US",
+     "notValidAfter": "2046-01-14T23:59:59+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/552f7bdcf1a7af9e",
+   "name": "CN=DigiCert Trusted Root G4,OU=www.digicert.com,O=DigiCert Inc,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=DigiCert Trusted Root G4,OU=www.digicert.com,O=DigiCert Inc,C=US",
+     "issuerName": "CN=DigiCert Trusted Root G4,OU=www.digicert.com,O=DigiCert Inc,C=US",
+     "notValidAfter": "2038-01-15T12:00:00+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/73c176434f1bc6d5",
+   "name": "CN=Entrust Root Certification Authority,OU=(c) 2006 Entrust\\, Inc.,OU=www.entrust.net/CPS is incorporated by reference,O",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Entrust Root Certification Authority,OU=(c) 2006 Entrust\\, Inc.,OU=www.entrust.net/CPS is incorporated by reference,O=Entrust\\, Inc.,C=US",
+     "issuerName": "CN=Entrust Root Certification Authority,OU=(c) 2006 Entrust\\, Inc.,OU=www.entrust.net/CPS is incorporated by reference,O=Entrust\\, Inc.,C=US",
+     "notValidAfter": "2026-11-27T20:53:42+00:00",
+     "signatureAlgorithmRef": "sha1",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "73c176434f1bc6d5adf45b0e76e727287c8de57616c1e6e6141a2b2cbc7d8e4c"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-2048"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/bfff8fd04433487d",
+   "name": "CN=GDCA TrustAUTH R5 ROOT,O=GUANG DONG CERTIFICATE AUTHORITY CO.\\,LTD.,C=CN",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=GDCA TrustAUTH R5 ROOT,O=GUANG DONG CERTIFICATE AUTHORITY CO.\\,LTD.,C=CN",
+     "issuerName": "CN=GDCA TrustAUTH R5 ROOT,O=GUANG DONG CERTIFICATE AUTHORITY CO.\\,LTD.,C=CN",
+     "notValidAfter": "2040-12-31T15:59:59+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "bfff8fd04433487d6a8aa60c1a29767a9fc2bbb05e420f713a13b992891d3893"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/d947432abde7b7fa",
+   "name": "CN=GTS Root R1,O=Google Trust Services LLC,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=GTS Root R1,O=Google Trust Services LLC,C=US",
+     "issuerName": "CN=GTS Root R1,O=Google Trust Services LLC,C=US",
+     "notValidAfter": "2036-06-22T00:00:00+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d947432abde7b7fa90fc2e6b59101b1280e0e1c7e4e40fa3c6887fff57a7f4cf"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/34d8a73ee208d9bc",
+   "name": "CN=GTS Root R3,O=Google Trust Services LLC,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=GTS Root R3,O=Google Trust Services LLC,C=US",
+     "issuerName": "CN=GTS Root R3,O=Google Trust Services LLC,C=US",
+     "notValidAfter": "2036-06-22T00:00:00+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "34d8a73ee208d9bcdb0d956520934b4e40e69482596e8b6f73c8426b010a6f48"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/349dfa4058c5e263",
+   "name": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
+     "issuerName": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
+     "notValidAfter": "2036-06-22T00:00:00+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "349dfa4058c5e263123b398ae795573c4e1313c83fe68f93556cd5e8031b3c7d"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/b085d70b964f191a",
+   "name": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign ECC Root CA - R4",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign ECC Root CA - R4",
+     "issuerName": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign ECC Root CA - R4",
+     "notValidAfter": "2038-01-19T03:14:07+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b085d70b964f191a73e4af0d54ae7a0e07aafdaf9b71dd0862138ab7325a24a2"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-256"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/179fbc148a3dd00f",
+   "name": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign ECC Root CA - R5",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign ECC Root CA - R5",
+     "issuerName": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign ECC Root CA - R5",
+     "notValidAfter": "2038-01-19T03:14:07+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "179fbc148a3dd00fd24ea13458cc43bfa7f59c8182d783a513f6ebec100c8924"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/cbb522d7b7f127ad",
+   "name": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign Root CA - R3",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign Root CA - R3",
+     "issuerName": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign Root CA - R3",
+     "notValidAfter": "2029-03-18T10:00:00+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "cbb522d7b7f127ad6a0113865bdf1cd4102e7d0759af635a7cf4720dc963c53b"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-2048"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/2cabeafe37d06ca2",
+   "name": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign Root CA - R6",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign Root CA - R6",
+     "issuerName": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign Root CA - R6",
+     "notValidAfter": "2034-12-10T00:00:00+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/cbb9c44d84b8043e",
+   "name": "CN=GlobalSign Root E46,O=GlobalSign nv-sa,C=BE",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=GlobalSign Root E46,O=GlobalSign nv-sa,C=BE",
+     "issuerName": "CN=GlobalSign Root E46,O=GlobalSign nv-sa,C=BE",
+     "notValidAfter": "2046-03-20T00:00:00+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "cbb9c44d84b8043e1050ea31a69f514955d7bfd2e2c6b49301019ad61d9f5058"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/4fa3126d8d3a11d1",
+   "name": "CN=GlobalSign Root R46,O=GlobalSign nv-sa,C=BE",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=GlobalSign Root R46,O=GlobalSign nv-sa,C=BE",
+     "issuerName": "CN=GlobalSign Root R46,O=GlobalSign nv-sa,C=BE",
+     "notValidAfter": "2046-03-20T00:00:00+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "4fa3126d8d3a11d1c4855a4f807cbad6cf919d3a5a88b03bea2c6372d93c40c9"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/45140b3247eb9cc8",
+   "name": "CN=Go Daddy Root Certificate Authority - G2,O=GoDaddy.com\\, Inc.,L=Scottsdale,ST=Arizona,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Go Daddy Root Certificate Authority - G2,O=GoDaddy.com\\, Inc.,L=Scottsdale,ST=Arizona,C=US",
+     "issuerName": "CN=Go Daddy Root Certificate Authority - G2,O=GoDaddy.com\\, Inc.,L=Scottsdale,ST=Arizona,C=US",
+     "notValidAfter": "2037-12-31T23:59:59+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "45140b3247eb9cc8c5b4f0d7b53091f73292089e6e5a63e2749dd3aca9198eda"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-2048"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/3f99cc474acfce4d",
+   "name": "CN=HARICA TLS ECC Root CA 2021,O=Hellenic Academic and Research Institutions CA,C=GR",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=HARICA TLS ECC Root CA 2021,O=Hellenic Academic and Research Institutions CA,C=GR",
+     "issuerName": "CN=HARICA TLS ECC Root CA 2021,O=Hellenic Academic and Research Institutions CA,C=GR",
+     "notValidAfter": "2045-02-13T11:01:09+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "3f99cc474acfce4dfed58794665e478d1547739f2e780f1bb4ca9b133097d401"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/d95d0e8eda79525b",
+   "name": "CN=HARICA TLS RSA Root CA 2021,O=Hellenic Academic and Research Institutions CA,C=GR",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=HARICA TLS RSA Root CA 2021,O=Hellenic Academic and Research Institutions CA,C=GR",
+     "issuerName": "CN=HARICA TLS RSA Root CA 2021,O=Hellenic Academic and Research Institutions CA,C=GR",
+     "notValidAfter": "2045-02-13T10:55:37+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d95d0e8eda79525bf9beb11b14d2100d3294985f0c62d9fabd9cd999eccb7b1d"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/44b545aa8a25e65a",
+   "name": "CN=Hellenic Academic and Research Institutions ECC RootCA 2015,O=Hellenic Academic and Research Institutions Cert. Autho",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Hellenic Academic and Research Institutions ECC RootCA 2015,O=Hellenic Academic and Research Institutions Cert. Authority,L=Athens,C=GR",
+     "issuerName": "CN=Hellenic Academic and Research Institutions ECC RootCA 2015,O=Hellenic Academic and Research Institutions Cert. Authority,L=Athens,C=GR",
+     "notValidAfter": "2040-06-30T10:37:12+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "44b545aa8a25e65a73ca15dc27fc36d24c1cb9953a066539b11582dc487b4833"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/a040929a02ce53b4",
+   "name": "CN=Hellenic Academic and Research Institutions RootCA 2015,O=Hellenic Academic and Research Institutions Cert. Authority",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Hellenic Academic and Research Institutions RootCA 2015,O=Hellenic Academic and Research Institutions Cert. Authority,L=Athens,C=GR",
+     "issuerName": "CN=Hellenic Academic and Research Institutions RootCA 2015,O=Hellenic Academic and Research Institutions Cert. Authority,L=Athens,C=GR",
+     "notValidAfter": "2040-06-30T10:11:21+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a040929a02ce53b4acf4f2ffc6981ce4496f755e6d45fe0b2a692bcd52523f36"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/f015ce3cc239bfef",
+   "name": "CN=HiPKI Root CA - G1,O=Chunghwa Telecom Co.\\, Ltd.,C=TW",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=HiPKI Root CA - G1,O=Chunghwa Telecom Co.\\, Ltd.,C=TW",
+     "issuerName": "CN=HiPKI Root CA - G1,O=Chunghwa Telecom Co.\\, Ltd.,C=TW",
+     "notValidAfter": "2037-12-31T15:59:59+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f015ce3cc239bfef064be9f1d2c417e1a0264a0a94be1f0c8d121864eb6949cc"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/5a2fc03f0c83b090",
+   "name": "CN=Hongkong Post Root CA 3,O=Hongkong Post,L=Hong Kong,ST=Hong Kong,C=HK",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Hongkong Post Root CA 3,O=Hongkong Post,L=Hong Kong,ST=Hong Kong,C=HK",
+     "issuerName": "CN=Hongkong Post Root CA 3,O=Hongkong Post,L=Hong Kong,ST=Hong Kong,C=HK",
+     "notValidAfter": "2042-06-03T02:29:46+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5a2fc03f0c83b090bbfa40604b0988446c7636183df9846e17101a447fb8efd6"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/96bcec06264976f3",
+   "name": "CN=ISRG Root X1,O=Internet Security Research Group,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=ISRG Root X1,O=Internet Security Research Group,C=US",
+     "issuerName": "CN=ISRG Root X1,O=Internet Security Research Group,C=US",
+     "notValidAfter": "2035-06-04T11:04:38+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "96bcec06264976f37460779acf28c5a7cfe8a3c0aae11a8ffcee05c0bddf08c6"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/69729b8e15a86efc",
+   "name": "CN=ISRG Root X2,O=Internet Security Research Group,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=ISRG Root X2,O=Internet Security Research Group,C=US",
+     "issuerName": "CN=ISRG Root X2,O=Internet Security Research Group,C=US",
+     "notValidAfter": "2040-09-17T16:00:00+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "69729b8e15a86efc177a57afb7171dfc64add28c2fca8cf1507e34453ccb1470"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/5d56499be4d2e08b",
+   "name": "CN=IdenTrust Commercial Root CA 1,O=IdenTrust,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=IdenTrust Commercial Root CA 1,O=IdenTrust,C=US",
+     "issuerName": "CN=IdenTrust Commercial Root CA 1,O=IdenTrust,C=US",
+     "notValidAfter": "2034-01-16T18:12:23+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5d56499be4d2e08bcfcad08a3e38723d50503bde706948e42f55603019e528ae"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/30d0895a9a448a26",
+   "name": "CN=IdenTrust Public Sector Root CA 1,O=IdenTrust,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=IdenTrust Public Sector Root CA 1,O=IdenTrust,C=US",
+     "issuerName": "CN=IdenTrust Public Sector Root CA 1,O=IdenTrust,C=US",
+     "notValidAfter": "2034-01-16T17:53:32+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "30d0895a9a448a262091635522d1f52010b5867acae12c78ef958fd4f4389f2f"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/2530cc8e98321502",
+   "name": "CN=Izenpe.com,O=IZENPE S.A.,C=ES",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Izenpe.com,O=IZENPE S.A.,C=ES",
+     "issuerName": "CN=Izenpe.com,O=IZENPE S.A.,C=ES",
+     "notValidAfter": "2037-12-13T08:27:25+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2530cc8e98321502bad96f9b1fba1b099e2d299e0f4548bb914f363bc0d4531f"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/3c5f81fea5fab82c",
+   "name": "1.2.840.113549.1.9.1=info@e-szigno.hu,CN=Microsec e-Szigno Root CA 2009,O=Microsec Ltd.,L=Budapest,C=HU",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "1.2.840.113549.1.9.1=info@e-szigno.hu,CN=Microsec e-Szigno Root CA 2009,O=Microsec Ltd.,L=Budapest,C=HU",
+     "issuerName": "1.2.840.113549.1.9.1=info@e-szigno.hu,CN=Microsec e-Szigno Root CA 2009,O=Microsec Ltd.,L=Budapest,C=HU",
+     "notValidAfter": "2029-12-30T11:30:18+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "3c5f81fea5fab82c64bfa2eaecafcde8e077fc8620a7cae537163df36edbf378"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-2048"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/358df39d764af9e1",
+   "name": "CN=Microsoft ECC Root Certificate Authority 2017,O=Microsoft Corporation,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Microsoft ECC Root Certificate Authority 2017,O=Microsoft Corporation,C=US",
+     "issuerName": "CN=Microsoft ECC Root Certificate Authority 2017,O=Microsoft Corporation,C=US",
+     "notValidAfter": "2042-07-18T23:16:04+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "358df39d764af9e1b766e9c972df352ee15cfac227af6ad1d70e8e4a6edcba02"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/c741f70f4b2a8d88",
+   "name": "CN=Microsoft RSA Root Certificate Authority 2017,O=Microsoft Corporation,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Microsoft RSA Root Certificate Authority 2017,O=Microsoft Corporation,C=US",
+     "issuerName": "CN=Microsoft RSA Root Certificate Authority 2017,O=Microsoft Corporation,C=US",
+     "notValidAfter": "2042-07-18T23:00:23+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "c741f70f4b2a8d88bf2e71c14122ef53ef10eba0cfa5e64cfa20f418853073e0"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/88f438dcf8ffd1fa",
+   "name": "CN=NAVER Global Root Certification Authority,O=NAVER BUSINESS PLATFORM Corp.,C=KR",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=NAVER Global Root Certification Authority,O=NAVER BUSINESS PLATFORM Corp.,C=KR",
+     "issuerName": "CN=NAVER Global Root Certification Authority,O=NAVER BUSINESS PLATFORM Corp.,C=KR",
+     "notValidAfter": "2037-08-18T23:59:59+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "88f438dcf8ffd1fa8f429115ffe5f82ae1e06e0c70c375faad717b34a49e7265"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/6c61dac3a2def031",
+   "name": "CN=NetLock Arany (Class Gold) F\u0151tan\u00fas\u00edtv\u00e1ny,OU=Tan\u00fas\u00edtv\u00e1nykiad\u00f3k (Certification Services),O=NetLock Kft.,L=Budapest,C=HU",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=NetLock Arany (Class Gold) F\u0151tan\u00fas\u00edtv\u00e1ny,OU=Tan\u00fas\u00edtv\u00e1nykiad\u00f3k (Certification Services),O=NetLock Kft.,L=Budapest,C=HU",
+     "issuerName": "CN=NetLock Arany (Class Gold) F\u0151tan\u00fas\u00edtv\u00e1ny,OU=Tan\u00fas\u00edtv\u00e1nykiad\u00f3k (Certification Services),O=NetLock Kft.,L=Budapest,C=HU",
+     "notValidAfter": "2028-12-06T15:08:21+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "6c61dac3a2def031506be036d2a6fe401994fbd13df9c8d466599274c446ec98"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-2048"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/eec997c0c30f216f",
+   "name": "CN=OISTE Server Root ECC G1,O=OISTE Foundation,C=CH",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=OISTE Server Root ECC G1,O=OISTE Foundation,C=CH",
+     "issuerName": "CN=OISTE Server Root ECC G1,O=OISTE Foundation,C=CH",
+     "notValidAfter": "2048-05-24T14:42:27+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "eec997c0c30f216f7e3b8b307d2bae42412d753fc8219dafd1520b2572850f49"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/9ae36232a5189ffd",
+   "name": "CN=OISTE Server Root RSA G1,O=OISTE Foundation,C=CH",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=OISTE Server Root RSA G1,O=OISTE Foundation,C=CH",
+     "issuerName": "CN=OISTE Server Root RSA G1,O=OISTE Foundation,C=CH",
+     "notValidAfter": "2048-05-24T14:37:15+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "9ae36232a5189ffddb353dfd26520c015395d22777dac59db57b98c089a651e6"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/6b9c08e86eb0f767",
+   "name": "CN=OISTE WISeKey Global Root GB CA,OU=OISTE Foundation Endorsed,O=WISeKey,C=CH",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=OISTE WISeKey Global Root GB CA,OU=OISTE Foundation Endorsed,O=WISeKey,C=CH",
+     "issuerName": "CN=OISTE WISeKey Global Root GB CA,OU=OISTE Foundation Endorsed,O=WISeKey,C=CH",
+     "notValidAfter": "2039-12-01T15:10:31+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "6b9c08e86eb0f767cfad65cd98b62149e5494a67f5845e7bd1ed019f27b86bd6"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-2048"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/8560f91c3624daba",
+   "name": "CN=OISTE WISeKey Global Root GC CA,OU=OISTE Foundation Endorsed,O=WISeKey,C=CH",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=OISTE WISeKey Global Root GC CA,OU=OISTE Foundation Endorsed,O=WISeKey,C=CH",
+     "issuerName": "CN=OISTE WISeKey Global Root GC CA,OU=OISTE Foundation Endorsed,O=WISeKey,C=CH",
+     "notValidAfter": "2042-05-09T09:58:33+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "8560f91c3624daba9570b5fea0dbe36ff11a8323be9486854fb3f34a5571198d"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/8a866fd1b276b57e",
+   "name": "CN=QuoVadis Root CA 1 G3,O=QuoVadis Limited,C=BM",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=QuoVadis Root CA 1 G3,O=QuoVadis Limited,C=BM",
+     "issuerName": "CN=QuoVadis Root CA 1 G3,O=QuoVadis Limited,C=BM",
+     "notValidAfter": "2042-01-12T17:27:44+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "8a866fd1b276b57e578e921c65828a2bed58e9f2f288054134b7f1f4bfc9cc74"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/8fe4fb0af93a4d0d",
+   "name": "CN=QuoVadis Root CA 2 G3,O=QuoVadis Limited,C=BM",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=QuoVadis Root CA 2 G3,O=QuoVadis Limited,C=BM",
+     "issuerName": "CN=QuoVadis Root CA 2 G3,O=QuoVadis Limited,C=BM",
+     "notValidAfter": "2042-01-12T18:59:32+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "8fe4fb0af93a4d0d67db0bebb23e37c71bf325dcbcdd240ea04daf58b47e1840"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/88ef81de202eb018",
+   "name": "CN=QuoVadis Root CA 3 G3,O=QuoVadis Limited,C=BM",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=QuoVadis Root CA 3 G3,O=QuoVadis Limited,C=BM",
+     "issuerName": "CN=QuoVadis Root CA 3 G3,O=QuoVadis Limited,C=BM",
+     "notValidAfter": "2042-01-12T20:26:32+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "88ef81de202eb018452e43f864725cea5fbd1fc2d9d205730709c5d8b8690f46"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/22a2c1f7bded704c",
+   "name": "CN=SSL.com EV Root Certification Authority ECC,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=SSL.com EV Root Certification Authority ECC,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+     "issuerName": "CN=SSL.com EV Root Certification Authority ECC,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+     "notValidAfter": "2041-02-12T18:15:23+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "22a2c1f7bded704cc1e701b5f408c310880fe956b5de2a4a44f99c873a25a7c8"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/2e7bf16cc22485a7",
+   "name": "CN=SSL.com EV Root Certification Authority RSA R2,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=SSL.com EV Root Certification Authority RSA R2,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+     "issuerName": "CN=SSL.com EV Root Certification Authority RSA R2,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+     "notValidAfter": "2042-05-30T18:14:37+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2e7bf16cc22485a7bbe2aa8696750761b0ae39be3b2fe9d0cc6d4ef73491425c"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/3417bb06cc6007da",
+   "name": "CN=SSL.com Root Certification Authority ECC,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=SSL.com Root Certification Authority ECC,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+     "issuerName": "CN=SSL.com Root Certification Authority ECC,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+     "notValidAfter": "2041-02-12T18:14:03+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "3417bb06cc6007da1b961c920b8ab4ce3fad820e4aa30b9acbc4a74ebdcebc65"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/85666a562ee0be5c",
+   "name": "CN=SSL.com Root Certification Authority RSA,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=SSL.com Root Certification Authority RSA,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+     "issuerName": "CN=SSL.com Root Certification Authority RSA,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+     "notValidAfter": "2041-02-12T17:39:39+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "85666a562ee0be5ce925c1d8890a6f76a87ec16d4d7d5f29ea7419cf20123b69"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/c32ffd9f46f936d1",
+   "name": "CN=SSL.com TLS ECC Root CA 2022,O=SSL Corporation,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=SSL.com TLS ECC Root CA 2022,O=SSL Corporation,C=US",
+     "issuerName": "CN=SSL.com TLS ECC Root CA 2022,O=SSL Corporation,C=US",
+     "notValidAfter": "2046-08-19T16:33:47+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "c32ffd9f46f936d16c3673990959434b9ad60aafbb9e7cf33654f144cc1ba143"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/8faf7d2e2cb4709b",
+   "name": "CN=SSL.com TLS RSA Root CA 2022,O=SSL Corporation,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=SSL.com TLS RSA Root CA 2022,O=SSL Corporation,C=US",
+     "issuerName": "CN=SSL.com TLS RSA Root CA 2022,O=SSL Corporation,C=US",
+     "notValidAfter": "2046-08-19T16:34:21+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "8faf7d2e2cb4709bb8e0b33666bf75a5dd45b5de480f8ea8d4bfe6bebc17f2ed"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/a1339d33281a0b56",
+   "name": "CN=SZAFIR ROOT CA2,O=Krajowa Izba Rozliczeniowa S.A.,C=PL",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=SZAFIR ROOT CA2,O=Krajowa Izba Rozliczeniowa S.A.,C=PL",
+     "issuerName": "CN=SZAFIR ROOT CA2,O=Krajowa Izba Rozliczeniowa S.A.,C=PL",
+     "notValidAfter": "2035-10-19T07:43:30+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a1339d33281a0b56e557d3d32b1ce7f9367eb094bd5fa72a7e5004c8ded7cafe"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-2048"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/c90f26f0fb1b4018",
+   "name": "CN=Sectigo Public Server Authentication Root E46,O=Sectigo Limited,C=GB",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Sectigo Public Server Authentication Root E46,O=Sectigo Limited,C=GB",
+     "issuerName": "CN=Sectigo Public Server Authentication Root E46,O=Sectigo Limited,C=GB",
+     "notValidAfter": "2046-03-21T23:59:59+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "c90f26f0fb1b4018b22227519b5ca2b53e2ca5b3be5cf18efe1bef47380c5383"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/7bb647a62aeeac88",
+   "name": "CN=Sectigo Public Server Authentication Root R46,O=Sectigo Limited,C=GB",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Sectigo Public Server Authentication Root R46,O=Sectigo Limited,C=GB",
+     "issuerName": "CN=Sectigo Public Server Authentication Root R46,O=Sectigo Limited,C=GB",
+     "notValidAfter": "2046-03-21T23:59:59+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7bb647a62aeeac88bf257aa522d01ffea395e0ab45c73f93f65654ec38f25a06"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/3f034bb5704d44b2",
+   "name": "CN=SecureSign Root CA12,O=Cybertrust Japan Co.\\, Ltd.,C=JP",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=SecureSign Root CA12,O=Cybertrust Japan Co.\\, Ltd.,C=JP",
+     "issuerName": "CN=SecureSign Root CA12,O=Cybertrust Japan Co.\\, Ltd.,C=JP",
+     "notValidAfter": "2040-04-08T05:36:46+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "3f034bb5704d44b2d08545a02057de93ebf3905fce721acbc730c06ddaee904e"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-2048"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/4b009c1034494f9a",
+   "name": "CN=SecureSign Root CA14,O=Cybertrust Japan Co.\\, Ltd.,C=JP",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=SecureSign Root CA14,O=Cybertrust Japan Co.\\, Ltd.,C=JP",
+     "issuerName": "CN=SecureSign Root CA14,O=Cybertrust Japan Co.\\, Ltd.,C=JP",
+     "notValidAfter": "2045-04-08T07:06:19+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "4b009c1034494f9ab56bba3ba1d62731fc4d20d8955adcec10a925607261e338"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/e778f0f095fe8437",
+   "name": "CN=SecureSign Root CA15,O=Cybertrust Japan Co.\\, Ltd.,C=JP",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=SecureSign Root CA15,O=Cybertrust Japan Co.\\, Ltd.,C=JP",
+     "issuerName": "CN=SecureSign Root CA15,O=Cybertrust Japan Co.\\, Ltd.,C=JP",
+     "notValidAfter": "2045-04-08T08:32:56+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e778f0f095fe843729cd1a0082179e5314a9c291442805e1fb1d8fb6b8886c3a"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/e74fbda55bd564c4",
+   "name": "CN=Security Communication ECC RootCA1,O=SECOM Trust Systems CO.\\,LTD.,C=JP",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Security Communication ECC RootCA1,O=SECOM Trust Systems CO.\\,LTD.,C=JP",
+     "issuerName": "CN=Security Communication ECC RootCA1,O=SECOM Trust Systems CO.\\,LTD.,C=JP",
+     "notValidAfter": "2038-01-18T05:15:28+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e74fbda55bd564c473a36b441aa799c8a68e077440e8288b9fa1e50e4bbaca11"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/513b2cecb810d4cd",
+   "name": "OU=Security Communication RootCA2,O=SECOM Trust Systems CO.\\,LTD.,C=JP",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "OU=Security Communication RootCA2,O=SECOM Trust Systems CO.\\,LTD.,C=JP",
+     "issuerName": "OU=Security Communication RootCA2,O=SECOM Trust Systems CO.\\,LTD.,C=JP",
+     "notValidAfter": "2029-05-29T05:00:39+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "513b2cecb810d4cde5dd85391adfc6c2dd60d87bb736d2b521484aa47a0ebef6"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-2048"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/2ce1cb0bf9d2f9e1",
+   "name": "CN=Starfield Root Certificate Authority - G2,O=Starfield Technologies\\, Inc.,L=Scottsdale,ST=Arizona,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Starfield Root Certificate Authority - G2,O=Starfield Technologies\\, Inc.,L=Scottsdale,ST=Arizona,C=US",
+     "issuerName": "CN=Starfield Root Certificate Authority - G2,O=Starfield Technologies\\, Inc.,L=Scottsdale,ST=Arizona,C=US",
+     "notValidAfter": "2037-12-31T23:59:59+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2ce1cb0bf9d2f9e102993fbe215152c3b2dd0cabde1c68e5319b839154dbb7f5"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-2048"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/568d6905a2c88708",
+   "name": "CN=Starfield Services Root Certificate Authority - G2,O=Starfield Technologies\\, Inc.,L=Scottsdale,ST=Arizona,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Starfield Services Root Certificate Authority - G2,O=Starfield Technologies\\, Inc.,L=Scottsdale,ST=Arizona,C=US",
+     "issuerName": "CN=Starfield Services Root Certificate Authority - G2,O=Starfield Technologies\\, Inc.,L=Scottsdale,ST=Arizona,C=US",
+     "notValidAfter": "2037-12-31T23:59:59+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "568d6905a2c88708a4b3025190edcfedb1974a606a13c6e5290fcb2ae63edab5"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-2048"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/193144f431e0fddb",
+   "name": "CN=SwissSign RSA TLS Root CA 2022 - 1,O=SwissSign AG,C=CH",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=SwissSign RSA TLS Root CA 2022 - 1,O=SwissSign AG,C=CH",
+     "issuerName": "CN=SwissSign RSA TLS Root CA 2022 - 1,O=SwissSign AG,C=CH",
+     "notValidAfter": "2047-06-08T11:08:22+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "193144f431e0fddb740717d4de926a571133884b4360d30e272913cbe660ce41"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/91e2f5788d5810eb",
+   "name": "CN=T-TeleSec GlobalRoot Class 2,OU=T-Systems Trust Center,O=T-Systems Enterprise Services GmbH,C=DE",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=T-TeleSec GlobalRoot Class 2,OU=T-Systems Trust Center,O=T-Systems Enterprise Services GmbH,C=DE",
+     "issuerName": "CN=T-TeleSec GlobalRoot Class 2,OU=T-Systems Trust Center,O=T-Systems Enterprise Services GmbH,C=DE",
+     "notValidAfter": "2033-10-01T23:59:59+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "91e2f5788d5810eba7ba58737de1548a8ecacd014598bc0b143e041b17052552"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-2048"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/fd73dad31c644ff1",
+   "name": "CN=T-TeleSec GlobalRoot Class 3,OU=T-Systems Trust Center,O=T-Systems Enterprise Services GmbH,C=DE",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=T-TeleSec GlobalRoot Class 3,OU=T-Systems Trust Center,O=T-Systems Enterprise Services GmbH,C=DE",
+     "issuerName": "CN=T-TeleSec GlobalRoot Class 3,OU=T-Systems Trust Center,O=T-Systems Enterprise Services GmbH,C=DE",
+     "notValidAfter": "2033-10-01T23:59:59+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "fd73dad31c644ff1b43bef0ccdda96710b9cd9875eca7e31707af3e96d522bbd"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-2048"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/46edc3689046d53a",
+   "name": "CN=TUBITAK Kamu SM SSL Kok Sertifikasi - Surum 1,OU=Kamu Sertifikasyon Merkezi - Kamu SM,O=Turkiye Bilimsel ve Teknoloji",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=TUBITAK Kamu SM SSL Kok Sertifikasi - Surum 1,OU=Kamu Sertifikasyon Merkezi - Kamu SM,O=Turkiye Bilimsel ve Teknolojik Arastirma Kurumu - TUBITAK,L=Gebze - Kocaeli,C=TR",
+     "issuerName": "CN=TUBITAK Kamu SM SSL Kok Sertifikasi - Surum 1,OU=Kamu Sertifikasyon Merkezi - Kamu SM,O=Turkiye Bilimsel ve Teknolojik Arastirma Kurumu - TUBITAK,L=Gebze - Kocaeli,C=TR",
+     "notValidAfter": "2043-10-25T08:25:55+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "46edc3689046d53a453fb3104ab80dcaec658b2660ea1629dd7e867990648716"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-2048"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/3f63bb2814be174e",
+   "name": "CN=TWCA CYBER Root CA,OU=Root CA,O=TAIWAN-CA,C=TW",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=TWCA CYBER Root CA,OU=Root CA,O=TAIWAN-CA,C=TW",
+     "issuerName": "CN=TWCA CYBER Root CA,OU=Root CA,O=TAIWAN-CA,C=TW",
+     "notValidAfter": "2047-11-22T15:59:59+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "3f63bb2814be174ec8b6439cf08d6d56f0b7c405883a5648a334424d6b3ec558"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/59769007f7685d0f",
+   "name": "CN=TWCA Global Root CA,OU=Root CA,O=TAIWAN-CA,C=TW",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=TWCA Global Root CA,OU=Root CA,O=TAIWAN-CA,C=TW",
+     "issuerName": "CN=TWCA Global Root CA,OU=Root CA,O=TAIWAN-CA,C=TW",
+     "notValidAfter": "2030-12-31T15:59:59+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "59769007f7685d0fcd50872f9f95d5755a5b2b457d81f3692b610a98672f0e1b"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/bfd88fe1101c41ae",
+   "name": "CN=TWCA Root Certification Authority,OU=Root CA,O=TAIWAN-CA,C=TW",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=TWCA Root Certification Authority,OU=Root CA,O=TAIWAN-CA,C=TW",
+     "issuerName": "CN=TWCA Root Certification Authority,OU=Root CA,O=TAIWAN-CA,C=TW",
+     "notValidAfter": "2030-12-31T15:59:59+00:00",
+     "signatureAlgorithmRef": "sha1",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "bfd88fe1101c41ae3e801bf8be56350ee9bad1a6b9bd515edc5c6d5b8711ac44"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-2048"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/578af4ded0853f4e",
+   "name": "CN=Telekom Security TLS ECC Root 2020,O=Deutsche Telekom Security GmbH,C=DE",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Telekom Security TLS ECC Root 2020,O=Deutsche Telekom Security GmbH,C=DE",
+     "issuerName": "CN=Telekom Security TLS ECC Root 2020,O=Deutsche Telekom Security GmbH,C=DE",
+     "notValidAfter": "2045-08-25T23:59:59+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "578af4ded0853f4e5998db4aeaf9cbea8d945f60b620a38d1a3c13b2bc7ba8e1"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/efc65cadbb59adb6",
+   "name": "CN=Telekom Security TLS RSA Root 2023,O=Deutsche Telekom Security GmbH,C=DE",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Telekom Security TLS RSA Root 2023,O=Deutsche Telekom Security GmbH,C=DE",
+     "issuerName": "CN=Telekom Security TLS RSA Root 2023,O=Deutsche Telekom Security GmbH,C=DE",
+     "notValidAfter": "2048-03-27T23:59:59+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "efc65cadbb59adb6efe84da22311b35624b71b3b1ea0da8b6655174ec8978646"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/242b69742fcb1e5b",
+   "name": "CN=Telia Root CA v2,O=Telia Finland Oyj,C=FI",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=Telia Root CA v2,O=Telia Finland Oyj,C=FI",
+     "issuerName": "CN=Telia Root CA v2,O=Telia Finland Oyj,C=FI",
+     "notValidAfter": "2043-11-29T11:55:54+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "242b69742fcb1e5b2abf98898b94572187544e5b4d9911786573621f6a74b82c"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/e0d3226aeb1163c2",
+   "name": "CN=TrustAsia Global Root CA G3,O=TrustAsia Technologies\\, Inc.,C=CN",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=TrustAsia Global Root CA G3,O=TrustAsia Technologies\\, Inc.,C=CN",
+     "issuerName": "CN=TrustAsia Global Root CA G3,O=TrustAsia Technologies\\, Inc.,C=CN",
+     "notValidAfter": "2046-05-19T02:10:19+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e0d3226aeb1163c2e48ff9be3b50b4c6431be7bb1eacc5c36b5d5ec509039a08"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/be4b56cb5056c013",
+   "name": "CN=TrustAsia Global Root CA G4,O=TrustAsia Technologies\\, Inc.,C=CN",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=TrustAsia Global Root CA G4,O=TrustAsia Technologies\\, Inc.,C=CN",
+     "issuerName": "CN=TrustAsia Global Root CA G4,O=TrustAsia Technologies\\, Inc.,C=CN",
+     "notValidAfter": "2046-05-19T02:10:22+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "be4b56cb5056c0136a526df444508daa36a0b54f42e4ac38f72af470e479654c"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/c0076b9ef0531fb1",
+   "name": "CN=TrustAsia TLS ECC Root CA,O=TrustAsia Technologies\\, Inc.,C=CN",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=TrustAsia TLS ECC Root CA,O=TrustAsia Technologies\\, Inc.,C=CN",
+     "issuerName": "CN=TrustAsia TLS ECC Root CA,O=TrustAsia Technologies\\, Inc.,C=CN",
+     "notValidAfter": "2044-05-15T05:41:55+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "c0076b9ef0531fb1a656d67c4ebe97cd5dbaa41ef44598acc2489878c92d8711"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/06c08d7dafd87697",
+   "name": "CN=TrustAsia TLS RSA Root CA,O=TrustAsia Technologies\\, Inc.,C=CN",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=TrustAsia TLS RSA Root CA,O=TrustAsia Technologies\\, Inc.,C=CN",
+     "issuerName": "CN=TrustAsia TLS RSA Root CA,O=TrustAsia Technologies\\, Inc.,C=CN",
+     "notValidAfter": "2044-05-15T05:41:56+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "06c08d7dafd876971eb1124fe67f847ec0c7a158d3ea53cbe940e2ea9791f4c3"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/2e44102ab58cb854",
+   "name": "CN=TunTrust Root CA,O=Agence Nationale de Certification Electronique,C=TN",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=TunTrust Root CA,O=Agence Nationale de Certification Electronique,C=TN",
+     "issuerName": "CN=TunTrust Root CA,O=Agence Nationale de Certification Electronique,C=TN",
+     "notValidAfter": "2044-04-26T08:57:56+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2e44102ab58cb85419451c8e19d9acf3662cafbc614b6a53960a30f7d0e2eb41"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/d43af9b35473755c",
+   "name": "CN=UCA Extended Validation Root,O=UniTrust,C=CN",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=UCA Extended Validation Root,O=UniTrust,C=CN",
+     "issuerName": "CN=UCA Extended Validation Root,O=UniTrust,C=CN",
+     "notValidAfter": "2038-12-31T00:00:00+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d43af9b35473755c9684fc06d7d8cb70ee5c28e773fb294eb41ee71722924d24"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/9bea11c976fe0147",
+   "name": "CN=UCA Global G2 Root,O=UniTrust,C=CN",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=UCA Global G2 Root,O=UniTrust,C=CN",
+     "issuerName": "CN=UCA Global G2 Root,O=UniTrust,C=CN",
+     "notValidAfter": "2040-12-31T00:00:00+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "9bea11c976fe014764c1be56a6f914b5a560317abd9988393382e5161aa0493c"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/4ff460d54b9c86da",
+   "name": "CN=USERTrust ECC Certification Authority,O=The USERTRUST Network,L=Jersey City,ST=New Jersey,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=USERTrust ECC Certification Authority,O=The USERTRUST Network,L=Jersey City,ST=New Jersey,C=US",
+     "issuerName": "CN=USERTrust ECC Certification Authority,O=The USERTRUST Network,L=Jersey City,ST=New Jersey,C=US",
+     "notValidAfter": "2038-01-18T23:59:59+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "4ff460d54b9c86dabfbcfc5712e0400d2bed3fbc4d4fbdaa86e06adcd2a9ad7a"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/e793c9b02fd8aa13",
+   "name": "CN=USERTrust RSA Certification Authority,O=The USERTRUST Network,L=Jersey City,ST=New Jersey,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=USERTrust RSA Certification Authority,O=The USERTRUST Network,L=Jersey City,ST=New Jersey,C=US",
+     "issuerName": "CN=USERTrust RSA Certification Authority,O=The USERTRUST Network,L=Jersey City,ST=New Jersey,C=US",
+     "notValidAfter": "2038-01-18T23:59:59+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e793c9b02fd8aa13e21c31228accb08119643b749c898964b1746d46c3d4cbd2"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/657cfe2fa73faa38",
+   "name": "OU=certSIGN ROOT CA G2,O=CERTSIGN SA,C=RO",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "OU=certSIGN ROOT CA G2,O=CERTSIGN SA,C=RO",
+     "issuerName": "OU=certSIGN ROOT CA G2,O=CERTSIGN SA,C=RO",
+     "notValidAfter": "2042-02-06T09:27:35+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "657cfe2fa73faa38462571f332a2363a46fce7020951710702cdfbb6eeda3305"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/beb00b30839b9bc3",
+   "name": "CN=e-Szigno Root CA 2017,2.5.4.97=VATHU-23584497,O=Microsec Ltd.,L=Budapest,C=HU",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=e-Szigno Root CA 2017,2.5.4.97=VATHU-23584497,O=Microsec Ltd.,L=Budapest,C=HU",
+     "issuerName": "CN=e-Szigno Root CA 2017,2.5.4.97=VATHU-23584497,O=Microsec Ltd.,L=Budapest,C=HU",
+     "notValidAfter": "2042-08-22T12:07:06+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "beb00b30839b9bc32c32e4447905950641f26421b15ed089198b518ae2ea1b99"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-256"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/b49141502d00663d",
+   "name": "CN=e-Szigno TLS Root CA 2023,2.5.4.97=VATHU-23584497,O=Microsec Ltd.,L=Budapest,C=HU",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=e-Szigno TLS Root CA 2023,2.5.4.97=VATHU-23584497,O=Microsec Ltd.,L=Budapest,C=HU",
+     "issuerName": "CN=e-Szigno TLS Root CA 2023,2.5.4.97=VATHU-23584497,O=Microsec Ltd.,L=Budapest,C=HU",
+     "notValidAfter": "2038-07-17T14:00:00+00:00",
+     "signatureAlgorithmRef": "sha512",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b49141502d00663d740f2e7ec340c52800962666121a36d09cf7dd2b90384fb4"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-521"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/c0a6f4dc63a24bfd",
+   "name": "OU=ePKI Root Certification Authority,O=Chunghwa Telecom Co.\\, Ltd.,C=TW",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "OU=ePKI Root Certification Authority,O=Chunghwa Telecom Co.\\, Ltd.,C=TW",
+     "issuerName": "OU=ePKI Root Certification Authority,O=Chunghwa Telecom Co.\\, Ltd.,C=TW",
+     "notValidAfter": "2034-12-20T02:31:27+00:00",
+     "signatureAlgorithmRef": "sha1",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "c0a6f4dc63a24bfdcf54ef2a6a082a0a72de35803e2ff5ff527ae5d87206dfd5"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/bc4d809b15189d78",
+   "name": "CN=emSign ECC Root CA - C3,O=eMudhra Inc,OU=emSign PKI,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=emSign ECC Root CA - C3,O=eMudhra Inc,OU=emSign PKI,C=US",
+     "issuerName": "CN=emSign ECC Root CA - C3,O=eMudhra Inc,OU=emSign PKI,C=US",
+     "notValidAfter": "2043-02-18T18:30:00+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "bc4d809b15189d78db3e1d8cf4f9726a795da1643ca5f1358e1ddb0edc0d7eb3"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/86a1ecba089c4a8d",
+   "name": "CN=emSign ECC Root CA - G3,O=eMudhra Technologies Limited,OU=emSign PKI,C=IN",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=emSign ECC Root CA - G3,O=eMudhra Technologies Limited,OU=emSign PKI,C=IN",
+     "issuerName": "CN=emSign ECC Root CA - G3,O=eMudhra Technologies Limited,OU=emSign PKI,C=IN",
+     "notValidAfter": "2043-02-18T18:30:00+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "86a1ecba089c4a8d3bbe2734c612ba341d813e043cf9e8a862cd5c57a36bbe6b"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/125609aa301da0a2",
+   "name": "CN=emSign Root CA - C1,O=eMudhra Inc,OU=emSign PKI,C=US",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=emSign Root CA - C1,O=eMudhra Inc,OU=emSign PKI,C=US",
+     "issuerName": "CN=emSign Root CA - C1,O=eMudhra Inc,OU=emSign PKI,C=US",
+     "notValidAfter": "2043-02-18T18:30:00+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "125609aa301da0a249b97a8239cb6a34216f44dcac9f3954b14292f2e8c8608f"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-2048"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/40f6af0346a99aa1",
+   "name": "CN=emSign Root CA - G1,O=eMudhra Technologies Limited,OU=emSign PKI,C=IN",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=emSign Root CA - G1,O=eMudhra Technologies Limited,OU=emSign PKI,C=IN",
+     "issuerName": "CN=emSign Root CA - G1,O=eMudhra Technologies Limited,OU=emSign PKI,C=IN",
+     "notValidAfter": "2043-02-18T18:30:00+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "40f6af0346a99aa1cd1d555a4e9cce62c7f9634603ee406615833dc8c8d00367"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-2048"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/30fbba2c32238e2a",
+   "name": "CN=vTrus ECC Root CA,O=iTrusChina Co.\\,Ltd.,C=CN",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=vTrus ECC Root CA,O=iTrusChina Co.\\,Ltd.,C=CN",
+     "issuerName": "CN=vTrus ECC Root CA,O=iTrusChina Co.\\,Ltd.,C=CN",
+     "notValidAfter": "2043-07-31T07:26:44+00:00",
+     "signatureAlgorithmRef": "sha384",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "30fbba2c32238e2a98547af97931e550428b9b3f1c8eeb6633dcfa86c5b27dd3"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "EC-384"
+    }
+   ]
+  },
+  {
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/8a71de6559336f42",
+   "name": "CN=vTrus Root CA,O=iTrusChina Co.\\,Ltd.,C=CN",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "certificateProperties": {
+     "subjectName": "CN=vTrus Root CA,O=iTrusChina Co.\\,Ltd.,C=CN",
+     "issuerName": "CN=vTrus Root CA,O=iTrusChina Co.\\,Ltd.,C=CN",
+     "notValidAfter": "2043-07-31T07:24:05+00:00",
+     "signatureAlgorithmRef": "sha256",
+     "certificateFormat": "X.509"
+    }
+   },
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "8a71de6559336f426c26e53880d00d88a18da4c6a91f0dcb6194e206c5c96387"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:key",
+     "value": "RSA-4096"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "crypto/provider/libtomcrypt",
+   "name": "libtomcrypt",
+   "version": null,
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/sbin/dropbear"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:role",
+     "value": "crypto-provider"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "crypto/provider/linux-crypto",
+   "name": "linux-crypto",
+   "version": null,
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.6.144/drbg.ko"
+     },
+     {
+      "location": "lib/modules/6.6.144/cfg80211.ko"
+     },
+     {
+      "location": "lib/modules/6.6.144/sha512_generic.ko"
+     },
+     {
+      "location": "lib/modules/6.6.144/mac80211.ko"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:role",
+     "value": "crypto-provider"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "crypto/provider/mbedtls",
+   "name": "mbedtls",
+   "version": "3.6.6",
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libmbedcrypto.so.3.6.6"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "bomcheck:role",
+     "value": "crypto-provider"
+    }
+   ]
+  }
+ ]
+}

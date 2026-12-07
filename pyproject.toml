@@ -18,4 +18,4 @@ bomcheck = "bomcheck.cli:main"
 packages = ["bomcheck"]
 
 [tool.setuptools.package-data]
-bomcheck = ["data/*.json", "data/schema/*.json", "rules/*.json"]
+bomcheck = ["data/*.json", "data/schema/*.json", "rules/*.json", "rules/keys/*"]
