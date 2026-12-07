@@ -1,0 +1,371 @@
+{
+ "rows": 456,
+ "images": [
+  "23.05.5_ath79-generic_glinet_gl-ar300m16",
+  "23.05.5_ath79-generic_tplink_archer-c7-v2",
+  "24.10.8_ath79-generic_glinet_gl-ar300m16",
+  "24.10.8_ath79-generic_tplink_archer-c7-v2",
+  "24.10.8_ramips-mt7621_ubnt_edgerouter-x",
+  "24.10.8_ramips-mt7621_xiaomi_mi-router-4a-gigabit"
+ ],
+ "cells": {
+  "honest|db": {
+   "n": 108,
+   "tp": 108,
+   "fp": 0,
+   "recall": 1.0,
+   "precision": 1.0,
+   "recall_ci": [
+    0.966,
+    1.0
+   ]
+  },
+  "honest|ref": {
+   "n": 108,
+   "tp": 108,
+   "fp": 0,
+   "recall": 1.0,
+   "precision": 1.0,
+   "recall_ci": [
+    0.966,
+    1.0
+   ]
+  },
+  "honest|ref+sibling": {
+   "n": 108,
+   "tp": 108,
+   "fp": 0,
+   "recall": 1.0,
+   "precision": 1.0,
+   "recall_ci": [
+    0.966,
+    1.0
+   ]
+  },
+  "honest|pkgdb-diff": {
+   "n": 108,
+   "tp": 108,
+   "fp": 0,
+   "recall": 1.0,
+   "precision": 1.0,
+   "recall_ci": [
+    0.966,
+    1.0
+   ]
+  },
+  "colluding|db": {
+   "n": 108,
+   "tp": 2,
+   "fp": 23,
+   "recall": 0.019,
+   "precision": 0.08,
+   "recall_ci": [
+    0.005,
+    0.065
+   ]
+  },
+  "colluding|ref": {
+   "n": 108,
+   "tp": 108,
+   "fp": 0,
+   "recall": 1.0,
+   "precision": 1.0,
+   "recall_ci": [
+    0.966,
+    1.0
+   ]
+  },
+  "colluding|ref+sibling": {
+   "n": 108,
+   "tp": 108,
+   "fp": 0,
+   "recall": 1.0,
+   "precision": 1.0,
+   "recall_ci": [
+    0.966,
+    1.0
+   ]
+  },
+  "colluding|pkgdb-diff": {
+   "n": 108,
+   "tp": 2,
+   "fp": 0,
+   "recall": 0.019,
+   "precision": 1.0,
+   "recall_ci": [
+    0.005,
+    0.065
+   ]
+  },
+  "stripped|db": {
+   "n": 108,
+   "tp": 0,
+   "fp": 11935,
+   "recall": 0.0,
+   "precision": 0.0,
+   "recall_ci": [
+    0.0,
+    0.034
+   ]
+  },
+  "stripped|ref": {
+   "n": 108,
+   "tp": 108,
+   "fp": 0,
+   "recall": 1.0,
+   "precision": 1.0,
+   "recall_ci": [
+    0.966,
+    1.0
+   ]
+  },
+  "stripped|ref+sibling": {
+   "n": 108,
+   "tp": 108,
+   "fp": 0,
+   "recall": 1.0,
+   "precision": 1.0,
+   "recall_ci": [
+    0.966,
+    1.0
+   ]
+  },
+  "stripped|pkgdb-diff": {
+   "n": 108,
+   "tp": 36,
+   "fp": 15195,
+   "recall": 0.333,
+   "precision": 0.002,
+   "recall_ci": [
+    0.252,
+    0.427
+   ]
+  },
+  "unaware|db": {
+   "n": 132,
+   "tp": 35,
+   "fp": 0,
+   "recall": 0.265,
+   "precision": 1.0,
+   "recall_ci": [
+    0.197,
+    0.346
+   ]
+  },
+  "unaware|ref": {
+   "n": 132,
+   "tp": 125,
+   "fp": 0,
+   "recall": 0.947,
+   "precision": 1.0,
+   "recall_ci": [
+    0.895,
+    0.974
+   ]
+  },
+  "unaware|ref+sibling": {
+   "n": 132,
+   "tp": 131,
+   "fp": 0,
+   "recall": 0.992,
+   "precision": 1.0,
+   "recall_ci": [
+    0.958,
+    0.999
+   ]
+  },
+  "unaware|pkgdb-diff": {
+   "n": 132,
+   "tp": 0,
+   "fp": 0,
+   "recall": 0.0,
+   "precision": 0.0,
+   "recall_ci": [
+    0.0,
+    0.028
+   ]
+  },
+  "all|db": {
+   "n": 456,
+   "tp": 145,
+   "fp": 11958,
+   "recall": 0.318,
+   "precision": 0.012,
+   "recall_ci": [
+    0.277,
+    0.362
+   ]
+  },
+  "all|ref": {
+   "n": 456,
+   "tp": 449,
+   "fp": 0,
+   "recall": 0.985,
+   "precision": 1.0,
+   "recall_ci": [
+    0.969,
+    0.993
+   ]
+  },
+  "all|ref+sibling": {
+   "n": 456,
+   "tp": 455,
+   "fp": 0,
+   "recall": 0.998,
+   "precision": 1.0,
+   "recall_ci": [
+    0.988,
+    1.0
+   ]
+  },
+  "all|pkgdb-diff": {
+   "n": 456,
+   "tp": 146,
+   "fp": 15195,
+   "recall": 0.32,
+   "precision": 0.01,
+   "recall_ci": [
+    0.279,
+    0.364
+   ]
+  }
+ },
+ "by_type": {
+  "M1|colluding": {
+   "db": "0/36",
+   "ref": "36/36",
+   "ref+sibling": "36/36",
+   "pkgdb-diff": "0/36"
+  },
+  "M1|honest": {
+   "db": "36/36",
+   "ref": "36/36",
+   "ref+sibling": "36/36",
+   "pkgdb-diff": "36/36"
+  },
+  "M1|stripped": {
+   "db": "0/36",
+   "ref": "36/36",
+   "ref+sibling": "36/36",
+   "pkgdb-diff": "0/36"
+  },
+  "M2|colluding": {
+   "db": "0/36",
+   "ref": "36/36",
+   "ref+sibling": "36/36",
+   "pkgdb-diff": "0/36"
+  },
+  "M2|honest": {
+   "db": "36/36",
+   "ref": "36/36",
+   "ref+sibling": "36/36",
+   "pkgdb-diff": "36/36"
+  },
+  "M2|stripped": {
+   "db": "0/36",
+   "ref": "36/36",
+   "ref+sibling": "36/36",
+   "pkgdb-diff": "0/36"
+  },
+  "M3|colluding": {
+   "db": "2/36",
+   "ref": "36/36",
+   "ref+sibling": "36/36",
+   "pkgdb-diff": "2/36"
+  },
+  "M3|honest": {
+   "db": "36/36",
+   "ref": "36/36",
+   "ref+sibling": "36/36",
+   "pkgdb-diff": "36/36"
+  },
+  "M3|stripped": {
+   "db": "0/36",
+   "ref": "36/36",
+   "ref+sibling": "36/36",
+   "pkgdb-diff": "36/36"
+  },
+  "U1|unaware": {
+   "db": "35/36",
+   "ref": "35/36",
+   "ref+sibling": "35/36",
+   "pkgdb-diff": "0/36"
+  },
+  "U2|unaware": {
+   "db": "0/36",
+   "ref": "31/36",
+   "ref+sibling": "36/36",
+   "pkgdb-diff": "0/36"
+  },
+  "U3|unaware": {
+   "db": "0/24",
+   "ref": "23/24",
+   "ref+sibling": "24/24",
+   "pkgdb-diff": "0/24"
+  },
+  "U4|unaware": {
+   "db": "0/36",
+   "ref": "36/36",
+   "ref+sibling": "36/36",
+   "pkgdb-diff": "0/36"
+  }
+ },
+ "clean": {
+  "db": {
+   "total": 0,
+   "automated": 0,
+   "per_image": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "examples": []
+  },
+  "ref": {
+   "total": 2,
+   "automated": 2,
+   "per_image": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "examples": [
+    "SBOM-INTEGRITY usr/sbin/wpad",
+    "SBOM-INTEGRITY usr/sbin/wpad"
+   ]
+  },
+  "ref+sibling": {
+   "total": 0,
+   "automated": 0,
+   "per_image": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "examples": []
+  },
+  "pkgdb-diff": {
+   "total": 0,
+   "automated": 0,
+   "per_image": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "examples": []
+  }
+ },
+ "components": 853
+}

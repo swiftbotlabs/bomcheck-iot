@@ -21,7 +21,10 @@ jobs:
         run: |
           bomcheck verify --image build/firmware.bin \
             --sbom build/bom.cdx.json --cbom build/cbom.cdx.json --aibom build/aibom.cdx.json \
+            --reference auto \
             --out bomcheck-out --fail-on high
+      # --reference auto: OpenWrt-based images are checked against the publisher's signed packages, so a stale,
+      # edited or missing package database in the image cannot hide an error. Drop it for non-OpenWrt images.
       - name: Upload findings to code scanning
         if: always()
         uses: github/codeql-action/upload-sarif@v3

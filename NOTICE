@@ -6,6 +6,11 @@ Third-party material bundled in this repository:
   CycloneDX JSON schemas, (c) OWASP Foundation / Ecma TC54, Apache License 2.0.
 - bomcheck/data/spdx-licenses.json, bomcheck/data/spdx-exceptions.json
   SPDX License List data, (c) Linux Foundation and its contributors, CC0-1.0.
+- bomcheck/rules/keys/*
+  OpenWrt's public usign signing keys, copied from https://git.openwrt.org/keyring.git (usign/ directory).
+- data/edgeai/declared/*.json
+  Model manifests of the microWakeWord models (esphome/micro-wake-word-models, kahrendt/microWakeWord), Apache
+  License 2.0; used as the declared side of the edge-AI study.
 - tests/fixtures/mnist-12.onnx
   MNIST model from the ONNX Model Zoo (onnx/models), Apache License 2.0.
 - tests/fixtures/hello_world_int8.tflite
@@ -13,4 +18,5 @@ Third-party material bundled in this repository:
 
 The OpenWrt images, SBOMs and build recipes used in the evaluation are downloaded by scripts/fetch_openwrt.py
 from the OpenWrt project and are not redistributed here. The AI runtimes and sample models used by the benchmark are
-downloaded by scripts/fetch_ai_assets.sh and are not redistributed here.
+downloaded by scripts/fetch_ai_assets.sh and are not redistributed here. The edge-AI firmware images and model files are listed with their SHA-256 in
+data/edgeai/SOURCES.md and are not redistributed here.

@@ -3,7 +3,7 @@
  "specVersion": "1.6",
  "version": 1,
  "metadata": {
-  "timestamp": "2026-12-07T06:40:27Z",
+  "timestamp": "2026-12-07T07:27:15Z",
   "tools": {
    "components": [
     {
@@ -24,7 +24,7 @@
    ]
   }
  },
- "serialNumber": "urn:uuid:c1061d35-270f-4496-853d-de658720e476",
+ "serialNumber": "urn:uuid:c8d4e403-b851-450f-bd3b-f0b132dbae51",
  "components": [
   {
    "type": "cryptographic-asset",
@@ -419,7 +419,7 @@
      },
      {
       "location": "lib/libubox.so.20240329",
-      "additionalContext": "provides (symbol:md5_end)"
+      "additionalContext": "provides (symbol:md5sum)"
      },
      {
       "location": "lib/netifd/hostapd.sh",
@@ -443,11 +443,11 @@
      },
      {
       "location": "sbin/mtd",
-      "additionalContext": "uses (symbol:md5_hash)"
+      "additionalContext": "uses (symbol:md5sum)"
      },
      {
       "location": "sbin/procd",
-      "additionalContext": "uses (symbol:md5_end)"
+      "additionalContext": "uses (symbol:md5_hash)"
      },
      {
       "location": "sbin/reload_config",
@@ -467,11 +467,11 @@
      },
      {
       "location": "usr/sbin/odhcp6c",
-      "additionalContext": "uses (symbol:md5_end)"
+      "additionalContext": "uses (symbol:md5_hash)"
      },
      {
       "location": "usr/sbin/odhcpd",
-      "additionalContext": "uses (symbol:md5_end)"
+      "additionalContext": "uses (symbol:md5_hash)"
      },
      {
       "location": "usr/sbin/pppd",

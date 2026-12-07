@@ -36,7 +36,7 @@ def adv_block(s, label):
         cells = []
         for t, _ in TOOLS:
             c = s["cells"][f"{st}|{t}"]
-            cells.append(f"{c['tp']}/{n} ({c['precision']:.2f})")
+            cells.append(f"{c['tp']}/{n} (" + ("--" if c["tp"] + c["fp"] == 0 else f"{c['precision']:.2f}") + ")")
         out.append(f"| {st} | " + " | ".join(cells) + " |")
     cl = s["clean"]
     out += ["", "False alarms on the untouched images (all / automated): " +

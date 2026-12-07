@@ -208,7 +208,8 @@ if ADV:
         cells = []
         for t, _ in TL:
             c = ADV["cells"][f"{st}|{t}"]
-            cells.append(f"{c['recall']:.2f} ({c['precision']:.2f})")
+            pr_ = "--" if c["tp"] + c["fp"] == 0 else f"{c['precision']:.2f}"
+            cells.append(f"{c['recall']:.2f} ({pr_})")
         if st == "all":
             A.append(r"\midrule")
         A.append(f"{st} & {n} & " + " & ".join(cells) + r" \\")

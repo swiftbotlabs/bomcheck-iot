@@ -2,7 +2,8 @@
 
 Run everything from the repository root. You need about 2 GB of disk space and Python 3.10 or newer. The only
 step that needs network access is the download in step 1; after that everything runs offline, except the
-optional NVD step. A full run takes about 20 minutes on one core.
+optional NVD step. The database-mode studies take about 20 minutes on one core; the adversarial benchmark takes a few hours (it
+unpacks each image once per case).
 
 ```sh
 pip install -r requirements-dev.txt
@@ -14,18 +15,42 @@ python3 scripts/fetch_openwrt.py data/openwrt          # 24 official images + ta
 sh scripts/fetch_ai_assets.sh data/ai                  # edge-AI runtimes + sample models (pinned SHA-256)
 python3 scripts/nvd_cache.py data/openwrt/corpus.json data/nvd work/nvd   # optional; obeys the NVD rate limit
 
-# 2. RQ1: real-world study (published SBOMs vs. images, ground truth from build recipes)
+python3 scripts/fetch_openwrt.py --heldout data/openwrt-heldout   # 12 held-out images: ipq40xx, mvebu, rockchip
+python3 -c "import json; c=json.load(open('data/openwrt/corpus.json')); json.dump([r for r in c if r['device'] in
+  ('tplink_archer-c7-v2','glinet_gl-ar300m16') and r['release'] in ('23.05.5','24.10.8')] + [r for r in c if r['release']=='24.10.8'
+  and r['device'] in ('xiaomi_mi-router-4a-gigabit','ubnt_edgerouter-x')], open('data/tuning_corpus.json','w'), indent=1)"
+
+# 2. RQ1 (paper): adversarial benchmark, database-independent reference
+#    The verdict rules were frozen at commit 083548f ("Freeze verdict rules before held-out scoring") before the
+#    held-out run; `git diff 083548f -- bomcheck/` shows any later change to them.
+python3 bench/advbench.py data/tuning_corpus.json results/adv_tuning work/adv_tuning 6 --ref-cache ref-cache
+python3 bench/advbench.py data/openwrt-heldout/corpus.json results/adv_heldout work/adv_heldout 6 --ref-cache ref-cache
+python3 bench/advreport.py results/adv_tuning  --json results/adv_tuning.json
+python3 bench/advreport.py results/adv_heldout --json results/adv_heldout.json
+python3 bench/headline.py                               # writes the README results block
+
+# One-command proof (fresh clone to PASS, with the 3-case tamper proof)
+sh pipeline/pipeline_harness/bomcheck-iot/run.sh
+
+# 2b. RQ2 (paper): real-world study (published SBOMs vs. images, ground truth from build recipes)
 python3 scripts/run_corpus.py data/openwrt/corpus.json results/corpus data/nvd
 python3 scripts/analyze_real.py data/openwrt/corpus.json results/corpus results/real_analysis.json
 
-# 3. RQ2: fault-injection benchmark (72 variants = 24 images x 3 seeds)
+# 3. RQ5 (paper): fault-injection benchmark (72 variants = 24 images x 3 seeds)
 BOMCHECK_AI_DIR=data/ai python3 bench/faultbench.py data/openwrt/corpus.json results/bench 3 work/bench
 python3 bench/metrics.py results/bench/cases.jsonl results/bench      # -> results/bench/metrics.md
 
-# 4. RQ3: CBOM evidence vs. keyword scanning on labelled images
+# 4. RQ3 (paper): CBOM evidence vs. keyword scanning on labelled images
 #    (unpack the image first: python3 -c "from bomcheck import unpack; print(unpack.unpack('IMG', 'work/x').rootfs)")
-python3 scripts/cbom_label_eval.py <rootfs of 24.10.8 archer-c7-v2>  data/labels/cbom_24.10.8_archer-c7.json
-python3 scripts/cbom_label_eval.py <rootfs of 25.12.6 gl-mt6000>      data/labels/cbom_25.12.6_gl-mt6000_heldout.json
+python3 scripts/cbom_label_all.py --tuning data/labels/cbom_24.10.8_archer-c7.json --out results/cbom_all.json \
+    <rootfs 24.10.8 ath79 archer-c7-v2>        data/labels/cbom_24.10.8_archer-c7.json \
+    <rootfs 25.12.6 filogic gl-mt6000>         data/labels/cbom_25.12.6_gl-mt6000_heldout.json \
+    <rootfs 23.05.5 x86-64 generic>            data/labels/cbom_23.05.5_x86-64_heldout.json \
+    <rootfs 24.10.8 ramips mi-router-4a-gig.>  data/labels/cbom_24.10.8_mi4ag_heldout.json
+
+# 4b. RQ4 (paper): real edge-AI firmware. Download the files listed (with SHA-256) in data/edgeai/SOURCES.md into
+#     data/edgeai/<dir>/ and the published model files into data/edgeai/declared/tflite/, then:
+python3 scripts/edgeai_study.py --data data/edgeai --work work/edgeai --out results/edgeai.json
 
 # 5. Figures and the number macros used in the paper
 python3 scripts/make_figures.py results paper
@@ -44,5 +69,11 @@ so results do not drift with the calendar. Benchmark seeds are deterministic (se
   evidence (findings on gold BOMs are recorded as noise), then inject declaration faults with known labels.
   `bench/faultbench.py` documents every fault class and every hard-tier evasion.
 - **CBOM labels.** These are manual (algorithm, file) labels for eight deprecated primitives. Each one was
-  decided by reading the strings or code around the evidence. The 25.12.6 image was labelled only after the rules
-  were frozen.
+  decided by reading the strings or code around the evidence. Three images (25.12.6 filogic, 23.05.5 x86-64,
+  24.10.8 ramips) were labelled only after the rules were frozen.
+- **Adversarial benchmark.** The BOM is the exact installed set; each injected error has one expected (class,
+  subject). Colluding = the device database is edited to agree with the wrong BOM; stripped = the database is
+  removed; unaware = the bytes change and neither BOM nor database says so. Any other finding on a case is a false
+  positive.
+- **Edge-AI.** Carved models are compared by SHA-256 with the model files their publishers release
+  (data/edgeai/SOURCES.md).

@@ -1,0 +1,311 @@
+{
+ "per_image": [
+  {
+   "image": "cbom_24.10.8_archer-c7",
+   "rootfs": "$WORK/work/lab_t/rootfs",
+   "labels": "data/labels/cbom_24.10.8_archer-c7.json",
+   "role": "tuning",
+   "labelled_pairs": 64,
+   "labelled_positive_shared": 42,
+   "extra_true_pairs": 2,
+   "bomcheck": {
+    "reported": 39,
+    "tp": 39,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.9285714285714286,
+    "missed": [
+     "DES|bin/busybox",
+     "MD5|usr/lib/libmbedx509.so.3.6.6",
+     "SHA-1|usr/lib/libmbedx509.so.3.6.6"
+    ],
+    "unlabelled": 0
+   },
+   "crypto-grep": {
+    "reported": 44,
+    "tp": 26,
+    "fp": 18,
+    "fn": 16,
+    "precision": 0.5909090909090909,
+    "recall": 0.6190476190476191,
+    "missed": [
+     "MD5|bin/opkg",
+     "MD5|etc/init.d/dnsmasq",
+     "MD5|lib/libc.so",
+     "MD5|lib/libubox.so.20240329",
+     "MD5|lib/netifd/hostapd.sh",
+     "MD5|lib/upgrade/failsafe_datachk.sh",
+     "MD5|lib/upgrade/openmesh.sh",
+     "MD5|lib/upgrade/stage2",
+     "MD5|sbin/procd",
+     "MD5|usr/lib/libuclient.so",
+     "MD5|usr/sbin/odhcp6c",
+     "MD5|usr/sbin/odhcpd",
+     "RC4|lib/modules/6.6.144/mac80211.ko",
+     "RC4|lib/netifd/netifd-wireless.sh",
+     "SHA-1|bin/busybox",
+     "SHA-1|usr/sbin/pppd"
+    ],
+    "unlabelled": 0
+   }
+  },
+  {
+   "image": "cbom_25.12.6_gl-mt6000_heldout",
+   "rootfs": "$WORK/work/lab_h/rootfs",
+   "labels": "data/labels/cbom_25.12.6_gl-mt6000_heldout.json",
+   "role": "held-out",
+   "labelled_pairs": 94,
+   "labelled_positive_shared": 60,
+   "extra_true_pairs": 2,
+   "bomcheck": {
+    "reported": 36,
+    "tp": 35,
+    "fp": 1,
+    "fn": 25,
+    "precision": 0.9722222222222222,
+    "recall": 0.5833333333333334,
+    "missed": [
+     "3DES|lib/modules/6.12.112/crypto_safexcel.ko",
+     "3DES|lib/modules/6.12.112/des_generic.ko",
+     "3DES|lib/modules/6.12.112/libdes.ko",
+     "DES|bin/busybox",
+     "DES|etc/modules.d/09-crypto-des",
+     "DES|lib/modules/6.12.112/crypto_safexcel.ko",
+     "DES|lib/modules/6.12.112/libdes.ko",
+     "DSA|usr/bin/apk",
+     "MD5|etc/modules.d/09-crypto-md5",
+     "MD5|lib/modules/6.12.112/crypto_safexcel.ko",
+     "MD5|usr/bin/fit_check_sign",
+     "MD5|usr/lib/libmbedx509.so.3.6.7",
+     "MD5|usr/lib/ucode/digest.so",
+     "MD5|usr/sbin/pppd",
+     "MD5|usr/share/ucode/wifi/ap.uc",
+     "SHA-1|etc/modules.d/09-crypto-sha1",
+     "SHA-1|lib/modules/6.12.112/crypto_safexcel.ko",
+     "SHA-1|lib/modules/6.12.112/sha1-ce.ko",
+     "SHA-1|usr/bin/apk",
+     "SHA-1|usr/bin/fit_check_sign",
+     "SHA-1|usr/lib/libmbedx509.so.3.6.7",
+     "SHA-1|usr/lib/ucode/digest.so",
+     "SHA-1|usr/sbin/wpad",
+     "TKIP|usr/share/ucode/wifi/ap.uc",
+     "TKIP|usr/share/ucode/wifi/iface.uc"
+    ],
+    "unlabelled": 0
+   },
+   "crypto-grep": {
+    "reported": 75,
+    "tp": 45,
+    "fp": 30,
+    "fn": 15,
+    "precision": 0.6,
+    "recall": 0.75,
+    "missed": [
+     "MD5|etc/init.d/bootcount",
+     "MD5|etc/init.d/dnsmasq",
+     "MD5|lib/functions/network.sh",
+     "MD5|lib/libc.so",
+     "MD5|lib/libubox.so.20260213",
+     "MD5|lib/netifd/hostapd.sh",
+     "MD5|sbin/mtd",
+     "MD5|sbin/procd",
+     "MD5|usr/lib/libuclient.so",
+     "MD5|usr/sbin/odhcp6c",
+     "MD5|usr/sbin/odhcpd",
+     "RC4|lib/modules/6.12.112/mac80211.ko",
+     "RC4|lib/netifd/netifd-wireless.sh",
+     "SHA-1|bin/busybox",
+     "SHA-1|usr/sbin/dropbear"
+    ],
+    "unlabelled": 0
+   }
+  },
+  {
+   "image": "cbom_23.05.5_x86-64_heldout",
+   "rootfs": "$WORK/work/lab_x86/rootfs",
+   "labels": "data/labels/cbom_23.05.5_x86-64_heldout.json",
+   "role": "held-out",
+   "labelled_pairs": 78,
+   "labelled_positive_shared": 45,
+   "extra_true_pairs": 5,
+   "bomcheck": {
+    "reported": 30,
+    "tp": 29,
+    "fp": 1,
+    "fn": 16,
+    "precision": 0.9666666666666667,
+    "recall": 0.6444444444444445,
+    "missed": [
+     "3DES|usr/lib/libmbedtls.so.2.28.9",
+     "3DES|usr/sbin/grub-bios-setup",
+     "DES|bin/busybox",
+     "DES|lib/libc.so",
+     "DES|usr/sbin/grub-bios-setup",
+     "DES|usr/sbin/pppd",
+     "MD5|usr/lib/libblkid.so.1.1.0",
+     "MD5|usr/lib/libuuid.so.1.3.0",
+     "MD5|usr/libexec/cgi-io",
+     "MD5|usr/sbin/grub-bios-setup",
+     "RC4|usr/lib/libmbedtls.so.2.28.9",
+     "RC4|usr/sbin/grub-bios-setup",
+     "SHA-1|usr/lib/libuuid.so.1.3.0",
+     "SHA-1|usr/sbin/grub-bios-setup",
+     "WEP|lib/netifd/netifd-wireless.sh",
+     "WEP|sbin/wifi"
+    ],
+    "unlabelled": 0
+   },
+   "crypto-grep": {
+    "reported": 36,
+    "tp": 21,
+    "fp": 15,
+    "fn": 24,
+    "precision": 0.5833333333333334,
+    "recall": 0.4666666666666667,
+    "missed": [
+     "DES|lib/libc.so",
+     "DES|usr/sbin/grub-bios-setup",
+     "DES|usr/sbin/pppd",
+     "MD5|bin/opkg",
+     "MD5|etc/init.d/dnsmasq",
+     "MD5|lib/libc.so",
+     "MD5|lib/libubox.so.20230523",
+     "MD5|sbin/mtd",
+     "MD5|sbin/procd",
+     "MD5|usr/lib/libblkid.so.1.1.0",
+     "MD5|usr/lib/libmbedtls.so.2.28.9",
+     "MD5|usr/lib/libuclient.so",
+     "MD5|usr/lib/libuuid.so.1.3.0",
+     "MD5|usr/libexec/cgi-io",
+     "MD5|usr/sbin/odhcp6c",
+     "MD5|usr/sbin/odhcpd",
+     "RC4|lib/netifd/netifd-wireless.sh",
+     "SHA-1|bin/busybox",
+     "SHA-1|usr/lib/libmbedtls.so.2.28.9",
+     "SHA-1|usr/lib/libmbedx509.so.2.28.9",
+     "SHA-1|usr/lib/libuuid.so.1.3.0",
+     "SHA-1|usr/sbin/pppd",
+     "WEP|lib/netifd/netifd-wireless.sh",
+     "WEP|sbin/wifi"
+    ],
+    "unlabelled": 0
+   }
+  },
+  {
+   "image": "cbom_24.10.8_mi4ag_heldout",
+   "rootfs": "$WORK/work/lab_mt7621/rootfs",
+   "labels": "data/labels/cbom_24.10.8_mi4ag_heldout.json",
+   "role": "held-out",
+   "labelled_pairs": 112,
+   "labelled_positive_shared": 57,
+   "extra_true_pairs": 2,
+   "bomcheck": {
+    "reported": 39,
+    "tp": 38,
+    "fp": 1,
+    "fn": 19,
+    "precision": 0.9743589743589743,
+    "recall": 0.6666666666666666,
+    "missed": [
+     "3DES|lib/modules/6.6.144/crypto-hw-eip93.ko",
+     "3DES|lib/modules/6.6.144/des_generic.ko",
+     "3DES|lib/modules/6.6.144/libdes.ko",
+     "DES|bin/busybox",
+     "DES|etc/modules.d/09-crypto-des",
+     "DES|lib/libc.so",
+     "DES|lib/modules/6.6.144/crypto-hw-eip93.ko",
+     "DES|lib/modules/6.6.144/libdes.ko",
+     "DES|usr/sbin/pppd",
+     "MD5|etc/modules.d/09-crypto-md5",
+     "MD5|lib/modules/6.6.144/crypto-hw-eip93.ko",
+     "MD5|usr/lib/libmbedx509.so.3.6.6",
+     "MD5|usr/libexec/cgi-io",
+     "SHA-1|etc/modules.d/09-crypto-sha1",
+     "SHA-1|lib/modules/6.6.144/crypto-hw-eip93.ko",
+     "SHA-1|usr/lib/libmbedx509.so.3.6.6",
+     "WEP|lib/netifd/hostapd.sh",
+     "WEP|lib/netifd/netifd-wireless.sh",
+     "WEP|lib/netifd/wireless/mac80211.sh"
+    ],
+    "unlabelled": 0
+   },
+   "crypto-grep": {
+    "reported": 71,
+    "tp": 37,
+    "fp": 34,
+    "fn": 20,
+    "precision": 0.5211267605633803,
+    "recall": 0.6491228070175439,
+    "missed": [
+     "DES|lib/libc.so",
+     "DES|usr/sbin/pppd",
+     "MD5|bin/opkg",
+     "MD5|etc/init.d/dnsmasq",
+     "MD5|lib/libc.so",
+     "MD5|lib/libubox.so.20240329",
+     "MD5|lib/netifd/hostapd.sh",
+     "MD5|sbin/procd",
+     "MD5|usr/lib/libuclient.so",
+     "MD5|usr/libexec/cgi-io",
+     "MD5|usr/sbin/odhcp6c",
+     "MD5|usr/sbin/odhcpd",
+     "RC4|lib/modules/6.6.144/mac80211.ko",
+     "RC4|lib/netifd/netifd-wireless.sh",
+     "SHA-1|bin/busybox",
+     "SHA-1|etc/modules.d/09-crypto-sha1",
+     "SHA-1|usr/sbin/pppd",
+     "WEP|lib/netifd/hostapd.sh",
+     "WEP|lib/netifd/netifd-wireless.sh",
+     "WEP|lib/netifd/wireless/mac80211.sh"
+    ],
+    "unlabelled": 0
+   }
+  }
+ ],
+ "pooled_all": {
+  "bomcheck": {
+   "tp": 141,
+   "fp": 3,
+   "fn": 63,
+   "precision": 0.9791666666666666,
+   "recall": 0.6911764705882353
+  },
+  "crypto-grep": {
+   "tp": 129,
+   "fp": 97,
+   "fn": 75,
+   "precision": 0.5707964601769911,
+   "recall": 0.6323529411764706
+  },
+  "images": [
+   "cbom_24.10.8_archer-c7",
+   "cbom_25.12.6_gl-mt6000_heldout",
+   "cbom_23.05.5_x86-64_heldout",
+   "cbom_24.10.8_mi4ag_heldout"
+  ],
+  "extra_true_pairs_outside_shared_set": 11
+ },
+ "pooled_heldout": {
+  "bomcheck": {
+   "tp": 102,
+   "fp": 3,
+   "fn": 60,
+   "precision": 0.9714285714285714,
+   "recall": 0.6296296296296297
+  },
+  "crypto-grep": {
+   "tp": 103,
+   "fp": 79,
+   "fn": 59,
+   "precision": 0.5659340659340659,
+   "recall": 0.6358024691358025
+  },
+  "images": [
+   "cbom_25.12.6_gl-mt6000_heldout",
+   "cbom_23.05.5_x86-64_heldout",
+   "cbom_24.10.8_mi4ag_heldout"
+  ],
+  "extra_true_pairs_outside_shared_set": 9
+ }
+}

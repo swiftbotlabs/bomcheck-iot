@@ -1,0 +1,411 @@
+{
+ "rows": 936,
+ "images": [
+  "23.05.5_ipq40xx-generic_avm_fritzbox-4040",
+  "23.05.5_ipq40xx-generic_glinet_gl-b1300",
+  "23.05.5_mvebu-cortexa9_linksys_wrt1900acs",
+  "23.05.5_mvebu-cortexa9_linksys_wrt3200acm",
+  "23.05.5_rockchip-armv8_friendlyarm_nanopi-r4s",
+  "23.05.5_rockchip-armv8_radxa_rock-pi-4a",
+  "24.10.8_ipq40xx-generic_avm_fritzbox-4040",
+  "24.10.8_ipq40xx-generic_glinet_gl-b1300",
+  "24.10.8_mvebu-cortexa9_linksys_wrt1900acs",
+  "24.10.8_mvebu-cortexa9_linksys_wrt3200acm",
+  "24.10.8_rockchip-armv8_friendlyarm_nanopi-r4s",
+  "24.10.8_rockchip-armv8_radxa_rock-pi-4a"
+ ],
+ "cells": {
+  "honest|db": {
+   "n": 216,
+   "tp": 216,
+   "fp": 0,
+   "recall": 1.0,
+   "precision": 1.0,
+   "recall_ci": [
+    0.983,
+    1.0
+   ]
+  },
+  "honest|ref": {
+   "n": 216,
+   "tp": 214,
+   "fp": 0,
+   "recall": 0.991,
+   "precision": 1.0,
+   "recall_ci": [
+    0.967,
+    0.997
+   ]
+  },
+  "honest|ref+sibling": {
+   "n": 216,
+   "tp": 216,
+   "fp": 0,
+   "recall": 1.0,
+   "precision": 1.0,
+   "recall_ci": [
+    0.983,
+    1.0
+   ]
+  },
+  "honest|pkgdb-diff": {
+   "n": 216,
+   "tp": 216,
+   "fp": 0,
+   "recall": 1.0,
+   "precision": 1.0,
+   "recall_ci": [
+    0.983,
+    1.0
+   ]
+  },
+  "colluding|db": {
+   "n": 216,
+   "tp": 5,
+   "fp": 86,
+   "recall": 0.023,
+   "precision": 0.055,
+   "recall_ci": [
+    0.01,
+    0.053
+   ]
+  },
+  "colluding|ref": {
+   "n": 216,
+   "tp": 214,
+   "fp": 0,
+   "recall": 0.991,
+   "precision": 1.0,
+   "recall_ci": [
+    0.967,
+    0.997
+   ]
+  },
+  "colluding|ref+sibling": {
+   "n": 216,
+   "tp": 216,
+   "fp": 0,
+   "recall": 1.0,
+   "precision": 1.0,
+   "recall_ci": [
+    0.983,
+    1.0
+   ]
+  },
+  "colluding|pkgdb-diff": {
+   "n": 216,
+   "tp": 5,
+   "fp": 0,
+   "recall": 0.023,
+   "precision": 1.0,
+   "recall_ci": [
+    0.01,
+    0.053
+   ]
+  },
+  "stripped|db": {
+   "n": 216,
+   "tp": 0,
+   "fp": 22853,
+   "recall": 0.0,
+   "precision": 0.0,
+   "recall_ci": [
+    0.0,
+    0.017
+   ]
+  },
+  "stripped|ref": {
+   "n": 216,
+   "tp": 214,
+   "fp": 0,
+   "recall": 0.991,
+   "precision": 1.0,
+   "recall_ci": [
+    0.967,
+    0.997
+   ]
+  },
+  "stripped|ref+sibling": {
+   "n": 216,
+   "tp": 216,
+   "fp": 0,
+   "recall": 1.0,
+   "precision": 1.0,
+   "recall_ci": [
+    0.983,
+    1.0
+   ]
+  },
+  "stripped|pkgdb-diff": {
+   "n": 216,
+   "tp": 72,
+   "fp": 29539,
+   "recall": 0.333,
+   "precision": 0.002,
+   "recall_ci": [
+    0.274,
+    0.399
+   ]
+  },
+  "unaware|db": {
+   "n": 288,
+   "tp": 70,
+   "fp": 0,
+   "recall": 0.243,
+   "precision": 1.0,
+   "recall_ci": [
+    0.197,
+    0.296
+   ]
+  },
+  "unaware|ref": {
+   "n": 288,
+   "tp": 272,
+   "fp": 0,
+   "recall": 0.944,
+   "precision": 1.0,
+   "recall_ci": [
+    0.912,
+    0.966
+   ]
+  },
+  "unaware|ref+sibling": {
+   "n": 288,
+   "tp": 284,
+   "fp": 0,
+   "recall": 0.986,
+   "precision": 1.0,
+   "recall_ci": [
+    0.965,
+    0.995
+   ]
+  },
+  "unaware|pkgdb-diff": {
+   "n": 288,
+   "tp": 0,
+   "fp": 0,
+   "recall": 0.0,
+   "precision": 0.0,
+   "recall_ci": [
+    0.0,
+    0.013
+   ]
+  },
+  "all|db": {
+   "n": 936,
+   "tp": 291,
+   "fp": 22939,
+   "recall": 0.311,
+   "precision": 0.013,
+   "recall_ci": [
+    0.282,
+    0.341
+   ]
+  },
+  "all|ref": {
+   "n": 936,
+   "tp": 914,
+   "fp": 0,
+   "recall": 0.976,
+   "precision": 1.0,
+   "recall_ci": [
+    0.965,
+    0.984
+   ]
+  },
+  "all|ref+sibling": {
+   "n": 936,
+   "tp": 932,
+   "fp": 0,
+   "recall": 0.996,
+   "precision": 1.0,
+   "recall_ci": [
+    0.989,
+    0.998
+   ]
+  },
+  "all|pkgdb-diff": {
+   "n": 936,
+   "tp": 293,
+   "fp": 29539,
+   "recall": 0.313,
+   "precision": 0.01,
+   "recall_ci": [
+    0.284,
+    0.343
+   ]
+  }
+ },
+ "by_type": {
+  "M1|colluding": {
+   "db": "0/72",
+   "ref": "72/72",
+   "ref+sibling": "72/72",
+   "pkgdb-diff": "0/72"
+  },
+  "M1|honest": {
+   "db": "72/72",
+   "ref": "72/72",
+   "ref+sibling": "72/72",
+   "pkgdb-diff": "72/72"
+  },
+  "M1|stripped": {
+   "db": "0/72",
+   "ref": "72/72",
+   "ref+sibling": "72/72",
+   "pkgdb-diff": "0/72"
+  },
+  "M2|colluding": {
+   "db": "0/72",
+   "ref": "70/72",
+   "ref+sibling": "72/72",
+   "pkgdb-diff": "0/72"
+  },
+  "M2|honest": {
+   "db": "72/72",
+   "ref": "70/72",
+   "ref+sibling": "72/72",
+   "pkgdb-diff": "72/72"
+  },
+  "M2|stripped": {
+   "db": "0/72",
+   "ref": "70/72",
+   "ref+sibling": "72/72",
+   "pkgdb-diff": "0/72"
+  },
+  "M3|colluding": {
+   "db": "5/72",
+   "ref": "72/72",
+   "ref+sibling": "72/72",
+   "pkgdb-diff": "5/72"
+  },
+  "M3|honest": {
+   "db": "72/72",
+   "ref": "72/72",
+   "ref+sibling": "72/72",
+   "pkgdb-diff": "72/72"
+  },
+  "M3|stripped": {
+   "db": "0/72",
+   "ref": "72/72",
+   "ref+sibling": "72/72",
+   "pkgdb-diff": "72/72"
+  },
+  "U1|unaware": {
+   "db": "70/72",
+   "ref": "70/72",
+   "ref+sibling": "70/72",
+   "pkgdb-diff": "0/72"
+  },
+  "U2|unaware": {
+   "db": "0/72",
+   "ref": "65/72",
+   "ref+sibling": "71/72",
+   "pkgdb-diff": "0/72"
+  },
+  "U3|unaware": {
+   "db": "0/72",
+   "ref": "66/72",
+   "ref+sibling": "72/72",
+   "pkgdb-diff": "0/72"
+  },
+  "U4|unaware": {
+   "db": "0/72",
+   "ref": "71/72",
+   "ref+sibling": "71/72",
+   "pkgdb-diff": "0/72"
+  }
+ },
+ "clean": {
+  "db": {
+   "total": 0,
+   "automated": 0,
+   "per_image": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "examples": []
+  },
+  "ref": {
+   "total": 12,
+   "automated": 0,
+   "per_image": [
+    1,
+    1,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2
+   ],
+   "examples": [
+    "SBOM-INTEGRITY usr/sbin/wpad",
+    "SBOM-INTEGRITY usr/sbin/wpad",
+    "SBOM-INTEGRITY usr/sbin/e2fsck",
+    "SBOM-INTEGRITY usr/sbin/mke2fs",
+    "SBOM-INTEGRITY usr/sbin/px5g",
+    "SBOM-INTEGRITY usr/sbin/e2fsck",
+    "SBOM-INTEGRITY usr/sbin/mke2fs",
+    "SBOM-INTEGRITY usr/sbin/px5g",
+    "SBOM-INTEGRITY usr/sbin/e2fsck",
+    "SBOM-INTEGRITY usr/sbin/mke2fs",
+    "SBOM-INTEGRITY usr/sbin/e2fsck",
+    "SBOM-INTEGRITY usr/sbin/mke2fs"
+   ]
+  },
+  "ref+sibling": {
+   "total": 0,
+   "automated": 0,
+   "per_image": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "examples": []
+  },
+  "pkgdb-diff": {
+   "total": 0,
+   "automated": 0,
+   "per_image": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "examples": []
+  }
+ },
+ "components": 1657
+}

@@ -614,8 +614,8 @@ def main(argv=None):
         declared_aibom(official, pe, ab_path)
         pe["declared"]["aibom_path"] = ab_path
         pe["declared"]["note"] = "declared side = device YAML (dev branch, not necessarily the 26.9.0 build config) + official model manifests"
-        tree = carved_tree(pe, pe["file"], os.path.join(a.work, "pe-carved-tree"))
-        pe["bomcheck_with_declared_aibom"] = run_bomcheck(tree, os.path.join(a.work, "bomcheck-pe-declared"),
+        # the shipped flat image itself, checked against the declared AI-BOM (models carved in place, matched by hash)
+        pe["bomcheck_with_declared_aibom"] = run_bomcheck(pe["file"], os.path.join(a.work, "bomcheck-pe-declared"),
                                                           extra=["--aibom", ab_path])
         print(f"[pe] declared AI-BOM check rc={pe['bomcheck_with_declared_aibom']['rc']}", flush=True)
         if box["declared"]["official_models"]["carved_not_matching_any_official"]:

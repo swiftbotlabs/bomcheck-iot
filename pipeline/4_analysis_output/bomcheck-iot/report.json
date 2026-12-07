@@ -34,6 +34,7 @@
    "matched_files": 629,
    "matched_after_date_mask": 0,
    "differing_files": 0,
+   "differ_sources": {},
    "drift_files": 0,
    "drift_packages": [],
    "empty_packages": [
@@ -64,9 +65,9 @@
    "unowned": 0
   },
   "runtime_s": {
-   "unpack": 1.03,
-   "evidence": 6.82,
-   "checks": 2.38
+   "unpack": 6.05,
+   "evidence": 41.13,
+   "checks": 2.17
   }
  },
  "summary": {

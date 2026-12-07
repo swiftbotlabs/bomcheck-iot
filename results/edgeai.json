@@ -1,0 +1,4413 @@
+{
+ "generated_by": "scripts/edgeai_study.py",
+ "sources": [
+  {
+   "source": "ESPHome firmware host: Home Assistant Voice Preview Edition",
+   "kind": "esp32-app-image",
+   "file": "$WORK/data/edgeai/esphome-ha-voice-pe/home-assistant-voice-esp32s3.ota.bin",
+   "file_sha256": "557651452f49f335bc38e7dbed793547e535ee920b660fcbe860a2e3f1d1a842",
+   "size": 3250048,
+   "vendor_hash_ok": true,
+   "device": "Nabu Casa.Home Assistant Voice PE",
+   "version": "26.9.0",
+   "esp_image": {
+    "esp_magic_ok": true,
+    "chip_id": 9,
+    "hash_appended": true,
+    "app_desc": {
+     "version": "2026.6.0",
+     "project_name": "home-assistant-voice",
+     "time": "",
+     "date": "",
+     "idf_ver": "5.5.4",
+     "app_elf_sha256": "d287929b91b13d3faa496e08a9a1d888ae8425f18c921962562f2ac120678f70"
+    },
+    "n_segments": 6
+   },
+   "models": [
+    {
+     "offset": 180872,
+     "length": 34328,
+     "sha256": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f",
+     "segment": {
+      "load_addr": "0x3c1ac288",
+      "segment_load_addr": "0x3c180020"
+     },
+     "schema_version": 3,
+     "description": "MLIR Converted.",
+     "ops": {
+      "ASSIGN_VARIABLE": 8,
+      "CALL_ONCE": 1,
+      "CONCATENATION": 4,
+      "CONV_2D": 4,
+      "DEPTHWISE_CONV_2D": 3,
+      "FULLY_CONNECTED": 1,
+      "LOGISTIC": 1,
+      "QUANTIZE": 1,
+      "READ_VARIABLE": 4,
+      "RESHAPE": 1,
+      "STRIDED_SLICE": 4,
+      "VAR_HANDLE": 8
+     },
+     "operator_codes": 12,
+     "buffers": 64,
+     "weights_bytes": 16348,
+     "tensors": 61,
+     "quantized_tensors": 44,
+     "quantisation": "full-integer (int8/uint8)",
+     "constant_tensor_types": {
+      "INT32": 17,
+      "INT8": 12
+     },
+     "metadata": [
+      "min_runtime_version",
+      "CONVERSION_METADATA"
+     ],
+     "min_runtime_version": "2.6.0",
+     "signatures": [
+      "serving_default"
+     ],
+     "edgetpu": false,
+     "aibom_meta": {
+      "schema_version": 3,
+      "min_runtime_version": "2.6.0",
+      "edgetpu": false
+     },
+     "format": "tflite",
+     "subgraphs": [
+      {
+       "name": "main",
+       "tensors": 53,
+       "operators": 32,
+       "inputs": [
+        {
+         "name": "serving_default_input_audio:0",
+         "shape": [
+          1,
+          3,
+          40
+         ],
+         "type": "INT8",
+         "scale": 0.10217524,
+         "zero_point": -128
+        }
+       ],
+       "outputs": [
+        {
+         "name": "StatefulPartitionedCall:0",
+         "shape": [
+          1,
+          1
+         ],
+         "type": "UINT8",
+         "scale": 0.00390625,
+         "zero_point": 0
+        }
+       ]
+      },
+      {
+       "name": "NoOp",
+       "tensors": 8,
+       "operators": 8,
+       "inputs": [],
+       "outputs": []
+      }
+     ]
+    },
+    {
+     "offset": 215200,
+     "length": 45744,
+     "sha256": "b5a18c4ad681a89950dfade31011e1631bdcb333e93c84519a1a63ff4f071146",
+     "segment": {
+      "load_addr": "0x3c1b48a0",
+      "segment_load_addr": "0x3c180020"
+     },
+     "schema_version": 3,
+     "description": "MLIR Converted.",
+     "ops": {
+      "ASSIGN_VARIABLE": 10,
+      "CALL_ONCE": 1,
+      "CONCATENATION": 6,
+      "CONV_2D": 4,
+      "DEPTHWISE_CONV_2D": 4,
+      "FULLY_CONNECTED": 1,
+      "LOGISTIC": 1,
+      "QUANTIZE": 1,
+      "READ_VARIABLE": 5,
+      "RESHAPE": 2,
+      "SPLIT_V": 1,
+      "STRIDED_SLICE": 7,
+      "VAR_HANDLE": 10
+     },
+     "operator_codes": 13,
+     "buffers": 86,
+     "weights_bytes": 22208,
+     "tensors": 83,
+     "quantized_tensors": 57,
+     "quantisation": "full-integer (int8/uint8)",
+     "constant_tensor_types": {
+      "INT32": 25,
+      "INT8": 14
+     },
+     "metadata": [
+      "min_runtime_version",
+      "CONVERSION_METADATA"
+     ],
+     "min_runtime_version": "2.6.0",
+     "signatures": [
+      "serving_default"
+     ],
+     "edgetpu": false,
+     "aibom_meta": {
+      "schema_version": 3,
+      "min_runtime_version": "2.6.0",
+      "edgetpu": false
+     },
+     "format": "tflite",
+     "subgraphs": [
+      {
+       "name": "main",
+       "tensors": 73,
+       "operators": 43,
+       "inputs": [
+        {
+         "name": "serving_default_input_audio:0",
+         "shape": [
+          1,
+          3,
+          40
+         ],
+         "type": "INT8",
+         "scale": 0.10196079,
+         "zero_point": -128
+        }
+       ],
+       "outputs": [
+        {
+         "name": "StatefulPartitionedCall:0",
+         "shape": [
+          1,
+          1
+         ],
+         "type": "UINT8",
+         "scale": 0.00390625,
+         "zero_point": 0
+        }
+       ]
+      },
+      {
+       "name": "NoOp",
+       "tensors": 10,
+       "operators": 10,
+       "inputs": [],
+       "outputs": []
+      }
+     ]
+    },
+    {
+     "offset": 260944,
+     "length": 57248,
+     "sha256": "c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571",
+     "segment": {
+      "load_addr": "0x3c1bfb50",
+      "segment_load_addr": "0x3c180020"
+     },
+     "schema_version": 3,
+     "description": "MLIR Converted.",
+     "ops": {
+      "ASSIGN_VARIABLE": 12,
+      "CALL_ONCE": 1,
+      "CONCATENATION": 6,
+      "CONV_2D": 5,
+      "DEPTHWISE_CONV_2D": 4,
+      "FULLY_CONNECTED": 1,
+      "LOGISTIC": 1,
+      "QUANTIZE": 1,
+      "READ_VARIABLE": 6,
+      "RESHAPE": 2,
+      "STRIDED_SLICE": 6,
+      "VAR_HANDLE": 12
+     },
+     "operator_codes": 12,
+     "buffers": 86,
+     "weights_bytes": 30484,
+     "tensors": 83,
+     "quantized_tensors": 59,
+     "quantisation": "full-integer (int8/uint8)",
+     "constant_tensor_types": {
+      "INT32": 22,
+      "INT8": 16
+     },
+     "metadata": [
+      "min_runtime_version",
+      "CONVERSION_METADATA"
+     ],
+     "min_runtime_version": "2.6.0",
+     "signatures": [
+      "serving_default"
+     ],
+     "edgetpu": false,
+     "aibom_meta": {
+      "schema_version": 3,
+      "min_runtime_version": "2.6.0",
+      "edgetpu": false
+     },
+     "format": "tflite",
+     "subgraphs": [
+      {
+       "name": "main",
+       "tensors": 71,
+       "operators": 45,
+       "inputs": [
+        {
+         "name": "serving_default_input_audio:0",
+         "shape": [
+          1,
+          3,
+          40
+         ],
+         "type": "INT8",
+         "scale": 0.10196079,
+         "zero_point": -128
+        }
+       ],
+       "outputs": [
+        {
+         "name": "StatefulPartitionedCall:0",
+         "shape": [
+          1,
+          1
+         ],
+         "type": "UINT8",
+         "scale": 0.00390625,
+         "zero_point": 0
+        }
+       ]
+      },
+      {
+       "name": "NoOp",
+       "tensors": 12,
+       "operators": 12,
+       "inputs": [],
+       "outputs": []
+      }
+     ]
+    },
+    {
+     "offset": 318192,
+     "length": 52272,
+     "sha256": "21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77",
+     "segment": {
+      "load_addr": "0x3c1cdaf0",
+      "segment_load_addr": "0x3c180020"
+     },
+     "schema_version": 3,
+     "description": "MLIR Converted.",
+     "ops": {
+      "ASSIGN_VARIABLE": 12,
+      "CALL_ONCE": 1,
+      "CONCATENATION": 6,
+      "CONV_2D": 5,
+      "DEPTHWISE_CONV_2D": 4,
+      "FULLY_CONNECTED": 1,
+      "LOGISTIC": 1,
+      "QUANTIZE": 1,
+      "READ_VARIABLE": 6,
+      "RESHAPE": 2,
+      "STRIDED_SLICE": 6,
+      "VAR_HANDLE": 12
+     },
+     "operator_codes": 12,
+     "buffers": 85,
+     "weights_bytes": 26546,
+     "tensors": 82,
+     "quantized_tensors": 59,
+     "quantisation": "full-integer (int8/uint8)",
+     "constant_tensor_types": {
+      "INT32": 21,
+      "INT8": 16
+     },
+     "metadata": [
+      "min_runtime_version",
+      "CONVERSION_METADATA"
+     ],
+     "min_runtime_version": "2.6.0",
+     "signatures": [
+      "serving_default"
+     ],
+     "edgetpu": false,
+     "aibom_meta": {
+      "schema_version": 3,
+      "min_runtime_version": "2.6.0",
+      "edgetpu": false
+     },
+     "format": "tflite",
+     "subgraphs": [
+      {
+       "name": "main",
+       "tensors": 70,
+       "operators": 45,
+       "inputs": [
+        {
+         "name": "serving_default_input_audio:0",
+         "shape": [
+          1,
+          3,
+          40
+         ],
+         "type": "INT8",
+         "scale": 0.10196079,
+         "zero_point": -128
+        }
+       ],
+       "outputs": [
+        {
+         "name": "StatefulPartitionedCall:0",
+         "shape": [
+          1,
+          1
+         ],
+         "type": "UINT8",
+         "scale": 0.00390625,
+         "zero_point": 0
+        }
+       ]
+      },
+      {
+       "name": "NoOp",
+       "tensors": 12,
+       "operators": 12,
+       "inputs": [],
+       "outputs": []
+      }
+     ]
+    },
+    {
+     "offset": 370464,
+     "length": 80824,
+     "sha256": "d89128c4d16a72de429119fb2254ce46649553c2a24f5dd840175c80d7b9d094",
+     "segment": {
+      "load_addr": "0x3c1da720",
+      "segment_load_addr": "0x3c180020"
+     },
+     "schema_version": 3,
+     "description": "MLIR Converted.",
+     "ops": {
+      "ASSIGN_VARIABLE": 12,
+      "CALL_ONCE": 1,
+      "CONCATENATION": 9,
+      "CONV_2D": 6,
+      "DEPTHWISE_CONV_2D": 8,
+      "FULLY_CONNECTED": 1,
+      "LOGISTIC": 1,
+      "QUANTIZE": 1,
+      "READ_VARIABLE": 6,
+      "RESHAPE": 1,
+      "SPLIT_V": 3,
+      "STRIDED_SLICE": 12,
+      "VAR_HANDLE": 12
+     },
+     "operator_codes": 13,
+     "buffers": 120,
+     "weights_bytes": 43064,
+     "tensors": 117,
+     "quantized_tensors": 88,
+     "quantisation": "full-integer (int8/uint8)",
+     "constant_tensor_types": {
+      "INT32": 32,
+      "INT8": 21
+     },
+     "metadata": [
+      "min_runtime_version",
+      "CONVERSION_METADATA"
+     ],
+     "min_runtime_version": "2.6.0",
+     "signatures": [
+      "serving_default"
+     ],
+     "edgetpu": false,
+     "aibom_meta": {
+      "schema_version": 3,
+      "min_runtime_version": "2.6.0",
+      "edgetpu": false
+     },
+     "format": "tflite",
+     "subgraphs": [
+      {
+       "name": "main",
+       "tensors": 105,
+       "operators": 61,
+       "inputs": [
+        {
+         "name": "serving_default_input_audio:0",
+         "shape": [
+          1,
+          3,
+          40
+         ],
+         "type": "INT8",
+         "scale": 0.10196079,
+         "zero_point": -128
+        }
+       ],
+       "outputs": [
+        {
+         "name": "StatefulPartitionedCall:0",
+         "shape": [
+          1,
+          1
+         ],
+         "type": "UINT8",
+         "scale": 0.00390625,
+         "zero_point": 0
+        }
+       ]
+      },
+      {
+       "name": "NoOp",
+       "tensors": 12,
+       "operators": 12,
+       "inputs": [],
+       "outputs": []
+      }
+     ]
+    }
+   ],
+   "declared": {
+    "vendor_manifest": {
+     "name": "Nabu Casa.Home Assistant Voice PE",
+     "version": "26.9.0",
+     "models_declared": 0,
+     "fields": [
+      "builds",
+      "home_assistant_domain",
+      "name",
+      "new_install_prompt_erase",
+      "version"
+     ],
+     "note": "manifest lists image paths + md5/sha256 + release notes only; no model inventory"
+    },
+    "device_strings": {
+     "wake_words": [
+      "okay_nabu",
+      "hey_jarvis",
+      "hey_mycroft"
+     ],
+     "stop_word": true,
+     "vad_log_string": true,
+     "runtime": "esp-tflite-micro"
+    },
+    "declared_model_roles": [
+     "okay_nabu",
+     "hey_jarvis",
+     "hey_mycroft",
+     "stop"
+    ],
+    "official_models": {
+     "per_model": [
+      {
+       "offset": 180872,
+       "length": 34328,
+       "sha256": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f",
+       "matches_official": "vad",
+       "official_tensor_arena_size": 16772
+      },
+      {
+       "offset": 215200,
+       "length": 45744,
+       "sha256": "b5a18c4ad681a89950dfade31011e1631bdcb333e93c84519a1a63ff4f071146",
+       "matches_official": "stop",
+       "official_tensor_arena_size": 21000
+      },
+      {
+       "offset": 260944,
+       "length": 57248,
+       "sha256": "c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571",
+       "matches_official": "hey_mycroft",
+       "official_tensor_arena_size": 23628
+      },
+      {
+       "offset": 318192,
+       "length": 52272,
+       "sha256": "21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77",
+       "matches_official": "hey_jarvis",
+       "official_tensor_arena_size": 22860
+      },
+      {
+       "offset": 370464,
+       "length": 80824,
+       "sha256": "d89128c4d16a72de429119fb2254ce46649553c2a24f5dd840175c80d7b9d094",
+       "matches_official": "okay_nabu",
+       "official_tensor_arena_size": 37000
+      }
+     ],
+     "matched": [
+      "hey_jarvis",
+      "hey_mycroft",
+      "okay_nabu",
+      "stop",
+      "vad"
+     ],
+     "official_not_found_in_image": [],
+     "carved_not_matching_any_official": []
+    },
+    "aibom_path": "$WORK/data/edgeai/declared/ha-voice-pe.aibom.cdx.json",
+    "note": "declared side = device YAML (dev branch, not necessarily the 26.9.0 build config) + official model manifests"
+   },
+   "comparison": {
+    "found": 5,
+    "declared_by_vendor_manifest": 0,
+    "declared_roles_in_firmware": 4,
+    "undeclared_in_vendor_manifest": 5,
+    "found_minus_declared_roles": 1,
+    "notes": [
+     "1 carved model(s) map to no declared wake word / stop word; the image has the micro_wake_word VAD log string: True",
+     "vendor manifest declares no models: all carved models are undeclared there"
+    ]
+   },
+   "factory_image_crosscheck": {
+    "file_sha256": "98b7e304e6e91335384a66eaa73aa2bd2dd43c55460cce8694d40e6a7fb9d9da",
+    "models": 5,
+    "same_hashes_as_ota": true,
+    "offset_delta": [
+     65536
+    ]
+   },
+   "bomcheck_with_declared_aibom": {
+    "rc": 0,
+    "stdout": "home-assistant-voice-esp32s3.ota.bin: 6 findings (flat image, AI-BOM only) -> $WORK/edgeai/work/bomcheck-pe-declared/report.md",
+    "stderr": "",
+    "findings_total": 6,
+    "aibom_findings": [
+     {
+      "cls": "AIBOM-MISSING-METADATA",
+      "subject": "home-assistant-voice-esp32s3.ota.bin@0x2c288",
+      "detail": "missing: modelParameters.architectureFamily, modelParameters.datasets, modelParameters.inputs, modelParameters.outputs, considerations, license",
+      "evidence": [],
+      "severity": "medium",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-MISSING-METADATA",
+      "subject": "home-assistant-voice-esp32s3.ota.bin@0x348a0",
+      "detail": "missing: modelParameters.architectureFamily, modelParameters.datasets, modelParameters.inputs, modelParameters.outputs, considerations, license",
+      "evidence": [],
+      "severity": "medium",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-MISSING-METADATA",
+      "subject": "home-assistant-voice-esp32s3.ota.bin@0x3fb50",
+      "detail": "missing: modelParameters.architectureFamily, modelParameters.datasets, modelParameters.inputs, modelParameters.outputs, considerations, license",
+      "evidence": [],
+      "severity": "medium",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-MISSING-METADATA",
+      "subject": "home-assistant-voice-esp32s3.ota.bin@0x4daf0",
+      "detail": "missing: modelParameters.architectureFamily, modelParameters.datasets, modelParameters.inputs, modelParameters.outputs, considerations, license",
+      "evidence": [],
+      "severity": "medium",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-MISSING-METADATA",
+      "subject": "home-assistant-voice-esp32s3.ota.bin@0x5a720",
+      "detail": "missing: modelParameters.architectureFamily, modelParameters.datasets, modelParameters.inputs, modelParameters.outputs, considerations, license",
+      "evidence": [],
+      "severity": "medium",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-RUNTIME",
+      "subject": "tensorflow-lite",
+      "detail": "AI runtime tensorflow-lite  (home-assistant-voice-esp32s3.ota.bin) not declared",
+      "evidence": [
+       "home-assistant-voice-esp32s3.ota.bin"
+      ],
+      "severity": "medium",
+      "verification": "automated",
+      "kind": "AIBOM"
+     }
+    ],
+    "aibom_components": [
+     {
+      "type": "machine-learning-model",
+      "name": "home-assistant-voice-esp32s3.ota.bin@0x2c288",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "home-assistant-voice-esp32s3.ota.bin@0x348a0",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "home-assistant-voice-esp32s3.ota.bin@0x3fb50",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "home-assistant-voice-esp32s3.ota.bin@0x4daf0",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "home-assistant-voice-esp32s3.ota.bin@0x5a720",
+      "version": null
+     },
+     {
+      "type": "library",
+      "name": "tensorflow-lite",
+      "version": null
+     }
+    ]
+   },
+   "bomcheck_full_run": {
+    "rc": 0,
+    "stdout": "home-assistant-voice-esp32s3.ota.bin: 6 findings (flat image, AI-BOM only) -> $WORK/edgeai/work/bomcheck-pe/report.md",
+    "stderr": "",
+    "findings_total": 6,
+    "aibom_findings": [
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "home-assistant-voice-esp32s3.ota.bin@0x2c288",
+      "detail": "tflite model (34328 B) and no AI-BOM supplied",
+      "evidence": [
+       "home-assistant-voice-esp32s3.ota.bin@0x2c288"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "home-assistant-voice-esp32s3.ota.bin@0x348a0",
+      "detail": "tflite model (45744 B) and no AI-BOM supplied",
+      "evidence": [
+       "home-assistant-voice-esp32s3.ota.bin@0x348a0"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "home-assistant-voice-esp32s3.ota.bin@0x3fb50",
+      "detail": "tflite model (57248 B) and no AI-BOM supplied",
+      "evidence": [
+       "home-assistant-voice-esp32s3.ota.bin@0x3fb50"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "home-assistant-voice-esp32s3.ota.bin@0x4daf0",
+      "detail": "tflite model (52272 B) and no AI-BOM supplied",
+      "evidence": [
+       "home-assistant-voice-esp32s3.ota.bin@0x4daf0"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "home-assistant-voice-esp32s3.ota.bin@0x5a720",
+      "detail": "tflite model (80824 B) and no AI-BOM supplied",
+      "evidence": [
+       "home-assistant-voice-esp32s3.ota.bin@0x5a720"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-RUNTIME",
+      "subject": "tensorflow-lite",
+      "detail": "AI runtime tensorflow-lite  (home-assistant-voice-esp32s3.ota.bin) not declared",
+      "evidence": [
+       "home-assistant-voice-esp32s3.ota.bin"
+      ],
+      "severity": "medium",
+      "verification": "automated",
+      "kind": "AIBOM"
+     }
+    ],
+    "aibom_components": [
+     {
+      "type": "machine-learning-model",
+      "name": "home-assistant-voice-esp32s3.ota.bin@0x2c288",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "home-assistant-voice-esp32s3.ota.bin@0x348a0",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "home-assistant-voice-esp32s3.ota.bin@0x3fb50",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "home-assistant-voice-esp32s3.ota.bin@0x4daf0",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "home-assistant-voice-esp32s3.ota.bin@0x5a720",
+      "version": null
+     },
+     {
+      "type": "library",
+      "name": "tensorflow-lite",
+      "version": null
+     }
+    ]
+   }
+  },
+  {
+   "source": "ESPHome firmware host: ESP32-S3-BOX-3 wake-word voice assistant",
+   "kind": "esp32-app-image",
+   "file": "$WORK/data/edgeai/esphome-s3-box-3/esp32-s3-box-3-esp32s3.ota.bin",
+   "file_sha256": "68b0a9f000b00bf85ebc0fee0b441ac600dd313ff0ea4392aefc603f5408417a",
+   "size": 4775408,
+   "vendor_hash_ok": true,
+   "device": "esphome.voice-assistant",
+   "version": "26.6.1",
+   "esp_image": {
+    "esp_magic_ok": true,
+    "chip_id": 9,
+    "hash_appended": true,
+    "app_desc": {
+     "version": "2026.5.3",
+     "project_name": "esp32-s3-box-3",
+     "time": "",
+     "date": "",
+     "idf_ver": "5.5.4",
+     "app_elf_sha256": "537d7877bca4d465b5f74af3eb194312fb2767654d5911b0ae538ba5e41f384c"
+    },
+    "n_segments": 6
+   },
+   "models": [
+    {
+     "offset": 3065264,
+     "length": 52272,
+     "sha256": "21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77",
+     "segment": {
+      "load_addr": "0x3c43c5b0",
+      "segment_load_addr": "0x3c150020"
+     },
+     "schema_version": 3,
+     "description": "MLIR Converted.",
+     "ops": {
+      "ASSIGN_VARIABLE": 12,
+      "CALL_ONCE": 1,
+      "CONCATENATION": 6,
+      "CONV_2D": 5,
+      "DEPTHWISE_CONV_2D": 4,
+      "FULLY_CONNECTED": 1,
+      "LOGISTIC": 1,
+      "QUANTIZE": 1,
+      "READ_VARIABLE": 6,
+      "RESHAPE": 2,
+      "STRIDED_SLICE": 6,
+      "VAR_HANDLE": 12
+     },
+     "operator_codes": 12,
+     "buffers": 85,
+     "weights_bytes": 26546,
+     "tensors": 82,
+     "quantized_tensors": 59,
+     "quantisation": "full-integer (int8/uint8)",
+     "constant_tensor_types": {
+      "INT32": 21,
+      "INT8": 16
+     },
+     "metadata": [
+      "min_runtime_version",
+      "CONVERSION_METADATA"
+     ],
+     "min_runtime_version": "2.6.0",
+     "signatures": [
+      "serving_default"
+     ],
+     "edgetpu": false,
+     "aibom_meta": {
+      "schema_version": 3,
+      "min_runtime_version": "2.6.0",
+      "edgetpu": false
+     },
+     "format": "tflite",
+     "subgraphs": [
+      {
+       "name": "main",
+       "tensors": 70,
+       "operators": 45,
+       "inputs": [
+        {
+         "name": "serving_default_input_audio:0",
+         "shape": [
+          1,
+          3,
+          40
+         ],
+         "type": "INT8",
+         "scale": 0.10196079,
+         "zero_point": -128
+        }
+       ],
+       "outputs": [
+        {
+         "name": "StatefulPartitionedCall:0",
+         "shape": [
+          1,
+          1
+         ],
+         "type": "UINT8",
+         "scale": 0.00390625,
+         "zero_point": 0
+        }
+       ]
+      },
+      {
+       "name": "NoOp",
+       "tensors": 12,
+       "operators": 12,
+       "inputs": [],
+       "outputs": []
+      }
+     ]
+    },
+    {
+     "offset": 3117536,
+     "length": 57248,
+     "sha256": "c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571",
+     "segment": {
+      "load_addr": "0x3c4491e0",
+      "segment_load_addr": "0x3c150020"
+     },
+     "schema_version": 3,
+     "description": "MLIR Converted.",
+     "ops": {
+      "ASSIGN_VARIABLE": 12,
+      "CALL_ONCE": 1,
+      "CONCATENATION": 6,
+      "CONV_2D": 5,
+      "DEPTHWISE_CONV_2D": 4,
+      "FULLY_CONNECTED": 1,
+      "LOGISTIC": 1,
+      "QUANTIZE": 1,
+      "READ_VARIABLE": 6,
+      "RESHAPE": 2,
+      "STRIDED_SLICE": 6,
+      "VAR_HANDLE": 12
+     },
+     "operator_codes": 12,
+     "buffers": 86,
+     "weights_bytes": 30484,
+     "tensors": 83,
+     "quantized_tensors": 59,
+     "quantisation": "full-integer (int8/uint8)",
+     "constant_tensor_types": {
+      "INT32": 22,
+      "INT8": 16
+     },
+     "metadata": [
+      "min_runtime_version",
+      "CONVERSION_METADATA"
+     ],
+     "min_runtime_version": "2.6.0",
+     "signatures": [
+      "serving_default"
+     ],
+     "edgetpu": false,
+     "aibom_meta": {
+      "schema_version": 3,
+      "min_runtime_version": "2.6.0",
+      "edgetpu": false
+     },
+     "format": "tflite",
+     "subgraphs": [
+      {
+       "name": "main",
+       "tensors": 71,
+       "operators": 45,
+       "inputs": [
+        {
+         "name": "serving_default_input_audio:0",
+         "shape": [
+          1,
+          3,
+          40
+         ],
+         "type": "INT8",
+         "scale": 0.10196079,
+         "zero_point": -128
+        }
+       ],
+       "outputs": [
+        {
+         "name": "StatefulPartitionedCall:0",
+         "shape": [
+          1,
+          1
+         ],
+         "type": "UINT8",
+         "scale": 0.00390625,
+         "zero_point": 0
+        }
+       ]
+      },
+      {
+       "name": "NoOp",
+       "tensors": 12,
+       "operators": 12,
+       "inputs": [],
+       "outputs": []
+      }
+     ]
+    },
+    {
+     "offset": 3174784,
+     "length": 60264,
+     "sha256": "0689abe1912a95a3318a0d8cb2e67bad0cbcfe3e24dd6e050c75debddfb6f891",
+     "segment": {
+      "load_addr": "0x3c457180",
+      "segment_load_addr": "0x3c150020"
+     },
+     "schema_version": 3,
+     "description": "MLIR Converted.",
+     "ops": {
+      "ASSIGN_VARIABLE": 12,
+      "CALL_ONCE": 1,
+      "CONCATENATION": 8,
+      "CONV_2D": 5,
+      "DEPTHWISE_CONV_2D": 6,
+      "FULLY_CONNECTED": 1,
+      "LOGISTIC": 1,
+      "QUANTIZE": 1,
+      "READ_VARIABLE": 6,
+      "RESHAPE": 2,
+      "SPLIT_V": 2,
+      "STRIDED_SLICE": 10,
+      "VAR_HANDLE": 12
+     },
+     "operator_codes": 13,
+     "buffers": 109,
+     "weights_bytes": 29872,
+     "tensors": 106,
+     "quantized_tensors": 75,
+     "quantisation": "full-integer (int8/uint8)",
+     "constant_tensor_types": {
+      "INT32": 31,
+      "INT8": 18
+     },
+     "metadata": [
+      "min_runtime_version",
+      "CONVERSION_METADATA"
+     ],
+     "min_runtime_version": "2.6.0",
+     "signatures": [
+      "serving_default"
+     ],
+     "edgetpu": false,
+     "aibom_meta": {
+      "schema_version": 3,
+      "min_runtime_version": "2.6.0",
+      "edgetpu": false
+     },
+     "format": "tflite",
+     "subgraphs": [
+      {
+       "name": "main",
+       "tensors": 94,
+       "operators": 55,
+       "inputs": [
+        {
+         "name": "serving_default_input_audio:0",
+         "shape": [
+          1,
+          3,
+          40
+         ],
+         "type": "INT8",
+         "scale": 0.10196079,
+         "zero_point": -128
+        }
+       ],
+       "outputs": [
+        {
+         "name": "StatefulPartitionedCall:0",
+         "shape": [
+          1,
+          1
+         ],
+         "type": "UINT8",
+         "scale": 0.00390625,
+         "zero_point": 0
+        }
+       ]
+      },
+      {
+       "name": "NoOp",
+       "tensors": 12,
+       "operators": 12,
+       "inputs": [],
+       "outputs": []
+      }
+     ]
+    }
+   ],
+   "declared": {
+    "vendor_manifest": {
+     "name": "esphome.voice-assistant",
+     "version": "26.6.1",
+     "models_declared": 0,
+     "fields": [
+      "builds",
+      "home_assistant_domain",
+      "name",
+      "new_install_prompt_erase",
+      "version"
+     ],
+     "note": "manifest lists image paths + md5/sha256 + release notes only; no model inventory"
+    },
+    "device_strings": {
+     "wake_words": [
+      "okay_nabu",
+      "hey_jarvis",
+      "hey_mycroft"
+     ],
+     "stop_word": false,
+     "vad_log_string": true,
+     "runtime": "esp-tflite-micro"
+    },
+    "declared_model_roles": [
+     "okay_nabu",
+     "hey_jarvis",
+     "hey_mycroft"
+    ],
+    "official_models": {
+     "per_model": [
+      {
+       "offset": 3065264,
+       "length": 52272,
+       "sha256": "21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77",
+       "matches_official": "hey_jarvis",
+       "official_tensor_arena_size": 22860
+      },
+      {
+       "offset": 3117536,
+       "length": 57248,
+       "sha256": "c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571",
+       "matches_official": "hey_mycroft",
+       "official_tensor_arena_size": 23628
+      },
+      {
+       "offset": 3174784,
+       "length": 60264,
+       "sha256": "0689abe1912a95a3318a0d8cb2e67bad0cbcfe3e24dd6e050c75debddfb6f891",
+       "matches_official": null
+      }
+     ],
+     "matched": [
+      "hey_jarvis",
+      "hey_mycroft"
+     ],
+     "official_not_found_in_image": [
+      "okay_nabu",
+      "stop",
+      "vad"
+     ],
+     "carved_not_matching_any_official": [
+      "0689abe1912a95a3318a0d8cb2e67bad0cbcfe3e24dd6e050c75debddfb6f891"
+     ]
+    }
+   },
+   "comparison": {
+    "found": 3,
+    "declared_by_vendor_manifest": 0,
+    "declared_roles_in_firmware": 3,
+    "undeclared_in_vendor_manifest": 3,
+    "found_minus_declared_roles": 0,
+    "notes": [
+     "vendor manifest declares no models: all carved models are undeclared there"
+    ]
+   }
+  },
+  {
+   "source": "Raspberry Pi apt (archive.raspberrypi.com, trixie): AI Camera + AI Kit packages",
+   "kind": "debian-packages",
+   "packages": [
+    {
+     "package": "imx500-models",
+     "version": "1:1.0.0-1",
+     "file": "$WORK/data/edgeai/rpi-apt/imx500-models_1.0.0-1_all.deb",
+     "file_sha256": "e82a9ff55ca9514157d397bdae1ad9c63348a7c4f41caeae8c4b6ccb5d3436b3",
+     "unpacked_bytes": 92701062,
+     "files": 25,
+     "control": {
+      "Architecture": "all",
+      "Maintainer": "Serge Schneider <serge@raspberrypi.com>",
+      "Depends": "imx500-firmware",
+      "Section": "video",
+      "Description": "AI models for the IMX500 camera module\nThis package contains a set of AI models for the IMX500 camera module."
+     },
+     "md5sums_entries": 25,
+     "md5sums_mismatch": [],
+     "copyright_stanzas": [
+      {
+       "files": [
+        "debian/*"
+       ],
+       "license": "BSD-3-clause",
+       "copyright": "2025 Raspberry Pi Ltd.",
+       "active": true
+      },
+      {
+       "files": [
+        "imx500_network_efficientdet_lite0_pp.rpk",
+        "imx500_network_efficientnet*.rpk",
+        "imx500_network_mobilenet_v2.rpk",
+        "imx500_network_nanodet_plus_*.rpk",
+        "imx500_network_posenet.rpk",
+        "imx500_network_regnet*.rpk",
+        "imx500_network_squeezenet1.0.rpk"
+       ],
+       "license": "Apache-2.0",
+       "copyright": "Various",
+       "active": true
+      },
+      {
+       "files": [
+        "imx500_network_mnasnet1.0.rpk",
+        "imx500_network_resnet18.rpk",
+        "imx500_network_inputtensoronly.rpk",
+        "imx500_network_shufflenet_v2_x1_5.rpk"
+       ],
+       "license": "BSD-3-clause",
+       "copyright": "Various",
+       "active": true
+      },
+      {
+       "files": [
+        "imx500_network_mobilevit_*.rpk"
+       ],
+       "license": "Apple-Sample-Code",
+       "copyright": "2023 Apple Inc.",
+       "active": true
+      },
+      {
+       "files": [
+        "imx500_network_deeplabv3plus.rpk",
+        "imx500_network_higherhrnet_coco.rpk",
+        "imx500_network_ssd_mobilenetv2_fpnlite_320x320_pp.rpk"
+       ],
+       "license": "MIT",
+       "copyright": "Various",
+       "active": true
+      },
+      {
+       "files": [
+        "imx500_network_yolo*.rpk"
+       ],
+       "license": "AGPL-3.0",
+       "copyright": "Various",
+       "active": false
+      }
+     ],
+     "changelog_head": "imx500-models (1:1.0.0-1) trixie; urgency=medium\n\n  * Switch to 3.0 (quilt)\n  * Add debian/watch"
+    },
+    {
+     "package": "imx500-firmware",
+     "version": "0.FF23+3",
+     "file": "$WORK/data/edgeai/rpi-apt/imx500-firmware_0.FF23+3_all.deb",
+     "file_sha256": "cd69ff7acc1088bda140c45efde899d5ec66755fd962e91a7cdaf7cf5613d06b",
+     "unpacked_bytes": 351291,
+     "files": 4,
+     "control": {
+      "Architecture": "all",
+      "Maintainer": "Serge Schneider <serge@raspberrypi.com>",
+      "Section": "video",
+      "Description": "Firmware for the IMX500 camera module\nThis package contains firmware for the IMX500 camera module."
+     },
+     "md5sums_entries": 4,
+     "md5sums_mismatch": [],
+     "copyright_stanzas": [
+      {
+       "files": [
+        "*"
+       ],
+       "license": "custom",
+       "copyright": "2024 Raspberry Pi",
+       "active": true
+      }
+     ],
+     "changelog_head": "imx500-firmware (0.FF23+3) trixie; urgency=medium\n\n  * Update imx500_firmware.fpk"
+    },
+    {
+     "package": "rpicam-apps-imx500-postprocess",
+     "version": "1.15.0-1",
+     "file": "$WORK/data/edgeai/rpi-apt/rpicam-apps-imx500-postprocess_1.15.0-1_arm64.deb",
+     "file_sha256": "3519cc82245008c7c6f3f3c57ce348cfd7d168ff81cb82200686ab318483da3e",
+     "unpacked_bytes": 208714,
+     "files": 5,
+     "control": {
+      "Architecture": "arm64",
+      "Maintainer": "Serge Schneider <serge@raspberrypi.com>",
+      "Depends": "libc6 (>= 2.29), libcamera0.8 (>= 0.8.0+rpt20261104), libgcc-s1 (>= 3.0), libstdc++6 (>= 13.1), rpicam-apps, imx500-models (>= 1:1.0.0)",
+      "Section": "video",
+      "Description": "IMX500 AI metadata plugin for rpicam-apps\nThis package provides a post-processing module for rpicam-apps that integrates\nwith the Raspberry Pi AI Camera (Sony IMX500). It enables real-time CV\ninference (e.g., object detection) on frames captured by the rpicam-apps\nframework.",
+      "Homepage": "https://github.com/raspberrypi/rpicam-apps/"
+     },
+     "md5sums_entries": 5,
+     "md5sums_mismatch": [],
+     "copyright_stanzas": [
+      {
+       "files": [
+        "*"
+       ],
+       "license": "BSD-2-Clause",
+       "copyright": "2020 2021, Raspberry Pi (Trading) Limited",
+       "active": true
+      }
+     ],
+     "changelog_head": "rpicam-apps (1.15.0-1) trixie; urgency=medium\n\n  [ David Plowman ]\n  * Fix potential unitialised memory read and crash\n\n  [ Naushir Patuck ]\n  * Add rpicam-apps-tflite-postprocess to the control files\n  * Remove *_tf.json from rpicam-apps-core\n  * debian/control: Add missing comma after wayland-protocols\n  * apps: Add prod test app and scripts\n  * Fixup prod test\n  * utils: apps: Fix style checker failures in the prod test files\n  * apps: options: Disply sensor properties\n  * treewide: Fixes for libcamera v0.8\n  * build: Update release to v1.15.0\n  * debian/control: Require libcamera-dev >= 0."
+    },
+    {
+     "package": "hailo-models",
+     "version": "1.0.0-2",
+     "file": "$WORK/data/edgeai/rpi-apt/hailo-models_1.0.0-2_all.deb",
+     "file_sha256": "50ad50d3c8b8a7b30c52db6ceec01bed9ff466de0df5e58e7b713ff138ac0af8",
+     "unpacked_bytes": 334467294,
+     "files": 20,
+     "control": {
+      "Architecture": "all",
+      "Maintainer": "Serge Schneider <serge@raspberrypi.com>",
+      "Breaks": "rpicam-apps-hailo-postprocess (<< 1.11.0)",
+      "Replaces": "rpicam-apps-hailo-postprocess (<< 1.11.0)",
+      "Section": "video",
+      "Description": "AI models for Hailo modules\nThis package contains a set of AI models for Hailo models."
+     },
+     "md5sums_entries": 20,
+     "md5sums_mismatch": [],
+     "copyright_stanzas": [
+      {
+       "files": [
+        "debian/*"
+       ],
+       "license": "MIT",
+       "copyright": "2025 Raspberry Pi Ltd.",
+       "active": true
+      },
+      {
+       "files": [
+        "*.hef"
+       ],
+       "license": "MIT",
+       "copyright": "2021 Hailo, Inc. and its affiliates.",
+       "active": true
+      }
+     ],
+     "changelog_head": "hailo-models (1.0.0-2) trixie; urgency=medium\n\n  * Add appropriate Breakds and Replaces lines\n   - https://forums.raspberrypi.com/viewtopic.php?p=2359202"
+    },
+    {
+     "package": "hailort",
+     "version": "4.23.0",
+     "file": "$WORK/data/edgeai/rpi-apt/hailort_4.23.0_arm64.deb",
+     "file_sha256": "b4cb173bb7fe3696c8b0783e4fb7790d4226b2c466291d89229e7500ca96884d",
+     "unpacked_bytes": 22471659,
+     "files": 42,
+     "control": {
+      "Architecture": "arm64",
+      "Maintainer": "Hailo team <contact@hailo.ai>",
+      "Replaces": "h10-hailort",
+      "Section": "libs",
+      "Description": "AI acceleration runtime library for Hailo hardware\nHailoRT is a runtime library for Hailo AI acceleration hardware.\nIt provides APIs for device management, inference pipelines, and\nAI model execution on Hailo hardware accelerators."
+     },
+     "md5sums_entries": 41,
+     "md5sums_mismatch": [],
+     "copyright_stanzas": [],
+     "changelog_head": "hailort (4.23.0) unstable; urgency=medium\n\n  * Migrate to 4.23.0"
+    }
+   ],
+   "models": [
+    {
+     "format": "imx500-rpk",
+     "size": 2574800,
+     "sha256": "81e0215ec62969697a05ff27aff0ecda5ccd08264f1631fa3b3bdf3f281873d6",
+     "magic": "39343634000fffc0",
+     "entropy_first_1MiB": 6.891,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "network_name": "deeplabv3plus_320_imx500v1_mctq_Keras",
+     "tensor_names": [
+      "input_1:0",
+      "m-2-tf.math.argmax:0"
+     ],
+     "cpio_entries": [
+      "imx500_regs",
+      "network_info.txt",
+      "network_intrinsics"
+     ],
+     "network_info": {
+      "version": "020400",
+      "networkID": "000000",
+      "networkType": "0",
+      "networkNum": "1",
+      "inputTensorWidth": "320",
+      "inputTensorHeight": "320",
+      "inputTensorFormat": "RGB"
+     },
+     "intrinsics": {
+      "task": "segmentation",
+      "inference_rate": 19,
+      "n_labels": 0,
+      "keys": [
+       "inference_rate",
+       "task"
+      ]
+     },
+     "package": "imx500-models",
+     "path": "usr/share/imx500-models/imx500_network_deeplabv3plus.rpk",
+     "declared_in_md5sums": true,
+     "declared_license": "MIT",
+     "license_stanzas_matched": [
+      {
+       "license": "MIT",
+       "active": true,
+       "patterns": [
+        "imx500_network_deeplabv3plus.rpk",
+        "imx500_network_higherhrnet_coco.rpk",
+        "imx500_network_ssd_mobilenetv2_fpnlite_320x320_pp.rpk"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "imx500-rpk",
+     "size": 3722528,
+     "sha256": "0699c988a9c27fc8450a1e3080719fbb15d16e62b8d383ea0becaa0816567b58",
+     "magic": "39343634000fffc0",
+     "entropy_first_1MiB": 6.016,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "network_name": "efficientdet_lite0_mp_postprocess_imx500v1_mctq_Keras",
+     "tensor_names": [
+      "d_post_process/NMS:0",
+      "input_1:0"
+     ],
+     "cpio_entries": [
+      "imx500_regs",
+      "network_info.txt",
+      "network_intrinsics"
+     ],
+     "network_info": {
+      "version": "020400",
+      "networkID": "000000",
+      "networkType": "0",
+      "networkNum": "1",
+      "inputTensorWidth": "320",
+      "inputTensorHeight": "320",
+      "inputTensorFormat": "RGB"
+     },
+     "intrinsics": {
+      "task": "object detection",
+      "inference_rate": 23,
+      "n_labels": 90,
+      "keys": [
+       "classes",
+       "cpu",
+       "inference_rate",
+       "input_aspect_ratio",
+       "task"
+      ]
+     },
+     "package": "imx500-models",
+     "path": "usr/share/imx500-models/imx500_network_efficientdet_lite0_pp.rpk",
+     "declared_in_md5sums": true,
+     "declared_license": "Apache-2.0",
+     "license_stanzas_matched": [
+      {
+       "license": "Apache-2.0",
+       "active": true,
+       "patterns": [
+        "imx500_network_efficientdet_lite0_pp.rpk",
+        "imx500_network_efficientnet*.rpk",
+        "imx500_network_mobilenet_v2.rpk",
+        "imx500_network_nanodet_plus_*.rpk",
+        "imx500_network_posenet.rpk",
+        "imx500_network_regnet*.rpk",
+        "imx500_network_squeezenet1.0.rpk"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "imx500-rpk",
+     "size": 6285760,
+     "sha256": "121799a82983e88dc241a2621a9d7764a5da4d4ab2c29c5a24f17fa575f9963b",
+     "magic": "39343634000fffc0",
+     "entropy_first_1MiB": 6.95,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "network_name": "efficientnet_bo_imx500v1_mctq_onnx",
+     "tensor_names": [
+      "eholder.input.uid1:0",
+      "ifier_1/layer/Gemm:0"
+     ],
+     "cpio_entries": [
+      "imx500_regs",
+      "network_info.txt",
+      "network_intrinsics"
+     ],
+     "network_info": {
+      "version": "020400",
+      "networkID": "000000",
+      "networkType": "0",
+      "networkNum": "1",
+      "inputTensorWidth": "224",
+      "inputTensorHeight": "224",
+      "inputTensorFormat": "RGB"
+     },
+     "intrinsics": {
+      "task": "classification",
+      "inference_rate": 30.0,
+      "n_labels": 1001,
+      "keys": [
+       "classes",
+       "cpu",
+       "inference_rate",
+       "task"
+      ]
+     },
+     "package": "imx500-models",
+     "path": "usr/share/imx500-models/imx500_network_efficientnet_bo.rpk",
+     "declared_in_md5sums": true,
+     "declared_license": "Apache-2.0",
+     "license_stanzas_matched": [
+      {
+       "license": "Apache-2.0",
+       "active": true,
+       "patterns": [
+        "imx500_network_efficientdet_lite0_pp.rpk",
+        "imx500_network_efficientnet*.rpk",
+        "imx500_network_mobilenet_v2.rpk",
+        "imx500_network_nanodet_plus_*.rpk",
+        "imx500_network_posenet.rpk",
+        "imx500_network_regnet*.rpk",
+        "imx500_network_squeezenet1.0.rpk"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "imx500-rpk",
+     "size": 5576144,
+     "sha256": "35216f46d271c46bcb8558b66a7ef089753046079979f5f8438c7ab37e809b2a",
+     "magic": "39343634000fffc0",
+     "entropy_first_1MiB": 6.076,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "network_name": "efficientnet_lite0_imx500v1_batch_norm_mctq_onnx",
+     "tensor_names": [
+      "eholder.input.uid1:0",
+      "ssifier/layer/Gemm:0"
+     ],
+     "cpio_entries": [
+      "imx500_regs",
+      "network_info.txt",
+      "network_intrinsics"
+     ],
+     "network_info": {
+      "version": "020400",
+      "networkID": "000000",
+      "networkType": "0",
+      "networkNum": "1",
+      "inputTensorWidth": "224",
+      "inputTensorHeight": "224",
+      "inputTensorFormat": "RGB"
+     },
+     "intrinsics": {
+      "task": "classification",
+      "inference_rate": 30.0,
+      "n_labels": 1001,
+      "keys": [
+       "classes",
+       "cpu",
+       "inference_rate",
+       "task"
+      ]
+     },
+     "package": "imx500-models",
+     "path": "usr/share/imx500-models/imx500_network_efficientnet_lite0.rpk",
+     "declared_in_md5sums": true,
+     "declared_license": "Apache-2.0",
+     "license_stanzas_matched": [
+      {
+       "license": "Apache-2.0",
+       "active": true,
+       "patterns": [
+        "imx500_network_efficientdet_lite0_pp.rpk",
+        "imx500_network_efficientnet*.rpk",
+        "imx500_network_mobilenet_v2.rpk",
+        "imx500_network_nanodet_plus_*.rpk",
+        "imx500_network_posenet.rpk",
+        "imx500_network_regnet*.rpk",
+        "imx500_network_squeezenet1.0.rpk"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "imx500-rpk",
+     "size": 6838704,
+     "sha256": "02a3f239b076ff46e4c47c3a48ef774f0bf3f37b3de4429fb08734050ee526a3",
+     "magic": "39343634000fffc0",
+     "entropy_first_1MiB": 6.371,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "network_name": "efficientnetv2b0_mp5_fc_4bit_imx500v1_mctq_Keras",
+     "tensor_names": [
+      "input_1:0",
+      "ns_post_activation:0"
+     ],
+     "cpio_entries": [
+      "imx500_regs",
+      "network_info.txt",
+      "network_intrinsics"
+     ],
+     "network_info": {
+      "version": "020400",
+      "networkID": "000000",
+      "networkType": "0",
+      "networkNum": "1",
+      "inputTensorWidth": "224",
+      "inputTensorHeight": "224",
+      "inputTensorFormat": "RGB"
+     },
+     "intrinsics": {
+      "task": "classification",
+      "inference_rate": 30.0,
+      "n_labels": 1001,
+      "keys": [
+       "classes",
+       "inference_rate",
+       "input_aspect_ratio",
+       "task"
+      ]
+     },
+     "package": "imx500-models",
+     "path": "usr/share/imx500-models/imx500_network_efficientnetv2_b0.rpk",
+     "declared_in_md5sums": true,
+     "declared_license": "Apache-2.0",
+     "license_stanzas_matched": [
+      {
+       "license": "Apache-2.0",
+       "active": true,
+       "patterns": [
+        "imx500_network_efficientdet_lite0_pp.rpk",
+        "imx500_network_efficientnet*.rpk",
+        "imx500_network_mobilenet_v2.rpk",
+        "imx500_network_nanodet_plus_*.rpk",
+        "imx500_network_posenet.rpk",
+        "imx500_network_regnet*.rpk",
+        "imx500_network_squeezenet1.0.rpk"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "imx500-rpk",
+     "size": 6681664,
+     "sha256": "db4b7a3735fde36244be0ea729e4f8b2f3c7fed116e59d5439d64d24359122a1",
+     "magic": "39343634000fffc0",
+     "entropy_first_1MiB": 6.096,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "network_name": "efficientnetv2b1_mp6_fc_4bit_imx500v1_mctq_Keras",
+     "tensor_names": [
+      "input_1:0",
+      "ns_post_activation:0"
+     ],
+     "cpio_entries": [
+      "imx500_regs",
+      "network_info.txt",
+      "network_intrinsics"
+     ],
+     "network_info": {
+      "version": "020400",
+      "networkID": "000000",
+      "networkType": "0",
+      "networkNum": "1",
+      "inputTensorWidth": "240",
+      "inputTensorHeight": "240",
+      "inputTensorFormat": "RGB"
+     },
+     "intrinsics": {
+      "task": "classification",
+      "inference_rate": 29,
+      "n_labels": 1001,
+      "keys": [
+       "classes",
+       "inference_rate",
+       "input_aspect_ratio",
+       "task"
+      ]
+     },
+     "package": "imx500-models",
+     "path": "usr/share/imx500-models/imx500_network_efficientnetv2_b1.rpk",
+     "declared_in_md5sums": true,
+     "declared_license": "Apache-2.0",
+     "license_stanzas_matched": [
+      {
+       "license": "Apache-2.0",
+       "active": true,
+       "patterns": [
+        "imx500_network_efficientdet_lite0_pp.rpk",
+        "imx500_network_efficientnet*.rpk",
+        "imx500_network_mobilenet_v2.rpk",
+        "imx500_network_nanodet_plus_*.rpk",
+        "imx500_network_posenet.rpk",
+        "imx500_network_regnet*.rpk",
+        "imx500_network_squeezenet1.0.rpk"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "imx500-rpk",
+     "size": 6826864,
+     "sha256": "716d5a6930b57dbdf2ceab10ce04a304dd4096cf0d3781f01a76a4b78ec30976",
+     "magic": "39343634000fffc0",
+     "entropy_first_1MiB": 6.144,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "network_name": "efficientnetv2b2_mp7.5_fc_4bit_imx500v1_mctq_Keras",
+     "tensor_names": [
+      "input_1:0",
+      "ns_post_activation:0"
+     ],
+     "cpio_entries": [
+      "imx500_regs",
+      "network_info.txt",
+      "network_intrinsics"
+     ],
+     "network_info": {
+      "version": "020400",
+      "networkID": "000000",
+      "networkType": "0",
+      "networkNum": "1",
+      "inputTensorWidth": "260",
+      "inputTensorHeight": "260",
+      "inputTensorFormat": "RGB"
+     },
+     "intrinsics": {
+      "task": "classification",
+      "inference_rate": 26,
+      "n_labels": 1001,
+      "keys": [
+       "classes",
+       "inference_rate",
+       "input_aspect_ratio",
+       "task"
+      ]
+     },
+     "package": "imx500-models",
+     "path": "usr/share/imx500-models/imx500_network_efficientnetv2_b2.rpk",
+     "declared_in_md5sums": true,
+     "declared_license": "Apache-2.0",
+     "license_stanzas_matched": [
+      {
+       "license": "Apache-2.0",
+       "active": true,
+       "patterns": [
+        "imx500_network_efficientdet_lite0_pp.rpk",
+        "imx500_network_efficientnet*.rpk",
+        "imx500_network_mobilenet_v2.rpk",
+        "imx500_network_nanodet_plus_*.rpk",
+        "imx500_network_posenet.rpk",
+        "imx500_network_regnet*.rpk",
+        "imx500_network_squeezenet1.0.rpk"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "imx500-rpk",
+     "size": 2104384,
+     "sha256": "9f6b26153ff0c0946508c82cd5fcc238f5d0f34f5880c71b6d98de455ba6c13a",
+     "magic": "39343634000fffc0",
+     "entropy_first_1MiB": 6.086,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "network_name": "higherhrnet_pp_coco_imx500v1_mctq_Keras",
+     "tensor_names": [
+      "form-167-permute_2:0",
+      "form-168-permute_4:0",
+      "form-169-permute_3:0",
+      "input_1:0"
+     ],
+     "cpio_entries": [
+      "imx500_regs",
+      "network_info.txt",
+      "network_intrinsics"
+     ],
+     "network_info": {
+      "version": "020400",
+      "networkID": "000000",
+      "networkType": "0",
+      "networkNum": "1",
+      "inputTensorWidth": "384",
+      "inputTensorHeight": "288",
+      "inputTensorFormat": "RGB"
+     },
+     "intrinsics": {
+      "task": "pose estimation",
+      "inference_rate": 10,
+      "n_labels": 90,
+      "keys": [
+       "classes",
+       "inference_rate",
+       "task"
+      ]
+     },
+     "package": "imx500-models",
+     "path": "usr/share/imx500-models/imx500_network_higherhrnet_coco.rpk",
+     "declared_in_md5sums": true,
+     "declared_license": "MIT",
+     "license_stanzas_matched": [
+      {
+       "license": "MIT",
+       "active": true,
+       "patterns": [
+        "imx500_network_deeplabv3plus.rpk",
+        "imx500_network_higherhrnet_coco.rpk",
+        "imx500_network_ssd_mobilenetv2_fpnlite_320x320_pp.rpk"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "imx500-rpk",
+     "size": 67056,
+     "sha256": "e01d5393c09c824e714585aa56bcb4f31b8b79134d4ee97865b4fe861d91836e",
+     "magic": "393436340000fdb0",
+     "entropy_first_1MiB": 3.837,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "network_name": "model_file0",
+     "tensor_names": [
+      "Placeholder:0",
+      "ransform-0-output1:0"
+     ],
+     "cpio_entries": [
+      "imx500_regs",
+      "network_info.txt"
+     ],
+     "network_info": {
+      "version": "020400",
+      "networkID": "000000",
+      "networkType": "0",
+      "networkNum": "1",
+      "inputTensorWidth": "640",
+      "inputTensorHeight": "480",
+      "inputTensorFormat": "RGB"
+     },
+     "package": "imx500-models",
+     "path": "usr/share/imx500-models/imx500_network_inputtensoronly.rpk",
+     "declared_in_md5sums": true,
+     "declared_license": "BSD-3-clause",
+     "license_stanzas_matched": [
+      {
+       "license": "BSD-3-clause",
+       "active": true,
+       "patterns": [
+        "imx500_network_mnasnet1.0.rpk",
+        "imx500_network_resnet18.rpk",
+        "imx500_network_inputtensoronly.rpk",
+        "imx500_network_shufflenet_v2_x1_5.rpk"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "imx500-rpk",
+     "size": 5072400,
+     "sha256": "3bb63fe575f5cbdbbca900f8dca028a6467f2e88def7e6d106fe8154e507d4bd",
+     "magic": "39343634000fffc0",
+     "entropy_first_1MiB": 6.924,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "network_name": "mnasnet1.0_imx500v1_mctq_onnx",
+     "tensor_names": [
+      "eholder.input.uid1:0",
+      "ifier_1/layer/Gemm:0"
+     ],
+     "cpio_entries": [
+      "imx500_regs",
+      "network_info.txt",
+      "network_intrinsics"
+     ],
+     "network_info": {
+      "version": "020400",
+      "networkID": "000000",
+      "networkType": "0",
+      "networkNum": "1",
+      "inputTensorWidth": "224",
+      "inputTensorHeight": "224",
+      "inputTensorFormat": "RGB"
+     },
+     "intrinsics": {
+      "task": "classification",
+      "inference_rate": 30.0,
+      "n_labels": 1001,
+      "keys": [
+       "classes",
+       "cpu",
+       "inference_rate",
+       "task"
+      ]
+     },
+     "package": "imx500-models",
+     "path": "usr/share/imx500-models/imx500_network_mnasnet1.0.rpk",
+     "declared_in_md5sums": true,
+     "declared_license": "BSD-3-clause",
+     "license_stanzas_matched": [
+      {
+       "license": "BSD-3-clause",
+       "active": true,
+       "patterns": [
+        "imx500_network_mnasnet1.0.rpk",
+        "imx500_network_resnet18.rpk",
+        "imx500_network_inputtensoronly.rpk",
+        "imx500_network_shufflenet_v2_x1_5.rpk"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "imx500-rpk",
+     "size": 4079808,
+     "sha256": "0d63462b1793ca9ff9f84d274d3afa9684b001a7d3ffbe4b3f73fde80e885412",
+     "magic": "39343634000fffc0",
+     "entropy_first_1MiB": 6.435,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "network_name": "mobilenetv2_imx500v1_pot8bit_mctq_Keras",
+     "tensor_names": [
+      "input_1:0",
+      "ns_post_activation:0"
+     ],
+     "cpio_entries": [
+      "imx500_regs",
+      "network_info.txt",
+      "network_intrinsics"
+     ],
+     "network_info": {
+      "version": "020400",
+      "networkID": "000000",
+      "networkType": "0",
+      "networkNum": "1",
+      "inputTensorWidth": "224",
+      "inputTensorHeight": "224",
+      "inputTensorFormat": "RGB"
+     },
+     "intrinsics": {
+      "task": "classification",
+      "inference_rate": 30.0,
+      "n_labels": 1001,
+      "keys": [
+       "classes",
+       "inference_rate",
+       "input_aspect_ratio",
+       "task"
+      ]
+     },
+     "package": "imx500-models",
+     "path": "usr/share/imx500-models/imx500_network_mobilenet_v2.rpk",
+     "declared_in_md5sums": true,
+     "declared_license": "Apache-2.0",
+     "license_stanzas_matched": [
+      {
+       "license": "Apache-2.0",
+       "active": true,
+       "patterns": [
+        "imx500_network_efficientdet_lite0_pp.rpk",
+        "imx500_network_efficientnet*.rpk",
+        "imx500_network_mobilenet_v2.rpk",
+        "imx500_network_nanodet_plus_*.rpk",
+        "imx500_network_posenet.rpk",
+        "imx500_network_regnet*.rpk",
+        "imx500_network_squeezenet1.0.rpk"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "imx500-rpk",
+     "size": 3612448,
+     "sha256": "288640babaea57427f173f4a385786735d7496148c576a75904c09ba238ca91c",
+     "magic": "39343634000fffc0",
+     "entropy_first_1MiB": 6.01,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "network_name": "mobilevit_xs_imx500v1_imagenet_PTQ_mctq_Keras",
+     "tensor_names": [
+      "input_1:0",
+      "zation_wrapper_170:0"
+     ],
+     "cpio_entries": [
+      "imx500_regs",
+      "network_info.txt",
+      "network_intrinsics"
+     ],
+     "network_info": {
+      "version": "020400",
+      "networkID": "000000",
+      "networkType": "0",
+      "networkNum": "1",
+      "inputTensorWidth": "256",
+      "inputTensorHeight": "256",
+      "inputTensorFormat": "BGR"
+     },
+     "intrinsics": {
+      "task": "classification",
+      "inference_rate": 22,
+      "n_labels": 1001,
+      "keys": [
+       "classes",
+       "cpu",
+       "inference_rate",
+       "input_aspect_ratio",
+       "task"
+      ]
+     },
+     "package": "imx500-models",
+     "path": "usr/share/imx500-models/imx500_network_mobilevit_xs.rpk",
+     "declared_in_md5sums": true,
+     "declared_license": "Apple-Sample-Code",
+     "license_stanzas_matched": [
+      {
+       "license": "Apple-Sample-Code",
+       "active": true,
+       "patterns": [
+        "imx500_network_mobilevit_*.rpk"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "imx500-rpk",
+     "size": 2335520,
+     "sha256": "69585024c799d0f47ad44d4e3b6977584d67206155f537fb245f59c21c6b3df4",
+     "magic": "39343634000fffc0",
+     "entropy_first_1MiB": 6.86,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "network_name": "mobilevit_xxs_relu_bn_imx500v1_imagenet_mctq_Keras",
+     "tensor_names": [
+      "input_1:0",
+      "zation_wrapper_116:0"
+     ],
+     "cpio_entries": [
+      "imx500_regs",
+      "network_info.txt",
+      "network_intrinsics"
+     ],
+     "network_info": {
+      "version": "020400",
+      "networkID": "000000",
+      "networkType": "0",
+      "networkNum": "1",
+      "inputTensorWidth": "256",
+      "inputTensorHeight": "256",
+      "inputTensorFormat": "RGB"
+     },
+     "intrinsics": {
+      "task": "classification",
+      "inference_rate": 26,
+      "n_labels": 1001,
+      "keys": [
+       "classes",
+       "cpu",
+       "inference_rate",
+       "input_aspect_ratio",
+       "task"
+      ]
+     },
+     "package": "imx500-models",
+     "path": "usr/share/imx500-models/imx500_network_mobilevit_xxs.rpk",
+     "declared_in_md5sums": true,
+     "declared_license": "Apple-Sample-Code",
+     "license_stanzas_matched": [
+      {
+       "license": "Apple-Sample-Code",
+       "active": true,
+       "patterns": [
+        "imx500_network_mobilevit_*.rpk"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "imx500-rpk",
+     "size": 3118976,
+     "sha256": "208529d6aa6f2f43d813102ad2d62392f199ab760a4bc715e7c94c8bb6390983",
+     "magic": "39343634000fffc0",
+     "entropy_first_1MiB": 6.325,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "network_name": "nanodet_plus_m_x1.5_416_imx500v1_mctq_Keras",
+     "tensor_names": [
+      "32-0-concatenate_8:0",
+      "input_1:0"
+     ],
+     "cpio_entries": [
+      "imx500_regs",
+      "network_info.txt",
+      "network_intrinsics"
+     ],
+     "network_info": {
+      "version": "020400",
+      "networkID": "000000",
+      "networkType": "0",
+      "networkNum": "1",
+      "inputTensorWidth": "416",
+      "inputTensorHeight": "416",
+      "inputTensorFormat": "BGR"
+     },
+     "intrinsics": {
+      "task": "object detection",
+      "inference_rate": 23,
+      "n_labels": 90,
+      "keys": [
+       "classes",
+       "cpu",
+       "inference_rate",
+       "task"
+      ]
+     },
+     "package": "imx500-models",
+     "path": "usr/share/imx500-models/imx500_network_nanodet_plus_416x416.rpk",
+     "declared_in_md5sums": true,
+     "declared_license": "Apache-2.0",
+     "license_stanzas_matched": [
+      {
+       "license": "Apache-2.0",
+       "active": true,
+       "patterns": [
+        "imx500_network_efficientdet_lite0_pp.rpk",
+        "imx500_network_efficientnet*.rpk",
+        "imx500_network_mobilenet_v2.rpk",
+        "imx500_network_nanodet_plus_*.rpk",
+        "imx500_network_posenet.rpk",
+        "imx500_network_regnet*.rpk",
+        "imx500_network_squeezenet1.0.rpk"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "imx500-rpk",
+     "size": 3281696,
+     "sha256": "0dfc568ce685771adce364a08d329801d125b9358a3275a75bcd2de51bff92a1",
+     "magic": "39343634000fffc0",
+     "entropy_first_1MiB": 6.056,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "network_name": "nanodet_plus_m_x1.5_416_with_pp_mctq_Keras",
+     "tensor_names": [
+      "input_1:0",
+      "on_max_suppression:0"
+     ],
+     "cpio_entries": [
+      "imx500_regs",
+      "network_info.txt",
+      "network_intrinsics"
+     ],
+     "network_info": {
+      "version": "020400",
+      "networkID": "000000",
+      "networkType": "0",
+      "networkNum": "1",
+      "inputTensorWidth": "416",
+      "inputTensorHeight": "416",
+      "inputTensorFormat": "BGR"
+     },
+     "intrinsics": {
+      "task": "object detection",
+      "inference_rate": 23,
+      "n_labels": 90,
+      "keys": [
+       "classes",
+       "inference_rate",
+       "task"
+      ]
+     },
+     "package": "imx500-models",
+     "path": "usr/share/imx500-models/imx500_network_nanodet_plus_416x416_pp.rpk",
+     "declared_in_md5sums": true,
+     "declared_license": "Apache-2.0",
+     "license_stanzas_matched": [
+      {
+       "license": "Apache-2.0",
+       "active": true,
+       "patterns": [
+        "imx500_network_efficientdet_lite0_pp.rpk",
+        "imx500_network_efficientnet*.rpk",
+        "imx500_network_mobilenet_v2.rpk",
+        "imx500_network_nanodet_plus_*.rpk",
+        "imx500_network_posenet.rpk",
+        "imx500_network_regnet*.rpk",
+        "imx500_network_squeezenet1.0.rpk"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "imx500-rpk",
+     "size": 1663152,
+     "sha256": "ab4cab1c09c2f8be96d62aca4517f323e1fa65cc5c6a6cba7362133703fbfeea",
+     "magic": "39343634000fffc0",
+     "entropy_first_1MiB": 6.98,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "network_name": "posenet_mobilenet_v1_075_353_481_quant",
+     "tensor_names": [
+      "fsets_CONV_2D_bias:0",
+      "sets_CONCATENATION:0",
+      "sub_2:0",
+      "tmaps_CONV_2D_bias:0"
+     ],
+     "cpio_entries": [
+      "imx500_regs",
+      "network_info.txt",
+      "network_intrinsics"
+     ],
+     "network_info": {
+      "version": "020400",
+      "networkID": "000000",
+      "networkType": "0",
+      "networkNum": "1",
+      "inputTensorWidth": "481",
+      "inputTensorHeight": "353",
+      "inputTensorFormat": "RGB"
+     },
+     "intrinsics": {
+      "task": "pose estimation",
+      "inference_rate": 30,
+      "n_labels": 0,
+      "keys": [
+       "inference_rate",
+       "task"
+      ]
+     },
+     "package": "imx500-models",
+     "path": "usr/share/imx500-models/imx500_network_posenet.rpk",
+     "declared_in_md5sums": true,
+     "declared_license": "Apache-2.0",
+     "license_stanzas_matched": [
+      {
+       "license": "Apache-2.0",
+       "active": true,
+       "patterns": [
+        "imx500_network_efficientdet_lite0_pp.rpk",
+        "imx500_network_efficientnet*.rpk",
+        "imx500_network_mobilenet_v2.rpk",
+        "imx500_network_nanodet_plus_*.rpk",
+        "imx500_network_posenet.rpk",
+        "imx500_network_regnet*.rpk",
+        "imx500_network_squeezenet1.0.rpk"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "imx500-rpk",
+     "size": 3440912,
+     "sha256": "0ceb96d5a5015716200007dbf1f700c81028e0f16666db0412caf93a853a1fab",
+     "magic": "39343634000fffc0",
+     "entropy_first_1MiB": 6.177,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "network_name": "regnetx_002_imx500v1_mctq_onnx",
+     "tensor_names": [
+      "eholder.input.uid1:0",
+      "head_fc/layer/Gemm:0"
+     ],
+     "cpio_entries": [
+      "imx500_regs",
+      "network_info.txt",
+      "network_intrinsics"
+     ],
+     "network_info": {
+      "version": "020400",
+      "networkID": "000000",
+      "networkType": "0",
+      "networkNum": "1",
+      "inputTensorWidth": "224",
+      "inputTensorHeight": "224",
+      "inputTensorFormat": "RGB"
+     },
+     "intrinsics": {
+      "task": "classification",
+      "inference_rate": 30.0,
+      "n_labels": 1001,
+      "keys": [
+       "classes",
+       "cpu",
+       "inference_rate",
+       "task"
+      ]
+     },
+     "package": "imx500-models",
+     "path": "usr/share/imx500-models/imx500_network_regnetx_002.rpk",
+     "declared_in_md5sums": true,
+     "declared_license": "Apache-2.0",
+     "license_stanzas_matched": [
+      {
+       "license": "Apache-2.0",
+       "active": true,
+       "patterns": [
+        "imx500_network_efficientdet_lite0_pp.rpk",
+        "imx500_network_efficientnet*.rpk",
+        "imx500_network_mobilenet_v2.rpk",
+        "imx500_network_nanodet_plus_*.rpk",
+        "imx500_network_posenet.rpk",
+        "imx500_network_regnet*.rpk",
+        "imx500_network_squeezenet1.0.rpk"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "imx500-rpk",
+     "size": 4054464,
+     "sha256": "93849839b9f4b6baa3d9195c89378c7fa0ed8745af455ce6b26666976e56c261",
+     "magic": "39343634000fffc0",
+     "entropy_first_1MiB": 6.137,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "network_name": "regnety_002_imx500v1_mctq_onnx",
+     "tensor_names": [
+      "eholder.input.uid1:0",
+      "head_fc/layer/Gemm:0"
+     ],
+     "cpio_entries": [
+      "imx500_regs",
+      "network_info.txt",
+      "network_intrinsics"
+     ],
+     "network_info": {
+      "version": "020400",
+      "networkID": "000000",
+      "networkType": "0",
+      "networkNum": "1",
+      "inputTensorWidth": "224",
+      "inputTensorHeight": "224",
+      "inputTensorFormat": "RGB"
+     },
+     "intrinsics": {
+      "task": "classification",
+      "inference_rate": 30.0,
+      "n_labels": 1001,
+      "keys": [
+       "classes",
+       "cpu",
+       "inference_rate",
+       "task"
+      ]
+     },
+     "package": "imx500-models",
+     "path": "usr/share/imx500-models/imx500_network_regnety_002.rpk",
+     "declared_in_md5sums": true,
+     "declared_license": "Apache-2.0",
+     "license_stanzas_matched": [
+      {
+       "license": "Apache-2.0",
+       "active": true,
+       "patterns": [
+        "imx500_network_efficientdet_lite0_pp.rpk",
+        "imx500_network_efficientnet*.rpk",
+        "imx500_network_mobilenet_v2.rpk",
+        "imx500_network_nanodet_plus_*.rpk",
+        "imx500_network_posenet.rpk",
+        "imx500_network_regnet*.rpk",
+        "imx500_network_squeezenet1.0.rpk"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "imx500-rpk",
+     "size": 5464912,
+     "sha256": "fa97d9ed5b2cd9151ab226402fe7edfd1603418e4f8699c0ee705b81fe9e476e",
+     "magic": "39343634000fffc0",
+     "entropy_first_1MiB": 5.489,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "network_name": "regnety_004_imx500v1_mctq_onnx",
+     "tensor_names": [
+      "eholder.input.uid1:0",
+      "head_fc/layer/Gemm:0"
+     ],
+     "cpio_entries": [
+      "imx500_regs",
+      "network_info.txt",
+      "network_intrinsics"
+     ],
+     "network_info": {
+      "version": "020400",
+      "networkID": "000000",
+      "networkType": "0",
+      "networkNum": "1",
+      "inputTensorWidth": "224",
+      "inputTensorHeight": "224",
+      "inputTensorFormat": "RGB"
+     },
+     "intrinsics": {
+      "task": "classification",
+      "inference_rate": 30.0,
+      "n_labels": 1001,
+      "keys": [
+       "classes",
+       "cpu",
+       "inference_rate",
+       "task"
+      ]
+     },
+     "package": "imx500-models",
+     "path": "usr/share/imx500-models/imx500_network_regnety_004.rpk",
+     "declared_in_md5sums": true,
+     "declared_license": "Apache-2.0",
+     "license_stanzas_matched": [
+      {
+       "license": "Apache-2.0",
+       "active": true,
+       "patterns": [
+        "imx500_network_efficientdet_lite0_pp.rpk",
+        "imx500_network_efficientnet*.rpk",
+        "imx500_network_mobilenet_v2.rpk",
+        "imx500_network_nanodet_plus_*.rpk",
+        "imx500_network_posenet.rpk",
+        "imx500_network_regnet*.rpk",
+        "imx500_network_squeezenet1.0.rpk"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "imx500-rpk",
+     "size": 6211824,
+     "sha256": "7280246cf54490d85585ac4b63e816291ff3a3f1fe6ac31fe187bf5217358776",
+     "magic": "39343634000fffc0",
+     "entropy_first_1MiB": 6.278,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "network_name": "resnet18_mp_cr8_mctq_onnx",
+     "tensor_names": [
+      "-10-/fc/layer/Gemm:0",
+      "eholder.input.uid1:0"
+     ],
+     "cpio_entries": [
+      "imx500_regs",
+      "network_info.txt",
+      "network_intrinsics"
+     ],
+     "network_info": {
+      "version": "020400",
+      "networkID": "000000",
+      "networkType": "0",
+      "networkNum": "1",
+      "inputTensorWidth": "224",
+      "inputTensorHeight": "224",
+      "inputTensorFormat": "RGB"
+     },
+     "intrinsics": {
+      "task": "classification",
+      "inference_rate": 29,
+      "n_labels": 1001,
+      "keys": [
+       "classes",
+       "cpu",
+       "inference_rate",
+       "task"
+      ]
+     },
+     "package": "imx500-models",
+     "path": "usr/share/imx500-models/imx500_network_resnet18.rpk",
+     "declared_in_md5sums": true,
+     "declared_license": "BSD-3-clause",
+     "license_stanzas_matched": [
+      {
+       "license": "BSD-3-clause",
+       "active": true,
+       "patterns": [
+        "imx500_network_mnasnet1.0.rpk",
+        "imx500_network_resnet18.rpk",
+        "imx500_network_inputtensoronly.rpk",
+        "imx500_network_shufflenet_v2_x1_5.rpk"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "imx500-rpk",
+     "size": 4081184,
+     "sha256": "3cf47ed55de9630863741da9ca2bc539079dbdcfcc3d2f706c4a301a39b3577b",
+     "magic": "39343634000fffc0",
+     "entropy_first_1MiB": 6.858,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "network_name": "shufflenet_v2_x1_5_mctq_onnx",
+     "tensor_names": [
+      "102-/fc/layer/Gemm:0",
+      "eholder.input.uid1:0"
+     ],
+     "cpio_entries": [
+      "imx500_regs",
+      "network_info.txt",
+      "network_intrinsics"
+     ],
+     "network_info": {
+      "version": "020400",
+      "networkID": "000000",
+      "networkType": "0",
+      "networkNum": "1",
+      "inputTensorWidth": "224",
+      "inputTensorHeight": "224",
+      "inputTensorFormat": "RGB"
+     },
+     "intrinsics": {
+      "task": "classification",
+      "inference_rate": 30.0,
+      "n_labels": 1001,
+      "keys": [
+       "classes",
+       "inference_rate",
+       "task"
+      ]
+     },
+     "package": "imx500-models",
+     "path": "usr/share/imx500-models/imx500_network_shufflenet_v2_x1_5.rpk",
+     "declared_in_md5sums": true,
+     "declared_license": "BSD-3-clause",
+     "license_stanzas_matched": [
+      {
+       "license": "BSD-3-clause",
+       "active": true,
+       "patterns": [
+        "imx500_network_mnasnet1.0.rpk",
+        "imx500_network_resnet18.rpk",
+        "imx500_network_inputtensoronly.rpk",
+        "imx500_network_shufflenet_v2_x1_5.rpk"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "imx500-rpk",
+     "size": 1597680,
+     "sha256": "efbb0a26eb28c5fdc1cd61c863cdb6d5f28985ef3f714e0ca746fba0f914531a",
+     "magic": "39343634000fffc0",
+     "entropy_first_1MiB": 6.85,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "network_name": "squeezenet1.0_imx500v1_mctq_onnx",
+     "tensor_names": [
+      "ansform-9-/Flatten:0",
+      "eholder.input.uid1:0"
+     ],
+     "cpio_entries": [
+      "imx500_regs",
+      "network_info.txt",
+      "network_intrinsics"
+     ],
+     "network_info": {
+      "version": "020400",
+      "networkID": "000000",
+      "networkType": "0",
+      "networkNum": "1",
+      "inputTensorWidth": "224",
+      "inputTensorHeight": "224",
+      "inputTensorFormat": "RGB"
+     },
+     "intrinsics": {
+      "task": "classification",
+      "inference_rate": 30.0,
+      "n_labels": 1001,
+      "keys": [
+       "classes",
+       "inference_rate",
+       "task"
+      ]
+     },
+     "package": "imx500-models",
+     "path": "usr/share/imx500-models/imx500_network_squeezenet1.0.rpk",
+     "declared_in_md5sums": true,
+     "declared_license": "Apache-2.0",
+     "license_stanzas_matched": [
+      {
+       "license": "Apache-2.0",
+       "active": true,
+       "patterns": [
+        "imx500_network_efficientdet_lite0_pp.rpk",
+        "imx500_network_efficientnet*.rpk",
+        "imx500_network_mobilenet_v2.rpk",
+        "imx500_network_nanodet_plus_*.rpk",
+        "imx500_network_posenet.rpk",
+        "imx500_network_regnet*.rpk",
+        "imx500_network_squeezenet1.0.rpk"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "imx500-rpk",
+     "size": 3965824,
+     "sha256": "c7d92dd1e6dce90ac22aa8d34a8f115ed2505021987aa25dcdfad182409d526c",
+     "magic": "39343634000fffc0",
+     "entropy_first_1MiB": 6.584,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "network_name": "ssdmobilenetv2fpnlite320x320_custom_pp_no_bg_mctq_Keras",
+     "tensor_names": [
+      "d_post_process/NMS:0",
+      "input_7:0"
+     ],
+     "cpio_entries": [
+      "imx500_regs",
+      "network_info.txt",
+      "network_intrinsics"
+     ],
+     "network_info": {
+      "version": "020400",
+      "networkID": "000000",
+      "networkType": "0",
+      "networkNum": "1",
+      "inputTensorWidth": "320",
+      "inputTensorHeight": "320",
+      "inputTensorFormat": "RGB"
+     },
+     "intrinsics": {
+      "task": "object detection",
+      "inference_rate": 26,
+      "n_labels": 90,
+      "keys": [
+       "classes",
+       "inference_rate",
+       "task"
+      ]
+     },
+     "package": "imx500-models",
+     "path": "usr/share/imx500-models/imx500_network_ssd_mobilenetv2_fpnlite_320x320_pp.rpk",
+     "declared_in_md5sums": true,
+     "declared_license": "MIT",
+     "license_stanzas_matched": [
+      {
+       "license": "MIT",
+       "active": true,
+       "patterns": [
+        "imx500_network_deeplabv3plus.rpk",
+        "imx500_network_higherhrnet_coco.rpk",
+        "imx500_network_ssd_mobilenetv2_fpnlite_320x320_pp.rpk"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "imx500-fpk",
+     "size": 321488,
+     "sha256": "ab5e1231f17ee9e9cb335ec4077466e7479f3c65d53d1cbfacb89dc329f93222",
+     "magic": "393436340004e790",
+     "entropy_first_1MiB": 7.999,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "package": "imx500-firmware",
+     "path": "usr/lib/firmware/imx500_firmware.fpk",
+     "declared_in_md5sums": true,
+     "declared_license": "custom",
+     "license_stanzas_matched": [
+      {
+       "license": "custom",
+       "active": true,
+       "patterns": [
+        "*"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "imx500-fpk",
+     "size": 29328,
+     "sha256": "f2ff123aae230184afabd231e19d4ce6bfa4f0f62f625bbf5a8232c5d9b4a378",
+     "magic": "3934363400007250",
+     "entropy_first_1MiB": 7.993,
+     "opaque": true,
+     "rpk_magic_ok": true,
+     "package": "imx500-firmware",
+     "path": "usr/lib/firmware/imx500_loader.fpk",
+     "declared_in_md5sums": true,
+     "declared_license": "custom",
+     "license_stanzas_matched": [
+      {
+       "license": "custom",
+       "active": true,
+       "patterns": [
+        "*"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "hailo-hef",
+     "size": 23499480,
+     "sha256": "1f6fecf62263f7bea9f76b1caff406ed899bc355dae92ab738f1aeaead49c857",
+     "magic": "0148454600000003",
+     "entropy_first_1MiB": 7.252,
+     "opaque": true,
+     "hef_magic_ok": true,
+     "hef_header_version": 3,
+     "proto_size": 69501,
+     "integrity": {
+      "alg": "xxh3_64",
+      "ok": null,
+      "value": "4e9b6b02b355054a",
+      "note": "not verified (no stdlib XXH3)"
+     },
+     "layout_ok": true,
+     "hw_arch": 103,
+     "timestamp": 1752114254788,
+     "sdk_version": "sdk-version: 5.0.0, git-branch: HEAD, git-commit: 158f3d2f43b31ba9c4addb5b342090b9d18030e2",
+     "hef_proto_version": 5,
+     "network_names": [
+      "resnet_v1_50",
+      "resnet_v1_50/input_layer1",
+      "model_script_layer_normalization1",
+      "resnet_v1_50_context_0",
+      "resnet_v1_50/conv42",
+      "resnet_v1_50/conv41",
+      "resnet_v1_50/block3/unit_6/bottleneck_v1/conv2/Pad",
+      "resnet_v1_50_context_1",
+      "resnet_v1_50/maxpool4",
+      "resnet_v1_50/conv40",
+      "resnet_v1_50/block3/unit_6/bottleneck_v1/shortcut/MaxPool",
+      "resnet_v1_50/resnet_v1_50_resnet_v1_50_context_0_to_resnet_v1_50_context_1_3383"
+     ],
+     "package": "hailo-models",
+     "path": "usr/share/hailo-models/resnet_v1_50_h10.hef",
+     "declared_in_md5sums": true,
+     "declared_license": "MIT",
+     "license_stanzas_matched": [
+      {
+       "license": "MIT",
+       "active": true,
+       "patterns": [
+        "*.hef"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "hailo-hef",
+     "size": 45150471,
+     "sha256": "c76a328bee46d95d132bc87b176225fa4c5d6c86c39782b145bf0c71353d6de5",
+     "magic": "0148454600000000",
+     "entropy_first_1MiB": 6.001,
+     "opaque": true,
+     "hef_magic_ok": true,
+     "hef_header_version": 0,
+     "proto_size": 45150439,
+     "integrity": {
+      "alg": "md5",
+      "ok": true
+     },
+     "layout_ok": true,
+     "hw_arch": 3,
+     "timestamp": 1716975326597,
+     "sdk_version": "3.27.0",
+     "hef_proto_version": 4,
+     "network_names": [],
+     "package": "hailo-models",
+     "path": "usr/share/hailo-models/resnet_v1_50_h8l.hef",
+     "declared_in_md5sums": true,
+     "declared_license": "MIT",
+     "license_stanzas_matched": [
+      {
+       "license": "MIT",
+       "active": true,
+       "patterns": [
+        "*.hef"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "hailo-hef",
+     "size": 5774088,
+     "sha256": "2661e1f6dc665a81c3d71e1963d9cfce8d3dd6bd9240db3367a64f61c999a704",
+     "magic": "0148454600000001",
+     "entropy_first_1MiB": 6.249,
+     "opaque": true,
+     "hef_magic_ok": true,
+     "hef_header_version": 1,
+     "proto_size": 2521404,
+     "integrity": {
+      "alg": "crc32",
+      "ok": true
+     },
+     "layout_ok": true,
+     "hw_arch": 3,
+     "timestamp": 1726959860733,
+     "sdk_version": "3.29.0",
+     "hef_proto_version": 5,
+     "network_names": [
+      "scrfd_2_5g",
+      "scrfd_2_5g/conv20",
+      "scrfd_2_5g/conv23",
+      "scrfd_2_5g/conv25",
+      "scrfd_2_5g/conv43",
+      "scrfd_2_5g/conv42",
+      "scrfd_2_5g/conv44",
+      "scrfd_2_5g/conv50",
+      "scrfd_2_5g/conv49",
+      "scrfd_2_5g/conv51",
+      "scrfd_2_5g/conv56",
+      "scrfd_2_5g/conv55"
+     ],
+     "package": "hailo-models",
+     "path": "usr/share/hailo-models/scrfd_2.5g_h8l.hef",
+     "declared_in_md5sums": true,
+     "declared_license": "MIT",
+     "license_stanzas_matched": [
+      {
+       "license": "MIT",
+       "active": true,
+       "patterns": [
+        "*.hef"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "hailo-hef",
+     "size": 27992480,
+     "sha256": "7d1c7bcad92f49e7f62244f9c9f22d448a2bc50ecc5222d0d375e8d837931ce1",
+     "magic": "0148454600000003",
+     "entropy_first_1MiB": 6.756,
+     "opaque": true,
+     "hef_magic_ok": true,
+     "hef_header_version": 3,
+     "proto_size": 100691,
+     "integrity": {
+      "alg": "xxh3_64",
+      "ok": null,
+      "value": "b4db3c9e5958ae3b",
+      "note": "not verified (no stdlib XXH3)"
+     },
+     "layout_ok": true,
+     "hw_arch": 103,
+     "timestamp": 1752097723858,
+     "sdk_version": "sdk-version: 5.0.0, git-branch: HEAD, git-commit: 158f3d2f43b31ba9c4addb5b342090b9d18030e2",
+     "hef_proto_version": 5,
+     "network_names": [
+      "yolov11m",
+      "yolov11m/yolov8_nms_postprocess",
+      "yolov11m/conv71",
+      "yolov11m/conv87",
+      "yolov11m/conv74",
+      "yolov11m/conv105",
+      "yolov11m/conv90",
+      "yolov11m/conv102",
+      "yolov11m/input_layer1",
+      "yolov11m/conv102_178",
+      "yolov11m/conv105_178",
+      "yolov11m/conv71_178"
+     ],
+     "package": "hailo-models",
+     "path": "usr/share/hailo-models/yolov11m_h10.hef",
+     "declared_in_md5sums": true,
+     "declared_license": "MIT",
+     "license_stanzas_matched": [
+      {
+       "license": "MIT",
+       "active": true,
+       "patterns": [
+        "*.hef"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "hailo-hef",
+     "size": 3530376,
+     "sha256": "edb7f33aa7212a24dca0090cfca9b83ca72cc81b7385a3225ca2cd465092b9ed",
+     "magic": "0148454600000003",
+     "entropy_first_1MiB": 6.144,
+     "opaque": true,
+     "hef_magic_ok": true,
+     "hef_header_version": 3,
+     "proto_size": 50832,
+     "integrity": {
+      "alg": "xxh3_64",
+      "ok": null,
+      "value": "1aee84ba7454e9a0",
+      "note": "not verified (no stdlib XXH3)"
+     },
+     "layout_ok": true,
+     "hw_arch": 103,
+     "timestamp": 1752118580659,
+     "sdk_version": "sdk-version: 5.0.0, git-branch: HEAD, git-commit: 158f3d2f43b31ba9c4addb5b342090b9d18030e2",
+     "hef_proto_version": 5,
+     "network_names": [
+      "yolov5n_seg",
+      "yolov5n_seg/input_layer1",
+      "model_script_layer_normalization1",
+      "yolov5n_seg_context_0",
+      "yolov5n_seg/conv7",
+      "yolov5n_seg/concat1",
+      "Conv_20",
+      "Sigmoid_21",
+      "Mul_22",
+      "yolov5n_seg_context_1",
+      "yolov5n_seg/yolov5n_seg_yolov5n_seg_context_0_to_yolov5n_seg_context_1_3444",
+      "Conv_23"
+     ],
+     "package": "hailo-models",
+     "path": "usr/share/hailo-models/yolov5n_seg_h10.hef",
+     "declared_in_md5sums": true,
+     "declared_license": "MIT",
+     "license_stanzas_matched": [
+      {
+       "license": "MIT",
+       "active": true,
+       "patterns": [
+        "*.hef"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "hailo-hef",
+     "size": 3964230,
+     "sha256": "2ec39bfc124ccc625cf7ba009ac6673ea1b7967014cfcd817526d0cf32256a49",
+     "magic": "0148454600000001",
+     "entropy_first_1MiB": 6.172,
+     "opaque": true,
+     "hef_magic_ok": true,
+     "hef_header_version": 1,
+     "proto_size": 2006194,
+     "integrity": {
+      "alg": "crc32",
+      "ok": true
+     },
+     "layout_ok": true,
+     "hw_arch": 1,
+     "timestamp": 1726766164866,
+     "sdk_version": "3.29.0",
+     "hef_proto_version": 5,
+     "network_names": [
+      "yolov5n_seg",
+      "yolov5n_seg/input_layer1",
+      "model_script_layer_normalization1",
+      "context_0",
+      "yolov5n_seg/conv48",
+      "yolov5n_seg/conv45",
+      "Conv_209",
+      "yolov5n_seg/conv63",
+      "yolov5n_seg/conv62",
+      "Conv_206",
+      "Sigmoid_207",
+      "Mul_208"
+     ],
+     "package": "hailo-models",
+     "path": "usr/share/hailo-models/yolov5n_seg_h8.hef",
+     "declared_in_md5sums": true,
+     "declared_license": "MIT",
+     "license_stanzas_matched": [
+      {
+       "license": "MIT",
+       "active": true,
+       "patterns": [
+        "*.hef"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "hailo-hef",
+     "size": 7763282,
+     "sha256": "b0b3e58aa67ee805cf6293f6dbe640f9ca6b0efcf9ef289bc52307232bbbd53b",
+     "magic": "0148454600000000",
+     "entropy_first_1MiB": 7.07,
+     "opaque": true,
+     "hef_magic_ok": true,
+     "hef_header_version": 0,
+     "proto_size": 7763250,
+     "integrity": {
+      "alg": "md5",
+      "ok": true
+     },
+     "layout_ok": true,
+     "hw_arch": 3,
+     "timestamp": 1702814772655,
+     "sdk_version": "3.26.0",
+     "hef_proto_version": 4,
+     "network_names": [],
+     "package": "hailo-models",
+     "path": "usr/share/hailo-models/yolov5n_seg_h8l_mz.hef",
+     "declared_in_md5sums": true,
+     "declared_license": "MIT",
+     "license_stanzas_matched": [
+      {
+       "license": "MIT",
+       "active": true,
+       "patterns": [
+        "*.hef"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "hailo-hef",
+     "size": 27692667,
+     "sha256": "529962d6c89b68793fdbd319551f62b22949a9d6f436b5e3361b72073c0bffed",
+     "magic": "0148454600000000",
+     "entropy_first_1MiB": 7.184,
+     "opaque": true,
+     "hef_magic_ok": true,
+     "hef_header_version": 0,
+     "proto_size": 27692635,
+     "integrity": {
+      "alg": "md5",
+      "ok": true
+     },
+     "layout_ok": true,
+     "hw_arch": 3,
+     "timestamp": 1713711871482,
+     "sdk_version": "3.27.0",
+     "hef_proto_version": 4,
+     "network_names": [
+      "yolov5s_personface/yolov5_nms_postprocess"
+     ],
+     "package": "hailo-models",
+     "path": "usr/share/hailo-models/yolov5s_personface_h8l.hef",
+     "declared_in_md5sums": true,
+     "declared_license": "MIT",
+     "license_stanzas_matched": [
+      {
+       "license": "MIT",
+       "active": true,
+       "patterns": [
+        "*.hef"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "hailo-hef",
+     "size": 5609495,
+     "sha256": "188be065275e5bf47e933d1de6eb81fa224ebcc71a061cff0ac75a5f80b2e5c7",
+     "magic": "0148454600000001",
+     "entropy_first_1MiB": 6.072,
+     "opaque": true,
+     "hef_magic_ok": true,
+     "hef_header_version": 1,
+     "proto_size": 1604299,
+     "integrity": {
+      "alg": "crc32",
+      "ok": true
+     },
+     "layout_ok": true,
+     "hw_arch": 1,
+     "timestamp": 1726808013555,
+     "sdk_version": "3.29.0",
+     "hef_proto_version": 5,
+     "network_names": [
+      "yolov6n",
+      "yolov6n/yolox_nms_postprocess",
+      "yolov6n/conv47",
+      "yolov6n/conv48",
+      "yolov6n/conv49",
+      "yolov6n/conv57",
+      "yolov6n/conv58",
+      "yolov6n/conv59",
+      "yolov6n/conv36",
+      "yolov6n/conv37",
+      "yolov6n/conv38",
+      "yolov6n/input_layer1"
+     ],
+     "package": "hailo-models",
+     "path": "usr/share/hailo-models/yolov6n_h8.hef",
+     "declared_in_md5sums": true,
+     "declared_license": "MIT",
+     "license_stanzas_matched": [
+      {
+       "license": "MIT",
+       "active": true,
+       "patterns": [
+        "*.hef"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "hailo-hef",
+     "size": 14574566,
+     "sha256": "afc087b6a5b82b950a9ac913f323c55ac4672a668708f4c3fdf4f3f4f2700de1",
+     "magic": "0148454600000000",
+     "entropy_first_1MiB": 7.456,
+     "opaque": true,
+     "hef_magic_ok": true,
+     "hef_header_version": 0,
+     "proto_size": 14574534,
+     "integrity": {
+      "alg": "md5",
+      "ok": true
+     },
+     "layout_ok": true,
+     "hw_arch": 3,
+     "timestamp": 1712051533796,
+     "sdk_version": "3.27.0",
+     "hef_proto_version": 4,
+     "network_names": [
+      "yolov6n/yolox_nms_postprocess"
+     ],
+     "package": "hailo-models",
+     "path": "usr/share/hailo-models/yolov6n_h8l.hef",
+     "declared_in_md5sums": true,
+     "declared_license": "MIT",
+     "license_stanzas_matched": [
+      {
+       "license": "MIT",
+       "active": true,
+       "patterns": [
+        "*.hef"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "hailo-hef",
+     "size": 21768656,
+     "sha256": "31f21a047ce3c56f860861af4994b54f83deda1ad1f1529bd6f8f304703190cf",
+     "magic": "0148454600000003",
+     "entropy_first_1MiB": 6.537,
+     "opaque": true,
+     "hef_magic_ok": true,
+     "hef_header_version": 3,
+     "proto_size": 107196,
+     "integrity": {
+      "alg": "xxh3_64",
+      "ok": null,
+      "value": "55c7c5bd52ebd16e",
+      "note": "not verified (no stdlib XXH3)"
+     },
+     "layout_ok": true,
+     "hw_arch": 103,
+     "timestamp": 1752101349161,
+     "sdk_version": "sdk-version: 5.0.0, git-branch: HEAD, git-commit: 158f3d2f43b31ba9c4addb5b342090b9d18030e2",
+     "hef_proto_version": 5,
+     "network_names": [
+      "yolov8m",
+      "yolov8m/yolov8_nms_postprocess",
+      "yolov8m/conv57",
+      "yolov8m/conv58",
+      "yolov8m/conv82",
+      "yolov8m/conv83",
+      "yolov8m/conv70",
+      "yolov8m/conv71",
+      "yolov8m/input_layer1",
+      "yolov8m/conv57_123",
+      "yolov8m/conv58_123",
+      "yolov8m/conv70_123"
+     ],
+     "package": "hailo-models",
+     "path": "usr/share/hailo-models/yolov8m_h10.hef",
+     "declared_in_md5sums": true,
+     "declared_license": "MIT",
+     "license_stanzas_matched": [
+      {
+       "license": "MIT",
+       "active": true,
+       "patterns": [
+        "*.hef"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "hailo-hef",
+     "size": 29356696,
+     "sha256": "e3fe939034cf6bee9cc48365736e97fbb2b753f3ad6dd717017b1e3292399cd3",
+     "magic": "0148454600000003",
+     "entropy_first_1MiB": 7.001,
+     "opaque": true,
+     "hef_magic_ok": true,
+     "hef_header_version": 3,
+     "proto_size": 98680,
+     "integrity": {
+      "alg": "xxh3_64",
+      "ok": null,
+      "value": "f2c889c0d13f87aa",
+      "note": "not verified (no stdlib XXH3)"
+     },
+     "layout_ok": true,
+     "hw_arch": 103,
+     "timestamp": 1752086795592,
+     "sdk_version": "sdk-version: 5.0.0, git-branch: HEAD, git-commit: 158f3d2f43b31ba9c4addb5b342090b9d18030e2",
+     "hef_proto_version": 5,
+     "network_names": [
+      "yolov8m_pose",
+      "yolov8m_pose/input_layer1",
+      "model_script_layer_normalization1",
+      "yolov8m_pose_context_0",
+      "yolov8m_pose/conv_feature_splitter3_1",
+      "yolov8m_pose/conv20",
+      "yolov8m_pose_context_1",
+      "yolov8m_pose/conv_feature_splitter3_2",
+      "yolov8m_pose/ew_add7",
+      "yolov8m_pose/ew_add8",
+      "yolov8m_pose/conv19",
+      "yolov8m_pose_context_2"
+     ],
+     "package": "hailo-models",
+     "path": "usr/share/hailo-models/yolov8m_pose_h10.hef",
+     "declared_in_md5sums": true,
+     "declared_license": "MIT",
+     "license_stanzas_matched": [
+      {
+       "license": "MIT",
+       "active": true,
+       "patterns": [
+        "*.hef"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "hailo-hef",
+     "size": 10432255,
+     "sha256": "d3d2c15d28fc38030cdd00ffef6fad030c8a68cddddf421a4f41194077c313f4",
+     "magic": "0148454600000001",
+     "entropy_first_1MiB": 6.055,
+     "opaque": true,
+     "hef_magic_ok": true,
+     "hef_header_version": 1,
+     "proto_size": 1902411,
+     "integrity": {
+      "alg": "crc32",
+      "ok": true
+     },
+     "layout_ok": true,
+     "hw_arch": 1,
+     "timestamp": 1726802608503,
+     "sdk_version": "3.29.0",
+     "hef_proto_version": 5,
+     "network_names": [
+      "yolov8s",
+      "yolov8s/yolov8_nms_postprocess",
+      "yolov8s/conv62",
+      "yolov8s/conv63",
+      "yolov8s/conv52",
+      "yolov8s/conv53",
+      "yolov8s/conv41",
+      "yolov8s/conv42",
+      "yolov8s/input_layer1",
+      "yolov8s/conv41_97",
+      "yolov8s/conv42_97",
+      "yolov8s/conv52_97"
+     ],
+     "package": "hailo-models",
+     "path": "usr/share/hailo-models/yolov8s_h8.hef",
+     "declared_in_md5sums": true,
+     "declared_license": "MIT",
+     "license_stanzas_matched": [
+      {
+       "license": "MIT",
+       "active": true,
+       "patterns": [
+        "*.hef"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "hailo-hef",
+     "size": 36591775,
+     "sha256": "a051fc1551b689952494ed4b2c972f57f4de65fba7c2afa645e36f63a51ba3c9",
+     "magic": "0148454600000000",
+     "entropy_first_1MiB": 7.001,
+     "opaque": true,
+     "hef_magic_ok": true,
+     "hef_header_version": 0,
+     "proto_size": 36591743,
+     "integrity": {
+      "alg": "md5",
+      "ok": true
+     },
+     "layout_ok": true,
+     "hw_arch": 3,
+     "timestamp": 1716979195754,
+     "sdk_version": "3.27.0",
+     "hef_proto_version": 4,
+     "network_names": [
+      "yolov8s/yolov8_nms_postprocess"
+     ],
+     "package": "hailo-models",
+     "path": "usr/share/hailo-models/yolov8s_h8l.hef",
+     "declared_in_md5sums": true,
+     "declared_license": "MIT",
+     "license_stanzas_matched": [
+      {
+       "license": "MIT",
+       "active": true,
+       "patterns": [
+        "*.hef"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "hailo-hef",
+     "size": 13645296,
+     "sha256": "e5dcdf5fb064798c1ac8f40fab7dffb8bc0922b203199b6c28767ecac93c9855",
+     "magic": "0148454600000003",
+     "entropy_first_1MiB": 7.167,
+     "opaque": true,
+     "hef_magic_ok": true,
+     "hef_header_version": 3,
+     "proto_size": 68915,
+     "integrity": {
+      "alg": "xxh3_64",
+      "ok": null,
+      "value": "b8f10e749c956077",
+      "note": "not verified (no stdlib XXH3)"
+     },
+     "layout_ok": true,
+     "hw_arch": 103,
+     "timestamp": 1752145667101,
+     "sdk_version": "sdk-version: 5.0.0, git-branch: HEAD, git-commit: 56941efdc1e1b1fbe3db8b0f0a743cb13b415a11",
+     "hef_proto_version": 5,
+     "network_names": [
+      "yolov8s_pose",
+      "yolov8s_pose/input_layer1",
+      "model_script_layer_normalization1",
+      "yolov8s_pose_context_0",
+      "yolov8s_pose/ddr_portal_from_conv_feature_splitter2_1_to_concat2",
+      "yolov8s_pose/conv_feature_splitter2_1",
+      "yolov8s_pose/conv13",
+      "yolov8s_pose/concat2",
+      "yolov8s_pose_context_1",
+      "yolov8s_pose/conv21",
+      "yolov8s_pose/conv20",
+      "yolov8s_pose/concat3"
+     ],
+     "package": "hailo-models",
+     "path": "usr/share/hailo-models/yolov8s_pose_h10.hef",
+     "declared_in_md5sums": true,
+     "declared_license": "MIT",
+     "license_stanzas_matched": [
+      {
+       "license": "MIT",
+       "active": true,
+       "patterns": [
+        "*.hef"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "hailo-hef",
+     "size": 10156366,
+     "sha256": "9246d52ba729decc26f2ea180ad6e815df902bf68f1b2ff76c3dfd8dcdfa451c",
+     "magic": "0148454600000000",
+     "entropy_first_1MiB": 7.148,
+     "opaque": true,
+     "hef_magic_ok": true,
+     "hef_header_version": 0,
+     "proto_size": 10156334,
+     "integrity": {
+      "alg": "md5",
+      "ok": true
+     },
+     "layout_ok": true,
+     "hw_arch": 1,
+     "timestamp": 1709630429159,
+     "sdk_version": "3.26.0",
+     "hef_proto_version": 4,
+     "network_names": [
+      "yolov8s_pose"
+     ],
+     "package": "hailo-models",
+     "path": "usr/share/hailo-models/yolov8s_pose_h8.hef",
+     "declared_in_md5sums": true,
+     "declared_license": "MIT",
+     "license_stanzas_matched": [
+      {
+       "license": "MIT",
+       "active": true,
+       "patterns": [
+        "*.hef"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "hailo-hef",
+     "size": 24551115,
+     "sha256": "d313c83ad1a7bec8e5be567c7153bd6ffeb742e8aac66ad3f3e7e6d97e62ef10",
+     "magic": "0148454600000000",
+     "entropy_first_1MiB": 7.498,
+     "opaque": true,
+     "hef_magic_ok": true,
+     "hef_header_version": 0,
+     "proto_size": 24551083,
+     "integrity": {
+      "alg": "md5",
+      "ok": true
+     },
+     "layout_ok": true,
+     "hw_arch": 3,
+     "timestamp": 1710946863150,
+     "sdk_version": "3.26.0",
+     "hef_proto_version": 4,
+     "network_names": [],
+     "package": "hailo-models",
+     "path": "usr/share/hailo-models/yolov8s_pose_h8l_pi.hef",
+     "declared_in_md5sums": true,
+     "declared_license": "MIT",
+     "license_stanzas_matched": [
+      {
+       "license": "MIT",
+       "active": true,
+       "patterns": [
+        "*.hef"
+       ]
+      }
+     ]
+    },
+    {
+     "format": "hailo-hef",
+     "size": 22412459,
+     "sha256": "512ed581cba14b5643d799cd7d189b9ea5cfa90a570cf2703412fe2afa8a73c4",
+     "magic": "0148454600000000",
+     "entropy_first_1MiB": 7.273,
+     "opaque": true,
+     "hef_magic_ok": true,
+     "hef_header_version": 0,
+     "proto_size": 22412427,
+     "integrity": {
+      "alg": "md5",
+      "ok": true
+     },
+     "layout_ok": true,
+     "hw_arch": 3,
+     "timestamp": 1702715494775,
+     "sdk_version": "3.26.0",
+     "hef_proto_version": 4,
+     "network_names": [
+      "yolox_s_leaky/yolox_nms_postprocess"
+     ],
+     "package": "hailo-models",
+     "path": "usr/share/hailo-models/yolox_s_leaky_h8l_rpi.hef",
+     "declared_in_md5sums": true,
+     "declared_license": "MIT",
+     "license_stanzas_matched": [
+      {
+       "license": "MIT",
+       "active": true,
+       "patterns": [
+        "*.hef"
+       ]
+      }
+     ]
+    }
+   ],
+   "comparison": {
+    "found": 41,
+    "found_by_format": {
+     "imx500-rpk": 23,
+     "hailo-hef": 18
+    },
+    "declared_in_package_lists": 41,
+    "found_but_undeclared_license": [],
+    "declared_but_not_found": [],
+    "name_mismatch": [
+     {
+      "path": "usr/share/imx500-models/imx500_network_inputtensoronly.rpk",
+      "file_stem": "inputtensoronly",
+      "embedded_network_name": "model_file0"
+     }
+    ],
+    "input_size_mismatch": [],
+    "integrity": {
+     "xxh3_64:None": 6,
+     "md5:True": 8,
+     "crc32:True": 4
+    },
+    "license_needs_review": [
+     {
+      "path": "usr/share/hailo-models/yolov11m_h10.hef",
+      "declared": "MIT",
+      "upstream_reference": "AGPL-3.0 (Ultralytics YOLO11)"
+     },
+     {
+      "path": "usr/share/hailo-models/yolov5n_seg_h10.hef",
+      "declared": "MIT",
+      "upstream_reference": "AGPL-3.0 (Ultralytics YOLOv5; before mid-2020: GPL-3.0)"
+     },
+     {
+      "path": "usr/share/hailo-models/yolov5n_seg_h8.hef",
+      "declared": "MIT",
+      "upstream_reference": "AGPL-3.0 (Ultralytics YOLOv5; before mid-2020: GPL-3.0)"
+     },
+     {
+      "path": "usr/share/hailo-models/yolov5n_seg_h8l_mz.hef",
+      "declared": "MIT",
+      "upstream_reference": "AGPL-3.0 (Ultralytics YOLOv5; before mid-2020: GPL-3.0)"
+     },
+     {
+      "path": "usr/share/hailo-models/yolov5s_personface_h8l.hef",
+      "declared": "MIT",
+      "upstream_reference": "AGPL-3.0 (Ultralytics YOLOv5; before mid-2020: GPL-3.0)"
+     },
+     {
+      "path": "usr/share/hailo-models/yolov6n_h8.hef",
+      "declared": "MIT",
+      "upstream_reference": "GPL-3.0 (Meituan YOLOv6)"
+     },
+     {
+      "path": "usr/share/hailo-models/yolov6n_h8l.hef",
+      "declared": "MIT",
+      "upstream_reference": "GPL-3.0 (Meituan YOLOv6)"
+     },
+     {
+      "path": "usr/share/hailo-models/yolov8m_h10.hef",
+      "declared": "MIT",
+      "upstream_reference": "AGPL-3.0 (Ultralytics YOLOv8)"
+     },
+     {
+      "path": "usr/share/hailo-models/yolov8m_pose_h10.hef",
+      "declared": "MIT",
+      "upstream_reference": "AGPL-3.0 (Ultralytics YOLOv8)"
+     },
+     {
+      "path": "usr/share/hailo-models/yolov8s_h8.hef",
+      "declared": "MIT",
+      "upstream_reference": "AGPL-3.0 (Ultralytics YOLOv8)"
+     },
+     {
+      "path": "usr/share/hailo-models/yolov8s_h8l.hef",
+      "declared": "MIT",
+      "upstream_reference": "AGPL-3.0 (Ultralytics YOLOv8)"
+     },
+     {
+      "path": "usr/share/hailo-models/yolov8s_pose_h10.hef",
+      "declared": "MIT",
+      "upstream_reference": "AGPL-3.0 (Ultralytics YOLOv8)"
+     },
+     {
+      "path": "usr/share/hailo-models/yolov8s_pose_h8.hef",
+      "declared": "MIT",
+      "upstream_reference": "AGPL-3.0 (Ultralytics YOLOv8)"
+     },
+     {
+      "path": "usr/share/hailo-models/yolov8s_pose_h8l_pi.hef",
+      "declared": "MIT",
+      "upstream_reference": "AGPL-3.0 (Ultralytics YOLOv8)"
+     }
+    ],
+    "runtime": {
+     "hailo-models": {
+      "Depends": null,
+      "Breaks": "rpicam-apps-hailo-postprocess (<< 1.11.0)"
+     },
+     "imx500-models": {
+      "Depends": "imx500-firmware",
+      "Breaks": null
+     }
+    },
+    "notes": [],
+    "hef_suffix_to_hw_arch": {
+     "h10": [
+      103
+     ],
+     "h8l": [
+      3
+     ],
+     "h8": [
+      1
+     ]
+    },
+    "hef_suffix_arch_consistent": true,
+    "hef_sdk_versions": [
+     "3.26.0",
+     "3.27.0",
+     "3.29.0",
+     "sdk-version: 5.0.0, git-branch: HEAD, gi"
+    ],
+    "asset_json_references": [
+     {
+      "asset": "imx500_posenet.json",
+      "references": "/usr/share/imx500-models/imx500_network_posenet.rpk",
+      "exists": true
+     },
+     {
+      "asset": "imx500_mobilenet_ssd.json",
+      "references": "/usr/share/imx500-models/imx500_network_ssd_mobilenetv2_fpnlite_320x320_pp.rpk",
+      "exists": true
+     }
+    ]
+   },
+   "rootfs": "$WORK/edgeai/work/rpi/rootfs",
+   "bomcheck_full_run": {
+    "rc": 0,
+    "stdout": "rootfs: 42 findings {'medium': 1, 'high': 41} -> $WORK/edgeai/work/bomcheck-rpi/report.md",
+    "stderr": "",
+    "findings_total": 42,
+    "aibom_findings": [
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/hailo-models/resnet_v1_50_h10.hef",
+      "detail": "hailo-hef model (23499480 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/hailo-models/resnet_v1_50_h10.hef"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/hailo-models/resnet_v1_50_h8l.hef",
+      "detail": "hailo-hef model (45150471 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/hailo-models/resnet_v1_50_h8l.hef"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/hailo-models/scrfd_2.5g_h8l.hef",
+      "detail": "hailo-hef model (5774088 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/hailo-models/scrfd_2.5g_h8l.hef"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/hailo-models/yolov11m_h10.hef",
+      "detail": "hailo-hef model (27992480 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/hailo-models/yolov11m_h10.hef"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/hailo-models/yolov5n_seg_h10.hef",
+      "detail": "hailo-hef model (3530376 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/hailo-models/yolov5n_seg_h10.hef"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/hailo-models/yolov5n_seg_h8.hef",
+      "detail": "hailo-hef model (3964230 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/hailo-models/yolov5n_seg_h8.hef"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/hailo-models/yolov5n_seg_h8l_mz.hef",
+      "detail": "hailo-hef model (7763282 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/hailo-models/yolov5n_seg_h8l_mz.hef"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/hailo-models/yolov5s_personface_h8l.hef",
+      "detail": "hailo-hef model (27692667 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/hailo-models/yolov5s_personface_h8l.hef"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/hailo-models/yolov6n_h8.hef",
+      "detail": "hailo-hef model (5609495 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/hailo-models/yolov6n_h8.hef"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/hailo-models/yolov6n_h8l.hef",
+      "detail": "hailo-hef model (14574566 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/hailo-models/yolov6n_h8l.hef"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/hailo-models/yolov8m_h10.hef",
+      "detail": "hailo-hef model (21768656 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/hailo-models/yolov8m_h10.hef"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/hailo-models/yolov8m_pose_h10.hef",
+      "detail": "hailo-hef model (29356696 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/hailo-models/yolov8m_pose_h10.hef"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/hailo-models/yolov8s_h8.hef",
+      "detail": "hailo-hef model (10432255 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/hailo-models/yolov8s_h8.hef"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/hailo-models/yolov8s_h8l.hef",
+      "detail": "hailo-hef model (36591775 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/hailo-models/yolov8s_h8l.hef"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/hailo-models/yolov8s_pose_h10.hef",
+      "detail": "hailo-hef model (13645296 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/hailo-models/yolov8s_pose_h10.hef"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/hailo-models/yolov8s_pose_h8.hef",
+      "detail": "hailo-hef model (10156366 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/hailo-models/yolov8s_pose_h8.hef"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/hailo-models/yolov8s_pose_h8l_pi.hef",
+      "detail": "hailo-hef model (24551115 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/hailo-models/yolov8s_pose_h8l_pi.hef"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/hailo-models/yolox_s_leaky_h8l_rpi.hef",
+      "detail": "hailo-hef model (22412459 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/hailo-models/yolox_s_leaky_h8l_rpi.hef"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/imx500-models/imx500_network_deeplabv3plus.rpk",
+      "detail": "imx500-rpk model (2574800 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/imx500-models/imx500_network_deeplabv3plus.rpk"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/imx500-models/imx500_network_efficientdet_lite0_pp.rpk",
+      "detail": "imx500-rpk model (3722528 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/imx500-models/imx500_network_efficientdet_lite0_pp.rpk"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/imx500-models/imx500_network_efficientnet_bo.rpk",
+      "detail": "imx500-rpk model (6285760 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/imx500-models/imx500_network_efficientnet_bo.rpk"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/imx500-models/imx500_network_efficientnet_lite0.rpk",
+      "detail": "imx500-rpk model (5576144 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/imx500-models/imx500_network_efficientnet_lite0.rpk"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/imx500-models/imx500_network_efficientnetv2_b0.rpk",
+      "detail": "imx500-rpk model (6838704 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/imx500-models/imx500_network_efficientnetv2_b0.rpk"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/imx500-models/imx500_network_efficientnetv2_b1.rpk",
+      "detail": "imx500-rpk model (6681664 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/imx500-models/imx500_network_efficientnetv2_b1.rpk"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/imx500-models/imx500_network_efficientnetv2_b2.rpk",
+      "detail": "imx500-rpk model (6826864 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/imx500-models/imx500_network_efficientnetv2_b2.rpk"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/imx500-models/imx500_network_higherhrnet_coco.rpk",
+      "detail": "imx500-rpk model (2104384 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/imx500-models/imx500_network_higherhrnet_coco.rpk"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/imx500-models/imx500_network_inputtensoronly.rpk",
+      "detail": "imx500-rpk model (67056 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/imx500-models/imx500_network_inputtensoronly.rpk"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/imx500-models/imx500_network_mnasnet1.0.rpk",
+      "detail": "imx500-rpk model (5072400 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/imx500-models/imx500_network_mnasnet1.0.rpk"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/imx500-models/imx500_network_mobilenet_v2.rpk",
+      "detail": "imx500-rpk model (4079808 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/imx500-models/imx500_network_mobilenet_v2.rpk"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/imx500-models/imx500_network_mobilevit_xs.rpk",
+      "detail": "imx500-rpk model (3612448 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/imx500-models/imx500_network_mobilevit_xs.rpk"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/imx500-models/imx500_network_mobilevit_xxs.rpk",
+      "detail": "imx500-rpk model (2335520 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/imx500-models/imx500_network_mobilevit_xxs.rpk"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/imx500-models/imx500_network_nanodet_plus_416x416.rpk",
+      "detail": "imx500-rpk model (3118976 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/imx500-models/imx500_network_nanodet_plus_416x416.rpk"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/imx500-models/imx500_network_nanodet_plus_416x416_pp.rpk",
+      "detail": "imx500-rpk model (3281696 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/imx500-models/imx500_network_nanodet_plus_416x416_pp.rpk"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/imx500-models/imx500_network_posenet.rpk",
+      "detail": "imx500-rpk model (1663152 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/imx500-models/imx500_network_posenet.rpk"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/imx500-models/imx500_network_regnetx_002.rpk",
+      "detail": "imx500-rpk model (3440912 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/imx500-models/imx500_network_regnetx_002.rpk"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/imx500-models/imx500_network_regnety_002.rpk",
+      "detail": "imx500-rpk model (4054464 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/imx500-models/imx500_network_regnety_002.rpk"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/imx500-models/imx500_network_regnety_004.rpk",
+      "detail": "imx500-rpk model (5464912 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/imx500-models/imx500_network_regnety_004.rpk"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/imx500-models/imx500_network_resnet18.rpk",
+      "detail": "imx500-rpk model (6211824 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/imx500-models/imx500_network_resnet18.rpk"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/imx500-models/imx500_network_shufflenet_v2_x1_5.rpk",
+      "detail": "imx500-rpk model (4081184 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/imx500-models/imx500_network_shufflenet_v2_x1_5.rpk"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/imx500-models/imx500_network_squeezenet1.0.rpk",
+      "detail": "imx500-rpk model (1597680 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/imx500-models/imx500_network_squeezenet1.0.rpk"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-MODEL",
+      "subject": "usr/share/imx500-models/imx500_network_ssd_mobilenetv2_fpnlite_320x320_pp.rpk",
+      "detail": "imx500-rpk model (3965824 B) and no AI-BOM supplied",
+      "evidence": [
+       "usr/share/imx500-models/imx500_network_ssd_mobilenetv2_fpnlite_320x320_pp.rpk"
+      ],
+      "severity": "high",
+      "verification": "automated",
+      "kind": "AIBOM"
+     },
+     {
+      "cls": "AIBOM-UNDECLARED-RUNTIME",
+      "subject": "hailort",
+      "detail": "AI runtime hailort 4.23.0 (usr/lib/libhailort.so.4.23.0) not declared",
+      "evidence": [
+       "usr/lib/libhailort.so.4.23.0"
+      ],
+      "severity": "medium",
+      "verification": "automated",
+      "kind": "AIBOM"
+     }
+    ],
+    "aibom_components": [
+     {
+      "type": "machine-learning-model",
+      "name": "resnet_v1_50_h10.hef",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "resnet_v1_50_h8l.hef",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "scrfd_2.5g_h8l.hef",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "yolov11m_h10.hef",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "yolov5n_seg_h10.hef",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "yolov5n_seg_h8.hef",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "yolov5n_seg_h8l_mz.hef",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "yolov5s_personface_h8l.hef",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "yolov6n_h8.hef",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "yolov6n_h8l.hef",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "yolov8m_h10.hef",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "yolov8m_pose_h10.hef",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "yolov8s_h8.hef",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "yolov8s_h8l.hef",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "yolov8s_pose_h10.hef",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "yolov8s_pose_h8.hef",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "yolov8s_pose_h8l_pi.hef",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "yolox_s_leaky_h8l_rpi.hef",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "imx500_network_deeplabv3plus.rpk",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "imx500_network_efficientdet_lite0_pp.rpk",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "imx500_network_efficientnet_bo.rpk",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "imx500_network_efficientnet_lite0.rpk",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "imx500_network_efficientnetv2_b0.rpk",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "imx500_network_efficientnetv2_b1.rpk",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "imx500_network_efficientnetv2_b2.rpk",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "imx500_network_higherhrnet_coco.rpk",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "imx500_network_inputtensoronly.rpk",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "imx500_network_mnasnet1.0.rpk",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "imx500_network_mobilenet_v2.rpk",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "imx500_network_mobilevit_xs.rpk",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "imx500_network_mobilevit_xxs.rpk",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "imx500_network_nanodet_plus_416x416.rpk",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "imx500_network_nanodet_plus_416x416_pp.rpk",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "imx500_network_posenet.rpk",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "imx500_network_regnetx_002.rpk",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "imx500_network_regnety_002.rpk",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "imx500_network_regnety_004.rpk",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "imx500_network_resnet18.rpk",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "imx500_network_shufflenet_v2_x1_5.rpk",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "imx500_network_squeezenet1.0.rpk",
+      "version": null
+     },
+     {
+      "type": "machine-learning-model",
+      "name": "imx500_network_ssd_mobilenetv2_fpnlite_320x320_pp.rpk",
+      "version": null
+     },
+     {
+      "type": "library",
+      "name": "hailort",
+      "version": "4.23.0"
+     }
+    ]
+   }
+  }
+ ],
+ "official_mww_models": [
+  {
+   "id": "okay_nabu",
+   "sha256": "d89128c4d16a72de429119fb2254ce46649553c2a24f5dd840175c80d7b9d094",
+   "size": 80824,
+   "parses_as_tflite_full_length": true,
+   "manifest": {
+    "type": "micro",
+    "wake_word": "Okay Nabu",
+    "author": "Kevin Ahrendt",
+    "website": "https://www.kevinahrendt.com/",
+    "model": "okay_nabu.tflite",
+    "trained_languages": [
+     "en",
+     "nl",
+     "fr",
+     "de",
+     "it",
+     "es",
+     "sv"
+    ],
+    "version": 2,
+    "micro": {
+     "probability_cutoff": 0.85,
+     "feature_step_size": 10,
+     "sliding_window_size": 5,
+     "tensor_arena_size": 37000,
+     "minimum_esphome_version": "2024.7.0"
+    }
+   },
+   "yaml_pin": "okay_nabu_20241226.3 (kahrendt/microWakeWord release)",
+   "file": "$WORK/data/edgeai/declared/tflite/okay_nabu.tflite"
+  },
+  {
+   "id": "hey_jarvis",
+   "sha256": "21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77",
+   "size": 52272,
+   "parses_as_tflite_full_length": true,
+   "manifest": {
+    "type": "micro",
+    "wake_word": "Hey Jarvis",
+    "author": "Kevin Ahrendt",
+    "website": "https://www.kevinahrendt.com/",
+    "model": "hey_jarvis.tflite",
+    "trained_languages": [
+     "en"
+    ],
+    "version": 2,
+    "micro": {
+     "probability_cutoff": 0.97,
+     "feature_step_size": 10,
+     "sliding_window_size": 5,
+     "tensor_arena_size": 22860,
+     "minimum_esphome_version": "2024.7.0"
+    }
+   },
+   "yaml_pin": "v2 (esphome/micro-wake-word-models main)",
+   "file": "$WORK/data/edgeai/declared/tflite/hey_jarvis.tflite"
+  },
+  {
+   "id": "hey_mycroft",
+   "sha256": "c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571",
+   "size": 57248,
+   "parses_as_tflite_full_length": true,
+   "manifest": {
+    "type": "micro",
+    "wake_word": "Hey Mycroft",
+    "author": "Kevin Ahrendt",
+    "website": "https://www.kevinahrendt.com/",
+    "model": "hey_mycroft.tflite",
+    "trained_languages": [
+     "en"
+    ],
+    "version": 2,
+    "micro": {
+     "probability_cutoff": 0.95,
+     "sliding_window_size": 5,
+     "feature_step_size": 10,
+     "tensor_arena_size": 23628,
+     "minimum_esphome_version": "2024.7.0"
+    }
+   },
+   "yaml_pin": "v2 (esphome/micro-wake-word-models main)",
+   "file": "$WORK/data/edgeai/declared/tflite/hey_mycroft.tflite"
+  },
+  {
+   "id": "stop",
+   "sha256": "b5a18c4ad681a89950dfade31011e1631bdcb333e93c84519a1a63ff4f071146",
+   "size": 45744,
+   "parses_as_tflite_full_length": true,
+   "manifest": {
+    "type": "micro",
+    "wake_word": "Stop",
+    "author": "Kevin Ahrendt",
+    "website": "https://www.kevinahrendt.com/",
+    "model": "stop.tflite",
+    "trained_languages": [
+     "en"
+    ],
+    "version": 2,
+    "micro": {
+     "probability_cutoff": 0.5,
+     "feature_step_size": 10,
+     "sliding_window_size": 5,
+     "tensor_arena_size": 21000,
+     "minimum_esphome_version": "2024.7.0"
+    }
+   },
+   "yaml_pin": "stop (kahrendt/microWakeWord release), internal",
+   "file": "$WORK/data/edgeai/declared/tflite/stop.tflite"
+  },
+  {
+   "id": "vad",
+   "sha256": "7aa4db6d5fb7c5358609f6931e7847d303c16a43d178638bc14104f50d7eff5f",
+   "size": 34328,
+   "parses_as_tflite_full_length": true,
+   "manifest": {
+    "type": "micro",
+    "wake_word": "vad",
+    "author": "Kevin Ahrendt",
+    "website": "https://www.kevinahrendt.com/",
+    "model": "vad.tflite",
+    "trained_languages": [
+     "en"
+    ],
+    "version": 2,
+    "micro": {
+     "probability_cutoff": 0.5,
+     "tensor_arena_size": 16772,
+     "feature_step_size": 10,
+     "sliding_window_size": 5,
+     "minimum_esphome_version": "2024.7.0"
+    }
+   },
+   "yaml_pin": "v2 (esphome/micro-wake-word-models main)",
+   "file": "$WORK/data/edgeai/declared/tflite/vad.tflite"
+  }
+ ],
+ "cross_device": {
+  "shared_model_sha256": [
+   "21a7976add39ee24ec96c63d96b7aaa18e24d1d9824b963e451da8feb4b78b77",
+   "c2a9b6ed51182db72e014781d5a4ece1929dc232a40b5b4be384f0295f0e1571"
+  ],
+  "pe_only": 3,
+  "box3_only": 1,
+  "common_declared_wake_words": [
+   "hey_jarvis",
+   "hey_mycroft",
+   "okay_nabu"
+  ],
+  "finding": "both images declare the wake words ['hey_jarvis', 'hey_mycroft', 'okay_nabu']; the BOX-3 image holds exactly one model per declared wake word (3), but only 2 of them occur byte-identically in the Voice PE image: at least 1 wake word ships as different model bytes under the same declared name, and neither manifest carries a model version or hash",
+  "finding_official": "BOX-3 26.6.1: hey_jarvis, hey_mycroft match the official files byte for byte; 1 carved model(s) match no official file (by elimination the BOX-3 'Okay Nabu' model, which differs from the okay_nabu_20241226.3 release used by the Voice PE)"
+ }
+}
