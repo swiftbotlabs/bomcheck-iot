@@ -112,7 +112,13 @@
   "WEP|www/luci-static/resources/network.js": "FP",
   "WEP|www/luci-static/resources/validation.js": "FP",
   "WEP|www/luci-static/resources/view/network/wireless.js": "FP",
-  "ssh-rsa (SHA-1 sig)|usr/sbin/dropbear": "TP"
+  "ssh-rsa (SHA-1 sig)|usr/sbin/dropbear": "TP",
+  "3DES|etc/modules.d/09-crypto-des": "TP",
+  "3DES|etc/modules.d/09-crypto-hw-eip93": "TP",
+  "DES|etc/modules.d/09-crypto-hw-eip93": "TP",
+  "MD5|etc/modules.d/09-crypto-hw-eip93": "TP",
+  "SHA-1|etc/modules.d/09-crypto-hw-eip93": "TP",
+  "SHA-1|etc/modules.d/09-crypto-rng": "TP"
  },
  "_reasons": {
   "3DES|lib/modules/6.6.144/crypto-hw-eip93.ko": "EIP-93 crypto engine driver registers cbc/ecb(des3_ede) algorithms (implements, offloaded)",
@@ -231,5 +237,14 @@
  "_notes": {
   "conventions": "Where the two earlier files disagree, the held-out (newer) file was followed: MD5|lib/upgrade/stage2 = FP. Package metadata (opkg control/list/status, modules.builtin*) = FP; /etc/modules.d entries that load a crypto module = TP. Non-shared primitives labelled only where bomcheck reports a deprecated one (Blowfish, ssh-rsa SHA-1 sig, HMAC-SHA1, DH-group14-SHA1), as in the earlier files.",
   "wpad WEP": "Kept UNSURE for consistency; wpad on all four images contains 'Line %d: unsupported WEP parameter', i.e. built without CONFIG_WEP."
+ },
+ "_added_v2": {
+  "_doc": "Pairs first reported by the cbom2 rules that the earlier labelling pass had not labelled (they were outside its candidate set). Each was labelled by reading the file, using the same criterion and the conventions already in these files. They are added AFTER seeing our method's output, so they can only help our method; results are reported both with and without them (STATUS.md).",
+  "3DES|etc/modules.d/09-crypto-des": "TP: loads des_generic, which registers des3_ede (configures)",
+  "3DES|etc/modules.d/09-crypto-hw-eip93": "TP: loads crypto-hw-eip93, which registers cbc/ecb(des3_ede) (configures)",
+  "DES|etc/modules.d/09-crypto-hw-eip93": "TP: loads crypto-hw-eip93, which registers cbc/ecb(des) (configures)",
+  "MD5|etc/modules.d/09-crypto-hw-eip93": "TP: loads crypto-hw-eip93, which registers md5/hmac(md5) (configures)",
+  "SHA-1|etc/modules.d/09-crypto-hw-eip93": "TP: loads crypto-hw-eip93, which registers sha1/hmac(sha1) (configures)",
+  "SHA-1|etc/modules.d/09-crypto-rng": "TP: loads drbg at boot; drbg instantiates hmac(sha1) DRBGs (configures)"
  }
 }

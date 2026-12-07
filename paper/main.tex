@@ -18,76 +18,41 @@
 \email{swiftbotlabs@gmail.com}
 
 \begin{abstract}
-Bills of materials are becoming a regulatory artefact for connected devices (EO~14028, the EU Cyber Resilience Act). The usual check compares a BOM with the package database inside the image. That database is the device's own account of itself: it can be stale, edited, removed, or produced by the same faulty process as the BOM.
-\tool{} checks declared SBOM, CBOM and AI-BOM claims against the firmware bytes, within and across BOM types. For OpenWrt-based images, \texttt{--reference} rebuilds the inventory from the publisher's \emph{signed} packages (usign signature, \texttt{sha256sums}, indexes, per-file SHA-256), so no verdict depends on the device's database.
-We injected \advN{} errors into \advImages{} official images of three targets never used during development, with the rules frozen at a commit before the run. Trusting the device database finds \advColludingDbTP/\advColludingN{} BOM errors when the database colludes with the BOM, \advStrippedDbTP/\advStrippedN{} when the database is stripped, and \advUnawareDbTP/\advUnawareN{} firmware-level changes. With the signed reference, \tool{} finds \advColludingRefTP, \advStrippedRefTP{} and \advUnawareRefTP.
-On \nImages{} official images and their published SBOMs, all \nMissing{} undeclared packages are outside the per-target SBOM's scope: they come from the device recipe. The true defects are \nVersionMismatch{} wrong versions on backported Wi-Fi modules and a crypto library that the SSH server bundles without declaring it.
-Against manual labels on \cbHoImgs{} held-out images, our crypto evidence has precision \cbHoP{}; keyword scanning has \grepHoP. In real edge-AI firmware, \aiPeModels{} wake-word models carved from a shipping voice assistant's image match the published model files byte for byte, yet the vendor manifest declares none of them.
-\tool{} ships as a SafeIoT pipeline stage with a one-command harness and SARIF output.
+Bills of materials are becoming a regulatory artefact for connected devices (EO~14028, the EU Cyber Resilience Act), yet nobody checks that a declared BOM is \emph{true} for the shipped bytes. \tool{} checks declared SBOM, CBOM and AI-BOM claims against the firmware itself, within and across BOM types, and treats the device's own package database as one more claim.
+On shipping firmware it finds defects the declared BOMs hide. A voice assistant's image carries \aiPeModels{} wake-word and voice-activity models, byte-identical to published model files, and its vendor manifest declares none of them; across \aiInputs{} edge-AI artefacts from \aiEco{} vendors and ecosystems, content-based checking finds \aiContent{} model instances where filename matching finds \aiFn{} and whole-file hash matching \aiHash, and it shows a wake-word model whose bytes changed \aiSwaps{} times under the same name, \aiSwapsUndecl{} times with no mention in the release notes. On all \nImages{} official OpenWrt images we checked, the SSH server bundles a crypto library (libtomcrypt) that no SBOM lists, and \nVersionMismatch{} backported Wi-Fi modules are declared at the wrong version; we reported both upstream.
+For OpenWrt, \texttt{--reference} rebuilds the inventory from the publisher's \emph{signed} packages, so no verdict depends on the device's database. On \advN{} errors injected into \advImages{} held-out images, with rules frozen before the run, trusting the database finds \advColludingDbTP/\advColludingN{} errors when it colludes with the BOM and \advStrippedDbTP/\advStrippedN{} when it is stripped; \tool{} finds \advColludingSibTP{} and \advStrippedSibTP{} (\advAllSibTP/\advN{} overall). On \clSibImgs{} untouched official images with a correct SBOM, its false-alarm rate is \clSibRate\% (\clSibFA{} of \clSibComps{} components).
+Crypto evidence is scored against manual labels: on \cbFreshImgs{} images labelled after the rules were frozen, precision \cbFreshP{} and recall \cbFreshR, against \kwFreshP/\kwFreshR{} for keyword scanning. \tool{} ships as a SafeIoT pipeline stage with a one-command harness and SARIF output.
 \end{abstract}
 \maketitle
 
 \section{Introduction}
-SBOMs promise that a buyer, auditor or regulator can see what a device contains. That promise assumes the declared BOM is complete and correct for the shipped firmware, and nobody checks the assumption. Generators disagree~\cite{odonoghue2024}, practitioners distrust BOM quality~\cite{xia2023,stalnaker2024}, and CycloneDX~1.6~\cite{cyclonedx16} adds CBOM and AI-BOM claims that existing validators do not test. Document checks (schema validation, NTIA minimum elements~\cite{ntia2021}) ask whether a BOM is well formed, not whether it is \emph{true}. Regenerating a BOM and diffing it asks a generator that reads the image's package database, so it inherits that database's errors. If the database was produced or edited together with the BOM, the two agree and both are wrong.
+SBOMs promise that a buyer, auditor or regulator can see what a device contains. That promise assumes the declared BOM is complete and correct for the shipped firmware. Generators disagree~\cite{odonoghue2024}, practitioners distrust BOM quality~\cite{xia2023,stalnaker2024}, and CycloneDX~1.6~\cite{cyclonedx16} adds CBOM and AI-BOM claims that validators do not test. Document checks (schema, NTIA minimum elements~\cite{ntia2021}) ask whether a BOM is well formed, not whether it is true. Regenerating a BOM and diffing it asks a generator that reads the image's package database, so it inherits that database's errors.
 
-\tool{} treats a BOM as a set of claims and the firmware as evidence. It treats the device database as one more claim.
+\textbf{What the declared BOMs hide.} Three findings on shipping firmware lead this paper, because they are what a verifier is for:
+\begin{itemize}
+\item \emph{Undeclared models.} The Home Assistant Voice PE image ships \aiPeModels{} TFLite models (wake words, stop word, voice-activity detector). \tool{} carves them from the flat ESP32 image; all are byte-identical to the published model files, and the vendor manifest declares none of them (RQ2). Across \aiEspInputs{} firmware versions of five voice devices, the bytes of the ``Okay Nabu'' model changed \aiSwaps{} times under the same name, \aiSwapsUndecl{} times with no release-note mention, and the vendor's current images ship two different models under that one name.
+\item \emph{Undeclared crypto.} OpenWrt's SSH server (dropbear) statically bundles libtomcrypt and libtommath. No published SBOM lists them, on all \nImages{} images we checked (RQ1). A CVE in libtomcrypt would not reach these devices through their SBOMs.
+\item \emph{Wrong versions.} \nVersionMismatch{} backported Wi-Fi modules (mac80211, ath9k, mt76) are declared at the host kernel's version, so CVE matching scopes the wrong code (RQ1).
+\end{itemize}
+We reported the OpenWrt findings to the developers' list (archive message 045320).
 
 \textbf{Contributions.}
 \begin{enumerate}
-\item \textbf{A reference mode.} It derives the inventory from the publisher's signed packages and the image bytes. It names every database record that contradicts the bytes, and it detects 1-byte changes that no on-device record can reveal (opkg keeps no file digests).
-\item \textbf{A held-out adversarial benchmark.} Four conditions: an honest, a colluding and a stripped package database, plus firmware-level changes the BOM author is unaware of. It runs on official images of targets never used in development.
-\item \textbf{A verification taxonomy} of \nClasses{} finding classes over SBOM, CBOM, AI-BOM and cross-BOM claims. Each class is labelled \emph{automated}, \emph{needs review} or \emph{unverifiable}.
-\item \textbf{Three real-data studies:}
-  \begin{itemize}
-  \item a vendor's published SBOMs on \nImages{} images, with an independent ground truth that separates scope from defects;
-  \item crypto evidence against manual labels on \cbAllImgs{} images;
-  \item AI-BOM evidence from shipping edge-AI firmware.
-  \end{itemize}
-\item \textbf{A SafeIoT pipeline stage} in the layout of the SafeIoT supply-chain pipeline, whose example tool is JBomAudit~\cite{jbomaudit}.
+\item \textbf{Evidence-first checks for all three BOM types}, plus cross-BOM rules (every crypto provider and AI runtime in the bytes must be an SBOM component).
+\item \textbf{A reference mode} that rebuilds the inventory from the publisher's signed packages, names every lying database record, and detects 1-byte changes that no on-device record reveals.
+\item \textbf{Measured accuracy}, with rules frozen before held-out data: injected errors under honest, colluding and stripped databases; false alarms on untouched images; crypto detection against manual labels with a miss analysis; AI-BOM checks on real edge-AI firmware against filename and hash baselines.
+\item \textbf{A SafeIoT pipeline stage} in the layout of the SafeIoT pipeline, whose example tool is JBomAudit~\cite{jbomaudit}.
 \end{enumerate}
 
 \section{Background and Related Work}
-\textbf{Standards.}
-\begin{itemize}
-\item SBOM content: the NTIA minimum elements~\cite{ntia2021} and CISA's 2025 update~\cite{cisa2025}.
-\item IoT baselines: NIST IR~8259 and IR~8425~\cite{nistir8259,nistir8425}.
-\item Regulation: the EU CRA makes an SBOM mandatory~\cite{cra2024}.
-\item Formats: SPDX is ISO/IEC~5962~\cite{iso5962}; CycloneDX~1.6 (ECMA-424) adds cryptographic assets and ML models~\cite{cyclonedx16}.
-\end{itemize}
-\textbf{Tools.}
-\begin{itemize}
-\item Generators (Syft, Trivy, cdxgen) catalogue package databases and manifests.
-\item Scorers grade the BOM document itself.
-\item Firmware analysers (binwalk, FACT, EMBA) unpack and scan images~\cite{costin2014}.
-\item CBOMkit derives CBOMs from source code or containers.
-\item JBomAudit~\cite{jbomaudit} audits Java SBOMs against the artefacts they describe. It is the reference tool of the SafeIoT pipeline.
-\end{itemize}
-We are not aware of a tool that checks a vendor's \emph{declared} firmware BOMs across SBOM, CBOM and AI-BOM without relying on the device's own database.
+\textbf{Standards.} The NTIA minimum elements~\cite{ntia2021} and CISA's update~\cite{cisa2025}; NIST IR~8259 and 8425~\cite{nistir8259,nistir8425}; the EU CRA~\cite{cra2024}; SPDX (ISO/IEC~5962~\cite{iso5962}) and CycloneDX~1.6 with cryptographic assets and ML models~\cite{cyclonedx16}.
 
-\section{Threat Model and Taxonomy}
-The BOM author may be careless or dishonest. We consider four states of the image's package database:
-\begin{itemize}
-\item \emph{honest}: the BOM is wrong and the database is right;
-\item \emph{colluding}: the database was edited, or generated by the same faulty process, so that it agrees with the wrong BOM;
-\item \emph{stripped}: the image has no database;
-\item \emph{unaware}: the shipped bytes changed (an implanted binary, a 1-byte patch, a file from another release, a deleted package), and neither the BOM nor the database says so.
-\end{itemize}
-The auditor has the image. For reference mode, the auditor also has the publisher's public signing keys. An image with no recoverable file system and no carvable model ends with an \emph{unverifiable} verdict.
+\textbf{Tools.} Generators (Syft, Trivy, cdxgen) catalogue package databases and manifests; scorers grade the document; firmware analysers (binwalk, FACT, EMBA) unpack and scan~\cite{costin2014}; CBOMkit derives CBOMs from source. JBomAudit~\cite{jbomaudit} audits Java SBOMs against their artefacts and is the SafeIoT reference tool.
 
-Table~\ref{tab:tax} lists the finding classes. Each class has one of three levels:
-\begin{itemize}
-\item \emph{automated}: the finding follows deterministically from the evidence;
-\item \emph{needs review}: the observation is true, but its impact depends on context;
-\item \emph{unverifiable}: the image can neither support nor refute the claim.
-\end{itemize}
+\textbf{Concurrent work.} Two other entries in this event verify OpenWrt BOMs. BomTrace~\cite{bomtrace} reconciles published BOMs with the device database and states that a 1-byte change produces no finding. BOMwitness~\cite{bomwitness} independently compares SBOM claims with the publisher's signed packages, as we do, and publishes the external baselines we cite in Table~\ref{tab:ext}. It states that its CBOM evaluation shows consistency, not detection power, and that its AI-BOM check is a file-presence check exercised by synthetic fixtures only~\cite{bomwitness}. \tool{} differs where the evidence is hardest: crypto detection is scored against manual labels on held-out images, AI-BOM claims are tested on models carved from shipping firmware and matched by hash, apk-based OpenWrt 25.12 is covered, and the defects found were reported upstream.
 
-\begin{table*}[t]
-\caption{Verification taxonomy, generated from the tool's rule table (A = automated, R = needs review, U = unverifiable). ``real'' = findings on the \nImages{} official OpenWrt images with their published SBOMs (database mode; these images ship no CBOM or AI-BOM).}
-\label{tab:tax}
-\scriptsize
-\setlength{\tabcolsep}{3pt}
-\input{taxonomy_table.tex}
-\end{table*}
+\section{Threat Model}
+The BOM author may be careless or dishonest. The image's package database is \emph{honest} (the BOM is wrong, the database right), \emph{colluding} (edited, or produced by the same faulty process, to agree with the wrong BOM) or \emph{stripped}. In the \emph{unaware} case the shipped bytes changed (an implanted binary, a 1-byte patch, a file from another release, a deleted package) and neither the BOM nor the database says so. The auditor has the image and, for reference mode, the publisher's public signing keys. Each of the \nClasses{} finding classes is \emph{automated} (follows deterministically from the evidence), \emph{needs review} (true, but impact depends on context) or \emph{unverifiable}; the full taxonomy is Table~\ref{tab:tax} in Appendix~\ref{app:tables}.
 
 \section{Design}
 \begin{figure*}[t]
@@ -144,7 +109,7 @@ The device database stays a claim. \texttt{SBOM-DEVICE-DB-CONFLICT} names each r
 \textbf{Software, crypto and AI evidence.}
 \begin{itemize}
 \item \emph{Software.} Package databases (opkg, apk with per-file digests, dpkg), canonical names for ABI-versioned packages, ELF \texttt{DT\_NEEDED} and symbols read from program headers (OpenWrt strips section headers), and version-string rules.
-\item \emph{Crypto.} A file \emph{uses} an algorithm when it imports a provider API, offers the algorithm in a protocol suite (SSH, WPA), embeds two or more of its constant tables, or invokes it from a script. A library defining the API \emph{provides} the algorithm, whatever its file name; so does a kernel module. Deprecation follows SP~800-131A~\cite{sp800131a} and RFC~9142~\cite{rfc9142}; quantum exposure follows FIPS~203~\cite{fips203} and IR~8547~\cite{nistir8547}. Certificates and keys are parsed from PEM and DER, both as files and inside binaries.
+\item \emph{Crypto.} A file \emph{uses} an algorithm when it imports a provider API, offers the algorithm in a protocol suite (SSH, WPA, TLS), embeds two or more of its constant tables or its round constants (also as instruction immediates), registers it with the kernel crypto API, or invokes it from a script. A library defining the API \emph{provides} the algorithm, whatever its file name; so does a kernel module. Deprecation follows SP~800-131A~\cite{sp800131a} and RFC~9142~\cite{rfc9142}; quantum exposure follows FIPS~203~\cite{fips203} and IR~8547~\cite{nistir8547}. Certificates and keys are parsed from PEM and DER, both as files and inside binaries.
 \item \emph{AI.} Models are identified by content: ONNX, TFLite (schema version, \texttt{min\_runtime\_version}), GGUF, safetensors, Hailo \texttt{.hef} and Sony IMX500 \texttt{.rpk}. Runtimes are identified by library name and version.
 \end{itemize}
 
@@ -165,108 +130,85 @@ The device database stays a claim. \texttt{SBOM-DEVICE-DB-CONFLICT} names each r
 \texttt{pipeline\_harness/bomcheck-iot/run.sh} goes from a fresh clone to \texttt{PASS}. It requires the 16 known findings on the official Archer~C7 image. It then checks three tampered copies: the SSH server omitted with the database edited to agree; the same omission with the database deleted; a 1-byte patch. Each tamper is missed when the device database is trusted and found with \texttt{--reference}. \texttt{bomcheck verify} exits non-zero above a chosen severity and writes SARIF for code-scanning gates.
 
 \section{Evaluation}
-\textbf{RQ1: Does a database-independent reference matter?}
+All numbers below are generated from committed result files; for the held-out runs (RQ3, RQ4) the rules were frozen at a commit before scoring.
 
-\emph{Data.} Development and tuning used ath79 and ramips images only. The held-out set is \advImages{} official images of ipq40xx, mvebu and rockchip: two devices each, releases 23.05.5 and 24.10.8, downloaded with SHA-256 checked against the signed \texttt{profiles.json}. The verdict rules were committed before the held-out run and not changed after it.
-
-\emph{Injected errors.} For each image, the BOM is the exact installed set. The injector draws 6 errors of each type:
+\textbf{RQ1: What do real vendor SBOMs get wrong?}
+\emph{Data.} \nImages{} official OpenWrt images (23.05.5, 24.10.8, 25.12.6; ath79, ramips, filogic, x86-64, bcm2711), each with the CycloneDX SBOM OpenWrt publishes for its target. \emph{Ground truth:} the published build recipe (target defaults plus device packages), closed over dependencies.
 \begin{itemize}
-\item BOM errors (omission, wrong version, phantom package), each under an honest, a colluding (database edited to agree) and a stripped database;
-\item four unaware firmware changes: an implanted binary from an uninstalled package; a 1-byte patch to a packaged file; a file swapped with the other release's build for the same device; a deleted package.
+\item \emph{Undeclared bundled crypto.} dropbear statically links libtomcrypt and libtommath; no SBOM lists them, on \nImages/\nImages{} images. \tool{} finds them by constant tables and symbols (a cross-BOM finding: the CBOM evidence names a provider the SBOM lacks), even in 25.12, whose package data no longer lists their licence files.
+\item \emph{Wrong versions.} \nVersionMismatch{} claims declare the backported 802.11 stack (\texttt{mac80211}, \texttt{cfg80211}, ath9k, mt76) at the host kernel's version, e.g.\ 6.6.144 for 6.6.144.6.12.96, which comes from Linux 6.12.
+\item \emph{Scope, not defects.} \nMissing{} of \nInstalled{} installed packages are not in the SBOM. The recipe attributes all of them to the device's package list and none to the target defaults, so the SBOM is complete for its stated scope (the target); no published file describes the image a user flashes. \nPhantom{} phantoms are packages the device recipe removes.
+\item \emph{Quality gaps.} No SBOM has a supplier, hashes or a dependency graph; \nNoId{} components lack a CPE or PURL; \nLicNonSPDX{} licence entries are not SPDX.
 \end{itemize}
-A case counts as found if a finding of the expected class names the expected subject. Any other finding on the case is a false positive.
+We reported these points with reproduction steps to the OpenWrt developers' list on 7~December~2026 (\url{https://lists.openwrt.org/pipermail/openwrt-devel/2026-December/045320.html}); no reply had arrived when this paper was written.
 
-\emph{Baselines.}
+\textbf{RQ2: Do AI-BOM checks work on real edge-AI firmware, and do they beat filename or hash matching?}
+\emph{Data.} \aiInputs{} vendor-distributed artefacts from \aiEco{} ecosystems, each checked against the vendor's published hash: \aiEspInputs{} ESPHome OTA images of five voice devices (Home Assistant Voice PE, ESP32-S3-BOX-3, BOX, BOX-Lite, Atom Echo; 24.8.1 to 26.11.0), Raspberry Pi's Sony IMX500 and Hailo model packages, Google Coral's model archive, and 31 releases of four PyPI voice libraries. They hold \aiInst{} model instances (\aiDistinct{} distinct; TFLite, RPK, HEF, ONNX, ggml).
+\emph{Baselines.} (a) Filename: files with a model extension. (b) Hash: whole files whose SHA-256 equals a vendor-published model file. (c) \tool{}: content-based discovery and carving (flatbuffer validation, container headers). Ground truth is the union of the three plus a scan for model markers no method explained (all 15 such markers lie inside runtime libraries); content-based recall is therefore measured against a set it helped build, and the comparison that matters is what the two baselines miss.
 \begin{itemize}
-\item ``Device DB'' is \tool{} trusting the database.
-\item ``DB diff'' compares the BOM with the database by exact name and version. This is all that a database-reading generator can see, such as Syft's and Trivy's OpenWrt catalogers or BomTrace.
+\item Filename matching finds \aiFn{} of \aiInst{} instances, and \aiEspFn{} of the \aiEspInst{} in the flat MCU images, where models are linked into the program. It also misses a voice-activity model that moved to a ggml \texttt{.bin} in 8 of 8 releases. Whole-file hashing finds \aiHash. \tool{} finds \aiContent, and \aiCarvedPub{} of them are byte-identical to a published model file, which pins their provenance.
+\item \emph{Undeclared models.} No ESPHome manifest or image declares a model, a model version or a licence. In Voice PE 26.9.0, the \aiPeModels{} carved models (wake words, stop word, voice-activity detector) are byte-identical to the published files.
+\item \emph{Undeclared model changes.} The ``Okay Nabu'' model's bytes changed \aiSwaps{} times under the same name; \aiSwapsUndecl{} changes had no release-note mention (e.g.\ Voice PE 25.1.0, whose only note is a crash fix). The current BOX-3 and Voice PE images ship different ``Okay Nabu'' models. A name-only AI-BOM cannot show either.
+\item \emph{Licences} (\aiLicFind{} findings, needs review). A PyPI wheel declared Apache-2.0 ships four wake-word models whose names match openWakeWord's pre-trained set, licensed CC BY-NC-SA~4.0 upstream. Twelve Hailo YOLO models are declared MIT, while upstream YOLOv5/v8/v11 is AGPL-3.0; one is byte-identical to the vendor's model-zoo file. Coral's archive ships 26 models with no licence file.
 \end{itemize}
-We could not run Syft, Trivy, cdxgen, cve-bin-tool or EMBA. The machine this work was built on blocks downloading third-party binaries, and we did not bypass that block. The DB-diff rows bound what database-based tools can achieve under collusion and stripping, but they are not measurements of those tools.
 
-\emph{Results} (Table~\ref{tab:adv}).
-\begin{itemize}
-\item With an honest database, all methods find the BOM errors.
-\item When the database colludes or is stripped, database-based checks collapse: trusting the device DB gives \advColludingDbR{} and \advStrippedDbR{} recall. The signed reference keeps \advColludingRefR{} and \advStrippedRefR{} (95\% CI over all held-out cases: \advAllRefCI).
-\item Unaware changes are mostly invisible to the database (\advUnawareDbR; it sees only implanted executables, as unowned files). The reference finds \advUnawareRefR, and \advUnawareSibR{} with a sibling.
-\item Without a sibling, 18 of the 22 misses are feed packages rebuilt after the image was built: the tool reports them as unverifiable drift instead of guessing, and the sibling settles them. Four misses remain with a sibling (two implanted Lua modules, one patched device tool, one deleted package); all cases are in \texttt{results/raw}.
-\item No injected case produced a false positive. On the untouched images, reference mode raised \advCleanRef{} integrity findings, all marked \emph{needs review} (\advCleanRefAuto{} automated): same-version feed rebuilds of \texttt{wpad}, \texttt{e2fsprogs} and \texttt{px5g}. With a sibling it raised \advCleanSib.
-\end{itemize}
+\textbf{RQ3: Does a database-independent reference matter, and what does it cost in false alarms?}
+\emph{Injected errors.} Development used ath79 and ramips images only. The held-out set is \advImages{} official images of ipq40xx, mvebu and rockchip (two devices each, 23.05.5 and 24.10.8). For each image the BOM is the exact installed set, and the injector draws 6 errors of each type: omission, wrong version and phantom package, each under an honest, a colluding and a stripped database; and four unaware changes (implanted binary, 1-byte patch, file from the other release, deleted package). A case counts as found if a finding of the expected class names the expected subject; any other finding on it is a false positive.
+
+\emph{Results} (Table~\ref{tab:adv}). With an honest database every method finds the BOM errors. When the database colludes or is stripped, trusting it gives \advColludingDbR{} and \advStrippedDbR{} recall; the signed reference keeps \advColludingRefR{} and \advStrippedRefR{} (95\% CI over all cases \advAllRefCI), and \advAllSibR{} overall with an official sibling image. The database sees few unaware changes (\advUnawareDbR); the reference finds \advUnawareRefR, \advUnawareSibR{} with a sibling. Without a sibling, 18 of the 22 misses are feed packages rebuilt after the image was built, reported as unverifiable drift rather than guessed. Four misses remain with a sibling (two implanted Lua modules, a patched device tool, a deleted package). No injected case produced a false positive.
+
+\emph{Clean controls.} We ran reference mode on all \clImgs{} untouched official images, the 24 development and the 12 held-out ones, with the exact SBOM. Any missing, phantom, version, integrity, unowned-file or database-conflict finding is a false alarm. Without a sibling (\clRefImgs{} opkg images, \clRefComps{} components) there were \clRefFA{} false alarms (\clRefRate\% of components), all \emph{needs review} and \clRefAuto{} automated: same-version feed rebuilds of \texttt{wpad}, \texttt{e2fsprogs} and \texttt{px5g}. With a sibling (\clSibImgs{} images, \clSibComps{} components) the count was \clSibFA{} (\clSibRate\%); \clSibClean{} of \clSibImgs{} images had none. \clSibVerPct\% of components were verified byte-for-byte at a confirmed version; the rest were meta packages with no files (\clSibMeta), drift (\clSibDrift) or bytes matching a signed build at an unconfirmed version (\clSibUnconf). On the \clApkImgs{} apk-based 25.12 images, database mode with per-file apk digests raised \clApkFA{} false alarms on \clApkComps{} components.
+
+\emph{External baselines.} We did not run BomTrace, Syft or cve-bin-tool: the machine this work was built on blocks executing third-party prebuilt code, and we did not route around that block. Table~\ref{tab:ext} instead quotes the numbers BOMwitness published for these tools on its own held-out benchmark with the same four database states~\cite{bomwitness}, next to our measured rows. Database-reading tools fail exactly where our DB-diff row does: they find all errors with an honest database and none when it colludes. Without a database, the Syft-based diff reports every declared component as absent (158 to 251 findings per clean image in~\cite{bomwitness}).
 
 \begin{table}[t]
-\caption{Held-out adversarial benchmark: recall (precision) per database state. \advN{} injected errors on \advImages{} official images of three targets never used in development; rules frozen before the run.}
+\caption{Held-out adversarial benchmark (ours, run): recall (precision) per database state. \advN{} injected errors on \advImages{} official images of three targets never used in development; rules frozen before the run.}
 \label{tab:adv}
 \footnotesize
 \input{adv_table.tex}
 \end{table}
 
-\textbf{RQ2: How accurate are real vendor SBOMs?}
-
-\emph{Data.} \nImages{} official OpenWrt images (releases 23.05.5, 24.10.8 and 25.12.6; targets ath79, ramips, filogic, x86-64 and bcm2711), each with the CycloneDX SBOM OpenWrt publishes for its target.
-
-\emph{Ground truth.} The published build recipe (target defaults plus device packages), closed over dependencies.
-
-\emph{Scope, not defects.} \nMissing{} of \nInstalled{} installed packages are not in the SBOM: up to \missMax\% of one image, including \nKmods{} kernel modules and \nBlobs{} firmware packages. The recipe attributes all of them to the device's package list and none to the target defaults. The SBOM is therefore complete \emph{for its stated scope}, the target. The real finding is that no published file describes the image a user flashes. The \nPhantom{} phantoms are packages that the device recipe removes.
-
-\emph{True defects.}
-\begin{itemize}
-\item \nVersionMismatch{} version claims are wrong. The backported 802.11 stack (\texttt{mac80211}, \texttt{cfg80211}, ath9k, mt76) is declared at the host kernel's version, e.g.\ 6.6.144 for 6.6.144.6.12.96, which comes from Linux 6.12. CVE matching therefore scopes the wrong code.
-\item dropbear bundles libtomcrypt and libtommath, and no SBOM lists them. This cross-BOM finding holds on all \nImages{} images. Constant tables reveal the libraries even in 25.12, where the package data no longer lists their licence files.
-\end{itemize}
-
-\emph{Quality gaps.} No image's SBOM has a supplier, hashes, a subject or a dependency graph. \nNoId{} components have no CPE or PURL, and \nLicNonSPDX{} licence entries are not SPDX. We reported the three points, with reproduction steps, to the OpenWrt developers' mailing list on 7~December~2026 (\url{https://lists.openwrt.org/pipermail/openwrt-devel/2026-December/045320.html}).
-
-\textbf{RQ3: Is crypto evidence better than keyword scanning?} We labelled every (algorithm, file) pair that either method reported, for the eight deprecated primitives keyword search can name. The labels cover \cbAllImgs{} images from four targets and three releases. One image was used for rule development; the other three were labelled after the rules were frozen (\cbHoN{} held-out true pairs).
-
-On the held-out images, \tool{} has precision \cbHoP{} and recall \cbHoR{} (\cbHoFP{} false positives). Keyword search has precision \grepHoP{} and recall \grepHoR. Keyword false positives are UI strings, display tables, metadata and unrelated words (``DSA'' here means the switch architecture).
-
-Our misses are gaps in rule coverage on targets we had not seen: 3DES in DES kernel modules, hardware crypto drivers, module load lists, DES in libc, busybox and pppd, and GRUB. We publish the labels and the misses. Script evidence also ties DES to its use: \texttt{system.sh} decrypts vendor MAC addresses with \texttt{uencrypt -c des-ecb} and a fixed key.
-
-\textbf{RQ4: Does AI-BOM checking work on real edge-AI firmware?}
-\begin{itemize}
-\item \emph{Home Assistant Voice PE} (ESPHome 26.9.0, ESP32-S3; image hash checked against the vendor manifest).
-  \begin{itemize}
-  \item \tool{} carves \aiPeModels{} TFLite Micro models (wake words, stop word, voice-activity detector) out of the flat app image.
-  \item All \aiPeMatch{} are byte-identical to the published model files.
-  \item The vendor manifest declares none of them, and no device-side metadata gives a model version or hash.
-  \item Checked against an AI-BOM declared from the published files, the shipped image raises no model or hash finding; \tool{} still reports the statically linked TFLite Micro runtime as undeclared and the models' missing model-card fields.
-  \end{itemize}
-\item \emph{ESP32-S3-BOX-3} (26.6.1): \aiBoxModels{} models. One wake word ships different bytes under the same declared name as on the Voice PE, a difference that a name-only AI-BOM cannot show.
-\item \emph{Raspberry Pi AI Camera and AI Kit} packages.
-  \begin{itemize}
-  \item \tool{} finds \aiRpiModels{} model containers (IMX500 \texttt{.rpk}, Hailo \texttt{.hef}), and their embedded checksums verify.
-  \item \aiRpiLicReview{} YOLO-family models are declared MIT, while upstream YOLO is AGPL or GPL (needs review).
-  \end{itemize}
-\end{itemize}
-
-\textbf{RQ5: Taxonomy coverage and cost.} A fault-injection benchmark covers the classes that no real image exercises: \benchFaults{} faults of \benchClasses{} classes in \benchCases{} variants, plus \benchHard{} harder evasions. Its gold BOMs come from our own extraction, so it measures rule conformance, not extraction.
-\begin{itemize}
-\item \tool{} finds all standard faults without a false positive.
-\item It detects \hardDet{} of the evasions and flags \hardFlagTotal{} more as unverifiable (Table~\ref{tab:bench}).
-\item A database-mode check takes at most \secMax\,s per image. Reference mode downloads and verifies its sources once per release and target, then runs from the cache.
-\end{itemize}
-
 \begin{table}[t]
-\caption{Taxonomy benchmark (standard faults P/R, hard evasions found). Baselines are re-implementations emitting the same taxonomy.}
-\label{tab:bench}
+\caption{Recall of external baselines as \emph{published} in~\cite{bomwitness} on its 10-image held-out set (480 BOM errors per state, 420 unaware; not run by us), beside our measured rows (936 errors, 12 images). Clean: false alarms per declared component on untouched images.}
+\label{tab:ext}
 \footnotesize
-\input{bench_table.tex}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& \multicolumn{3}{c}{published, not run by us} & \multicolumn{2}{c}{ours, run} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+DB state & BomTrace & Syft-diff & cve-bin-tool & DB diff & ref+sib \\
+\midrule
+honest & 1.00 & 1.00 & 0.03 & \advHonestDiffR & \advHonestSibR \\
+colluding & 0.00 & 0.00 & 0.03 & \advColludingDiffR & \advColludingSibR \\
+stripped & no result & 0.25 & 0.03 & \advStrippedDiffR & \advStrippedSibR \\
+unaware & 0.00 & 0.00 & 0.06 & \advUnawareDiffR & \advUnawareSibR \\
+\midrule
+clean FA & -- & 44--251/img & -- & -- & \clSibRate\% \\
+\bottomrule
+\end{tabular}
 \end{table}
 
+\textbf{RQ4: Is crypto evidence better than keyword scanning?}
+We labelled every (algorithm, file) pair that either method reported, for the eight deprecated primitives a keyword can name. Version~1 of the rules was tuned on one image and scored on three held-out images: precision \cbPostVoneP, recall \cbPostVoneR.
+
+\emph{Miss analysis.} We classified every one of the \cbPostVoneFN{} misses and \cbPostVoneFP{} false positives (\texttt{docs/cbom-misses.md}). 52 had a general cause and are fixed by one rule each, with a positive and a negative test: kernel crypto-API names and templates in modules (\texttt{authenc(hmac(sha1),cbc(des3\_ede))}), module load lists, symbol names that contain the algorithm as a whole word, and hash round constants decoded from immediate operands on x86, ARM, AArch64 and MIPS. Eight cannot be verified from the bytes, because only the algorithm's name is present (e.g.\ MD5 and SHA-1 in \texttt{libmbedx509}, DSA in \texttt{apk}); three are DES in busybox, which libc's \texttt{crypt()} selects at run time from the salt. On the three images, now post hoc, version~2 has precision \cbPostVtwoP{} and recall \cbPostVtwoR{} (keyword: \kwPostP/\kwPostR).
+
+\emph{Fresh held-out.} We froze version~2 (file hashes recorded), then labelled \cbFreshImgs{} new images of two new targets (mvebu, rockchip; \cbFreshN{} true pairs). Their candidates also include an independent search that uses neither method: imported and exported symbols of every ELF, loose strings, constant tables, module aliases and cipher configuration scripts. Version~2 scores precision \cbFreshP{} and recall \cbFreshR{} (\cbFreshFP{} false positives); version~1 scored \cbVoneFreshP/\cbVoneFreshR{} and keyword scanning \kwFreshP/\kwFreshR. The \cbFreshFN{} misses are busybox DES, the name-only \texttt{libmbedx509} pairs, and WEP/TKIP in two Wi-Fi drivers that pass keys to the card. Keyword false positives are UI strings, display tables and unrelated words (``DSA'' as the switch architecture). Script evidence also ties DES to use: \texttt{system.sh} decrypts vendor MAC addresses with \texttt{uencrypt -c des-ecb} and a fixed key.
+
+\textbf{Cost.} A database-mode check takes at most \secMax\,s per image; reference mode verifies its sources once per release and target and runs from the cache. A fault-injection benchmark covers the taxonomy classes no real image exercises (\benchFaults{} faults; Appendix~\ref{app:tables}).
+
 \section{Discussion and Limitations}
-\textbf{Limitations.}
 \begin{itemize}
-\item Third-party tools were not run (see RQ1).
-\item Reference mode covers OpenWrt opkg releases down to the file level and apk releases at index level. Another vendor needs a reference class that yields authenticated \texttt{\{path: sha256\}} for each package; Debian-family images can use signed \texttt{Release} files and \texttt{md5sums}.
-\item Without a sibling image, feed rebuilds limit what can be concluded about feed packages. We report that limit rather than guess.
-\item Deprecated-primitive findings and kernel CVE matches need review.
-\item The CBOM labels come from one annotator.
-\item OpenWrt is one vendor, but it is the base of many commercial router firmwares, and the checks are driven by formats, not by OpenWrt.
+\item Third-party tools were not run (RQ3); Table~\ref{tab:ext} quotes published numbers on a different benchmark, so its columns are comparable in pattern, not cell by cell.
+\item Reference mode covers OpenWrt opkg releases at file level and apk releases at index level. Another vendor needs a reference that yields authenticated \texttt{\{path: sha256\}} per package; Debian-family images can use signed \texttt{Release} files and \texttt{md5sums}. OpenWrt is the base of many commercial router firmwares, and the CBOM and AI-BOM checks are format-driven, not OpenWrt-specific.
+\item Without a sibling, feed rebuilds limit what can be concluded about feed packages; we report that limit instead of guessing.
+\item One annotator labelled the crypto pairs; with \cbFreshN{} fresh positives the recall interval is wide. Eight pairs are name-only and are reported as unverifiable from the bytes.
+\item Deprecated-primitive findings, licence mismatches and kernel CVE matches need review.
 \end{itemize}
 
-\textbf{Impact.} Manufacturers can gate releases on \tool{} (a per-image SBOM fixes the largest gap found here); auditors get findings that name the file and hash; buyers and regulators get a check that does not trust the device to describe itself.
-
 \section{Conclusion}
-A BOM checked against the device's own database is checked against a witness that an attacker or a faulty build controls. Anchored in the publisher's signatures, \tool{} keeps its verdicts when that database lies or is gone, and applies the same evidence-first checks to crypto and to models in shipping edge-AI firmware. Code, rules, labels and the pipeline stage are open source (MIT).
+A BOM checked against the device's own database is checked against a witness that a faulty build or an attacker controls. Checked against the bytes, the declared BOMs of shipping firmware miss models, a bundled crypto library and the true versions of backported drivers. Anchored in the publisher's signatures, \tool{} keeps its verdicts when the database lies or is gone, at \clSibRate\% false alarms on untouched images. Code, rules, labels, results and the pipeline stage are open source (MIT).
 
 \bibliographystyle{ACM-Reference-Format}
 \begin{thebibliography}{99}
@@ -286,22 +228,37 @@ A BOM checked against the device's own database is checked against a witness tha
 \bibitem{sp800131a} E. Barker, A. Roginsky. 2019. Transitioning the Use of Cryptographic Algorithms and Key Lengths. NIST SP 800-131A Rev. 2.
 \bibitem{rfc9142} M. Baushke. 2022. Key Exchange (KEX) Method Updates and Recommendations for SSH. RFC 9142.
 \bibitem{fips203} NIST. 2024. Module-Lattice-Based Key-Encapsulation Mechanism Standard. FIPS 203.
+\bibitem{bomwitness} A. Winton. 2026. BOMwitness: verify IoT firmware SBOM, CBOM and AI-BOM claims against the bytes. SafeIoT Hackathon 2026 entry, README results (accessed 7 Dec 2026). \url{https://github.com/awinton64/bomwitness}
+\bibitem{bomtrace} BomTrace IoT BOM verifier. 2026. SafeIoT Hackathon 2026 entry. \url{https://github.com/ssophiz/bomtrace-iot-bom-verifier}
 \end{thebibliography}
 
 \appendix
 \section{Objections Answered}
 \small
-\noindent\textbf{``The benchmark only contains faults you built.''} RQ1 uses official images of three targets never used during development, with the rules frozen before the run. It covers adversarial database states and errors the BOM author is unaware of. RQ2--RQ4 use vendor data with an independent ground truth: build recipes, manual labels and published model files.
+\noindent\textbf{``Your only baseline is your own mode.''} The DB-diff row is a separate, database-reading baseline, and Table~\ref{tab:ext} adds the published results for BomTrace, a Syft-based diff and cve-bin-tool. We did not execute third-party code (RQ3), and say so.
 
-\noindent\textbf{``Where are Syft, Trivy, cdxgen, cve-bin-tool and EMBA?''} They were not run: the build machine blocks downloading third-party binaries, and we did not route around that block. The DB-diff baseline shows the limit of any tool that reads the device database: every such tool inherits a colluding or stripped database.
+\noindent\textbf{``No false alarm on injected cases says nothing about clean images.''} RQ3 measures it on \clImgs{} untouched official images: \clSibRate\% of \clSibComps{} components with a sibling, \clRefRate\% without one, and every one is a \emph{needs review} same-version rebuild, none automated. Per-image counts are in \texttt{results/cleanctl.json}.
 
-\noindent\textbf{``The 534 omissions are a scope difference.''} Agreed, and measured: all of them are device-recipe packages and none is a target default (RQ2). The true defects are the wrong backport versions and the undeclared bundled crypto library.
+\noindent\textbf{``How do you differ from BOMwitness?''} It uses the same signed-reference idea, which we reached independently. Beyond it: the real findings (undeclared wake-word models, undeclared libtomcrypt on \nImages/\nImages{} images, \nVersionMismatch{} wrong versions, reported upstream); CBOM detection scored against manual labels on fresh held-out images (\cbFreshP/\cbFreshR), where BOMwitness reports self-consistency only; AI-BOM checks on models carved from shipping firmware, where BOMwitness checks file presence on synthetic fixtures; apk-based 25.12; naming the lying database record (\texttt{SBOM-DEVICE-\allowbreak DB-CONFLICT}).
 
-\noindent\textbf{``The AI-BOM evaluation is synthetic.''} RQ4 uses shipping firmware and vendor packages. The carved models match the published files by hash.
+\noindent\textbf{``CBOM recall is 0.63.''} It was, for rule version 1. Every miss is classified in RQ4; the fixable ones are fixed with tests, the unverifiable ones are stated, and the frozen version 2 scores \cbFreshR{} on newly labelled images.
 
-\noindent\textbf{``Does it fit the SafeIoT pipeline?''} \texttt{pipeline/} mirrors the four stages. The harness ends in \texttt{PASS} with a tamper proof, and the SARIF output feeds code scanning.
+\noindent\textbf{``AI-BOM is $n=5$ from one vendor.''} RQ2 covers \aiInputs{} artefacts from \aiEco{} vendors and ecosystems (\aiInst{} model instances, \aiDistinct{} distinct models) against filename and whole-file hash baselines; every downloaded file matched its vendor-published hash.
 
-\noindent\textbf{``What does it add over other verifiers?''} (1) It names the lying database record (\texttt{SBOM-DEVICE-\allowbreak DB-CONFLICT}) instead of only bypassing it, and it detects 1-byte patches on opkg images, which carry no file digests. (2) CBOM detection is measured against manual labels on four images, not checked for self-consistency. (3) AI-BOM claims are tested on models carved from shipping firmware and matched to the published files by hash, not by file presence. (4) It covers apk-based OpenWrt 25.12 and the full SBOM-quality layer (schema, NTIA elements, SPDX licences, identifiers, dependency graph). (5) Its real-data study separates out-of-scope omissions from true defects, using the vendor's own build recipes as the ground truth.
+\noindent\textbf{``The 534 omissions are a scope difference.''} Agreed and measured (RQ1): all are device-recipe packages. The defects are the wrong versions and the undeclared bundled crypto library.
+
+\noindent\textbf{``Does it fit the SafeIoT pipeline? Can I check it in one command?''} \texttt{pipeline/} mirrors the four stages; \texttt{sh pipeline/pipeline\_harness/bomcheck-iot/run.sh} goes from a fresh clone to \texttt{PASS}, including three tampered copies (SSH server omitted with the database edited to agree, the same with the database deleted, a 1-byte patch) that trusting the database misses and \texttt{--reference} finds.
+
+\section{Taxonomy and Fault Benchmark}
+\label{app:tables}
+\begin{table*}[t]
+\caption{Verification taxonomy, generated from the tool's rule table (A = automated, R = needs review, U = unverifiable). ``real'' = findings on the \nImages{} official OpenWrt images with their published SBOMs (database mode).}
+\label{tab:tax}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{taxonomy_table.tex}
+\end{table*}
+The fault benchmark (\texttt{bench/faultbench.py}, measured with CBOM rule version~1) covers \benchFaults{} faults of \benchClasses{} classes in \benchCases{} variants plus \benchHard{} harder evasions; its gold BOMs come from our extraction, so it measures rule conformance, not extraction. \tool{} finds all standard faults without a false positive, detects \hardDet{} evasions and flags \hardFlagTotal{} more as unverifiable.
 
 \section{Reproducing the Results}
 From the repository root (the full list is in \texttt{REPRODUCE.md}):
@@ -311,9 +268,10 @@ sh pipeline/pipeline_harness/bomcheck-iot/run.sh          # one-command proof
 python3 scripts/fetch_openwrt.py --heldout data/openwrt-heldout
 python3 bench/advbench.py data/openwrt-heldout/corpus.json \
     results/adv_heldout work/adv 6 --ref-cache ref-cache
-python3 bench/advreport.py results/adv_heldout --json results/adv_heldout.json
-python3 scripts/cbom_label_all.py ...   # see REPRODUCE.md
-python3 scripts/edgeai_study.py --data data/edgeai --out results/edgeai.json
+python3 bench/cleanctl.py results/cleanctl.json data/*/corpus.json \
+    --work work/clean --ref-cache ref-cache
+python3 scripts/cbom_label_v2.py --out results/cbom_all_v2.json
+python3 -I scripts/edgeai_scale.py --data data/edgeai2 --out results/edgeai2.json
 \end{verbatim}
 }
 \end{document}

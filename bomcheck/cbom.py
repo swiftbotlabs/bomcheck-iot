@@ -9,6 +9,7 @@ import json
 import os
 import re
 
+from . import cbom_ext as X
 from .evidence import Evidence, RULES
 from .findings import Finding
 from .sbomcheck import upstream
@@ -134,6 +135,20 @@ def discover(ev: Evidence, as_of: dt.datetime | None = None, rules=None) -> dict
             a["occ"][user] = (src, role)
 
     sym_rules = sorted(rules["symbols"].items(), key=lambda kv: -len(kv[0]))
+    v2 = rules.get("v2")
+    if v2:
+        tokmap = v2["symbol_tokens"]["map"]
+        tokstop = set(v2["symbol_tokens"].get("stop", []))
+        kleaves = {k.encode(): a for k, a in v2["kernel_api_leaves"].items() if not k.startswith("_")}
+        ksyms = {k: a for k, a in v2["kernel_lib_symbols"].items() if not k.startswith("_")}
+        suite_rx = [(re.compile(k.encode()), a) for k, a in v2["tls_suite_names"].items() if not k.startswith("_")]
+        tables = {a: [b"".join(bytes.fromhex(w) for w in ws), b"".join(bytes.fromhex(w)[::-1] for w in ws)]
+                  for a, ws in v2["tables"].items() if not a.startswith("_")}
+        imm = {a: spec for a, spec in v2["immediate_constants"].items() if not a.startswith("_")}
+        exec_tools = {b"\0" + k.encode() + b"\0": a for k, a in v2["exec_tools"]["tools"].items()}
+        exec_imports = set(v2["exec_tools"]["exec_imports"])
+        script_rx = [(re.compile(k.encode()), a) for k, a in v2["script_rules"].items() if not k.startswith("_")]
+        ctx_rules = [(re.compile(c["token"]), re.compile(c["context"]), c["lines"], c["alg"]) for c in v2["script_context_rules"]]
     str_paths = re.compile(rules.get("string_paths", "."))
     for path, info in ev.elfs.items():
         for role, syms in (("uses", info.imported), ("provides", info.defined)):
@@ -142,6 +157,16 @@ def discover(ev: Evidence, as_of: dt.datetime | None = None, rules=None) -> dict
                     if s.startswith(pre):
                         add(alg, path, "symbol:" + pre, role)
                         break
+                else:
+                    if v2:
+                        alg = X.symbol_token_alg(s, tokmap, tokstop)
+                        if alg:
+                            add(alg, path, "symbol-token:" + s, role)
+        if v2:
+            for ss in v2.get("symbol_sets", []):
+                for role, syms in (("uses", info.imported), ("provides", info.defined)):
+                    if all(n in syms for n in ss["all"]):
+                        add(ss["alg"], path, "symbol-set:" + "+".join(ss["all"]), role)
     root = ev.root
     for path, rec in ev.files.items():
         full = os.path.join(root, path)
@@ -172,6 +197,28 @@ def discover(ev: Evidence, as_of: dt.datetime | None = None, rules=None) -> dict
                 km = rules["kmods"][base[:-3]]
                 for alg in (km if isinstance(km, list) else [km]):
                     add(alg, path, "kmod", "provides")
+            if v2:
+                if base.endswith(".ko"):
+                    for alg, nm in X.kernel_api_algs(data, kleaves).items():
+                        add(alg, path, "kernel-api:" + nm, "provides" if b"alias=crypto-" in data else "uses")
+                    for alg, nm in X.kernel_symbol_algs(data, ksyms).items():
+                        add(alg, path, "kernel-sym:" + nm, "provides")
+                mach = linked.machine if linked is not None else "?"
+                endian = linked.endian if linked is not None else "<"
+                for alg, spec in imm.items():
+                    if X.windowed_constants(data, spec, mach, endian):
+                        add(alg, path, "round-constants", "uses")
+                for alg, alts in tables.items():
+                    if any(a in data for a in alts):
+                        add(alg, path, "table", "uses")
+                for rx, alg in suite_rx:
+                    m = rx.search(data)
+                    if m:
+                        add(alg, path, "tls-suite:" + m.group(0).decode("latin-1"), "provides")
+                if linked is not None and exec_imports & linked.imported:
+                    for needle, alg in exec_tools.items():
+                        if needle in data:
+                            add(alg, path, "exec:" + needle.strip(b"\0").decode(), "uses")
             for oid, alg in rules.get("oid_names", {}).items():
                 if oid.encode() in data:
                     add(alg, path, "oid:" + oid, "provides")
@@ -182,9 +229,25 @@ def discover(ev: Evidence, as_of: dt.datetime | None = None, rules=None) -> dict
         elif kind == "script" and rec["size"] < 1 << 20:
             sc = rules.get("script_ciphers")
             data = open(full, "rb").read()
-            for rx, alg in rules.get("script_tools", {}).items():
-                if re.search(rx.encode(), data):
-                    add(alg, path, "script-tool:" + rx)
+            if v2 and v2.get("script_for_list_excluded"):
+                lines = X.logical_lines(data.decode("latin-1"))
+                for rx, alg in rules.get("script_tools", {}).items():
+                    r_ = re.compile(rx)
+                    if any(not X.in_for_wordlist(ln, m.start()) for ln in lines for m in r_.finditer(ln)):
+                        add(alg, path, "script-tool:" + rx)
+                for r_, alg in script_rx:
+                    m = r_.search(data)
+                    if m:
+                        add(alg, path, "script-rule:" + m.group(0).decode("latin-1"))
+                for tok, ctx, k, alg in ctx_rules:
+                    for i, ln in enumerate(lines):
+                        if tok.search(ln) and X.near_lines(lines, i, ctx, k):
+                            add(alg, path, "script-context:" + ln.strip()[:60])
+                            break
+            else:
+                for rx, alg in rules.get("script_tools", {}).items():
+                    if re.search(rx.encode(), data):
+                        add(alg, path, "script-tool:" + rx)
             if sc:
                 for m in re.finditer(sc["regex"].encode(), data):
                     ciph = (m.group(1) or m.group(2) or b"").decode().lower()
@@ -221,6 +284,17 @@ def discover(ev: Evidence, as_of: dt.datetime | None = None, rules=None) -> dict
                     ver = h.version
             out["providers"][prov] = {"files": files, "version": ver,
                                       "unowned": [f for f in files if ev.files.get(f, {}).get("owner") is None]}
+    if v2:
+        ko_algs = {}
+        for alg, a in out["algorithms"].items():
+            for user in a["occ"]:
+                if user.endswith(".ko") and user.startswith("lib/modules/"):
+                    ko_algs.setdefault(X.ko_name(user), set()).add(alg)
+        for path, rec in ev.files.items():
+            if path.startswith(tuple(v2["modules_d"]["dirs"])) and rec["size"] < 1 << 16:
+                for name in X.modules_d_names(open(os.path.join(root, path), "rb").read()):
+                    for alg in sorted(ko_algs.get(name, ())):
+                        add(alg, path, "modules.d:" + name, "uses")
     for alg, a in list(out["algorithms"].items()):
         for user, (src, role) in list(a["occ"].items()):
             if alg in rules.get("implies_uses_only", []) and role != "uses":

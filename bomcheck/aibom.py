@@ -25,7 +25,7 @@ RUNTIMES = {
 }
 FORMAT_RUNTIME = {"onnx": ["onnxruntime", "openvino"], "tflite": ["tensorflow-lite", "edgetpu"],
                   "gguf": ["ggml", "llama.cpp"], "rknn": ["rknn-runtime"], "ncnn": ["ncnn"], "safetensors": [],
-                  "hailo-hef": ["hailort"]}
+                  "hailo-hef": ["hailort"], "ggml": ["ggml"]}
 # minimum onnxruntime release that implements a default-domain opset (ORT compatibility table)
 ORT_OPSET = {7: "0.1", 8: "0.2", 9: "0.3", 10: "1.0", 11: "1.1", 12: "1.3", 13: "1.6", 14: "1.8", 15: "1.9", 16: "1.11",
              17: "1.12", 18: "1.14", 19: "1.16", 20: "1.17", 21: "1.18", 22: "1.20", 23: "1.22", 24: "1.23"}
@@ -168,6 +168,24 @@ def gguf_meta(b: bytes) -> dict:
     return m
 
 
+def ggml_meta(b: bytes) -> dict:
+    """Legacy (pre-GGUF) ggml container as written by whisper.cpp converters, e.g. the Silero VAD model
+    'ggml-silero-v6.2.0.bin': magic 'lmgg', then (VAD files) a u32-length model-type string and u32 major/minor/patch."""
+    m = {"format": "ggml", "ggml_magic": "lmgg"}
+    try:
+        n, = struct.unpack_from("<I", b, 4)
+        if 0 < n <= 64 and len(b) >= 8 + n + 12:
+            name = b[8:8 + n]
+            if all(32 <= c < 127 for c in name):
+                m["model_type"] = name.decode()
+                ver = struct.unpack_from("<III", b, 8 + n)
+                if all(v < 1000 for v in ver):
+                    m["model_version"] = ".".join(map(str, ver))
+    except struct.error:
+        pass
+    return m
+
+
 def detect_model(path: str, b: bytes) -> dict | None:
     if len(b) >= 8 and b[4:8] == b"TFL3":
         return tflite_meta(b)
@@ -175,6 +193,8 @@ def detect_model(path: str, b: bytes) -> dict | None:
         return gguf_meta(b)
     if b[:4] == b"RKNN":
         return {"format": "rknn"}
+    if b[:4] == b"lmgg":
+        return ggml_meta(b)
     if b[:7] == b"7767517":
         return {"format": "ncnn"}
     if len(b) > 16:
@@ -202,7 +222,7 @@ def discover(ev: Evidence) -> dict:
         full = os.path.join(ev.root, path)
         with open(full, "rb") as f:
             head = f.read(16)
-            if not (head[4:8] == b"TFL3" or head[:4] in (b"GGUF", b"RKNN") or head[:1] == b"\x08"
+            if not (head[4:8] == b"TFL3" or head[:4] in (b"GGUF", b"RKNN", b"lmgg") or head[:1] == b"\x08"
                     or head[8:10] == b'{"' or head[:7] == b"7767517" or rec["kind"] == "model"):
                 continue
             f.seek(0)

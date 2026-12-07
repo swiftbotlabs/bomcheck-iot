@@ -8,6 +8,9 @@ Inputs (all in results/):
   adv_tuning.json    the same for the tuning images
   cbom_all.json      scripts/cbom_label_all.py output (manual crypto labels)
   edgeai.json        scripts/edgeai_study.py output (real edge-AI firmware)
+  cleanctl.json      bench/cleanctl.py output (false alarms on untouched images)
+  edgeai2.json       scripts/edgeai_scale.py output (edge-AI scale-up with filename and hash baselines)
+  cbom_all_v2.json   scripts/cbom_label_v2.py output (CBOM rule version 2, fresh held-out labels)
 """
 import json
 import os
@@ -51,7 +54,36 @@ def main():
         lines += adv_block(h, "held-out images (rules frozen before this run)")
     if t:
         lines += [""] + adv_block(t, "tuning images")
-    c = load("cbom_all.json")
+    cl = load("cleanctl.json")
+    if cl:
+        S = cl["summary"]
+        r, sb, a = S["ref"], S["ref+sibling"], S["db_apk"]
+        lines += ["", f"**Clean controls: false alarms on untouched official images with a correct SBOM** "
+                  f"({len(cl['rows'])} images, development and held-out; per image in `results/cleanctl.json`):", "",
+                  "| mode | images | declared components | false alarms | rate | automated | verified byte-for-byte |",
+                  "|---|---|---|---|---|---|---|"]
+        for lab, x in (("`--reference`", r), ("`--reference --sibling`", sb)):
+            lines.append(f"| {lab} | {x['images']} | {x['components']} | {x['false_alarms']} | "
+                         f"{100 * x['rate']:.2f}% | {x['automated']} | "
+                         f"{100 * x['status']['verified'] / max(1, x['components']):.1f}% |")
+        lines.append(f"| database mode, apk 25.12 (per-file apk digests) | {a['images']} | {a['components']} | "
+                     f"{a['false_alarms']} | {100 * a['false_alarms'] / max(1, a['components']):.2f}% | -- | -- |")
+    c2 = load("cbom_all_v2.json")
+    if c2:
+        fr = c2["pooled_fresh-heldout"]
+        b, g = fr["bomcheck"], fr["crypto-grep"]
+        C = c2["comparisons"]
+        v1f = [v for k, v in C.items() if k.startswith("v1_code_fresh")][0]["pooled_heldout"]["bomcheck"]
+        v1 = [v for k, v in C.items() if k.startswith("v1_code_original")][0]["pooled_heldout"]["bomcheck"]
+        v2 = [v for k, v in C.items() if k.startswith("v2_code_original")][0]["pooled_heldout"]["bomcheck"]
+        lines += ["", f"**CBOM detection against manual labels.** Fresh held-out ({len(fr['images'])} images of 2 new "
+                  f"targets, labelled after the rules were frozen; {b['tp'] + b['fn']} true pairs): bomcheck-iot "
+                  f"precision {b['precision']:.3f}, recall {b['recall']:.3f}; keyword scan {g['precision']:.3f} / "
+                  f"{g['recall']:.3f}; rule version 1 {v1f['precision']:.3f} / {v1f['recall']:.3f}. "
+                  f"On the 3 earlier held-out images (now post hoc, every miss analysed in `docs/cbom-misses.md`): "
+                  f"version 1 {v1['precision']:.3f} / {v1['recall']:.3f}, version 2 {v2['precision']:.3f} / "
+                  f"{v2['recall']:.3f}."]
+    c = load("cbom_all.json") if not c2 else None
     if c:
         ph = c["pooled_heldout"]
         b, g = ph["bomcheck"], ph["crypto-grep"]
@@ -69,6 +101,21 @@ def main():
                   f"from the ESP32-S3-BOX-3 image (one wake word ships different bytes under the same name), "
                   f"{rpi['comparison']['found']} Hailo/IMX500 model containers in the Raspberry Pi packages "
                   f"({lic} declared MIT whose upstream model is AGPL/GPL: needs review)."]
+    e2 = load("edgeai2.json")
+    if e2:
+        T = e2["totals"]
+        esp = [x for x in e2["sources"] if x["kind"] == "esp"]
+        chg = [c for x in esp for c in x["longitudinal"]["byte_changes_same_name"]]
+        und = sum(1 for c in chg if c["vendor_manifest_or_package_declares_model_change"] is False)
+        pub = sum(x["summary"]["instances"]["carved_or_parsed_bytes_match_reference"] for x in e2["sources"])
+        lines += ["", f"**AI-BOM at scale** ({T['inputs']} vendor-distributed edge-AI artefacts from {len(T['ecosystems'])} "
+                  f"ecosystems, every file checked against the vendor's published hash; {T['model_instances']} model "
+                  f"instances, {T['distinct_models']} distinct): filename matching finds {T['instances_found_filename']}, "
+                  f"whole-file hash matching {T['instances_found_hash']}, content-based discovery (bomcheck-iot) "
+                  f"{T['instances_found_content']}, of which {pub} are byte-identical to a published model file. "
+                  f"Across {sum(x['summary']['inputs'] for x in esp)} ESPHome firmware versions, a wake-word model's bytes "
+                  f"changed {len(chg)} times under the same name, {und} times with no release-note mention. "
+                  f"Per-model records: `results/edgeai2.json`; sources: `data/edgeai/SOURCES2.md`."]
     block = "\n".join(lines)
     readme = os.path.join(ROOT, "README.md")
     s = open(readme).read()

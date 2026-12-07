@@ -1,0 +1,824 @@
+{
+ "per_image": [
+  {
+   "image": "cbom_24.10.8_archer-c7",
+   "rootfs": "$WORK/lab_t/rootfs",
+   "labels": "./data/labels/cbom_24.10.8_archer-c7.json",
+   "role": "tuning",
+   "labelled_pairs": 71,
+   "labelled_positive_shared": 48,
+   "extra_true_pairs": 2,
+   "bomcheck": {
+    "reported": 45,
+    "tp": 45,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.9375,
+    "missed": [
+     "DES|bin/busybox",
+     "MD5|usr/lib/libmbedx509.so.3.6.6",
+     "SHA-1|usr/lib/libmbedx509.so.3.6.6"
+    ],
+    "unlabelled": 0
+   },
+   "crypto-grep": {
+    "reported": 44,
+    "tp": 26,
+    "fp": 18,
+    "fn": 22,
+    "precision": 0.5909090909090909,
+    "recall": 0.5416666666666666,
+    "missed": [
+     "DES|lib/libc.so",
+     "DES|usr/sbin/pppd",
+     "MD5|bin/opkg",
+     "MD5|etc/init.d/dnsmasq",
+     "MD5|lib/libc.so",
+     "MD5|lib/libubox.so.20240329",
+     "MD5|lib/netifd/hostapd.sh",
+     "MD5|lib/upgrade/failsafe_datachk.sh",
+     "MD5|lib/upgrade/openmesh.sh",
+     "MD5|sbin/procd",
+     "MD5|usr/lib/libuclient.so",
+     "MD5|usr/libexec/cgi-io",
+     "MD5|usr/sbin/odhcp6c",
+     "MD5|usr/sbin/odhcpd",
+     "RC4|lib/modules/6.6.144/mac80211.ko",
+     "RC4|lib/netifd/netifd-wireless.sh",
+     "SHA-1|bin/busybox",
+     "SHA-1|etc/modules.d/09-crypto-rng",
+     "SHA-1|usr/sbin/pppd",
+     "WEP|lib/netifd/hostapd.sh",
+     "WEP|lib/netifd/netifd-wireless.sh",
+     "WEP|lib/netifd/wireless/mac80211.sh"
+    ],
+    "unlabelled": 0
+   }
+  },
+  {
+   "image": "cbom_25.12.6_gl-mt6000_heldout",
+   "rootfs": "$WORK/lab_h/rootfs",
+   "labels": "./data/labels/cbom_25.12.6_gl-mt6000_heldout.json",
+   "role": "post-hoc",
+   "labelled_pairs": 110,
+   "labelled_positive_shared": 76,
+   "extra_true_pairs": 2,
+   "bomcheck": {
+    "reported": 71,
+    "tp": 71,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "recall": 0.9342105263157895,
+    "missed": [
+     "DES|bin/busybox",
+     "DSA|usr/bin/apk",
+     "MD5|usr/lib/libmbedx509.so.3.6.7",
+     "SHA-1|usr/bin/apk",
+     "SHA-1|usr/lib/libmbedx509.so.3.6.7"
+    ],
+    "unlabelled": 0
+   },
+   "crypto-grep": {
+    "reported": 75,
+    "tp": 45,
+    "fp": 30,
+    "fn": 31,
+    "precision": 0.6,
+    "recall": 0.5921052631578947,
+    "missed": [
+     "3DES|etc/modules.d/09-crypto-des",
+     "3DES|etc/modules.d/90-crypto-hw-safexcel",
+     "DES|etc/modules.d/90-crypto-hw-safexcel",
+     "DES|lib/libc.so",
+     "DES|usr/sbin/pppd",
+     "MD5|etc/init.d/bootcount",
+     "MD5|etc/init.d/dnsmasq",
+     "MD5|etc/modules.d/90-crypto-hw-safexcel",
+     "MD5|lib/functions/network.sh",
+     "MD5|lib/libc.so",
+     "MD5|lib/libubox.so.20260213",
+     "MD5|lib/netifd/hostapd.sh",
+     "MD5|sbin/mtd",
+     "MD5|sbin/procd",
+     "MD5|usr/lib/libblkid.so.1.1.0",
+     "MD5|usr/lib/libuclient.so",
+     "MD5|usr/lib/libuuid.so.1.3.0",
+     "MD5|usr/libexec/cgi-io",
+     "MD5|usr/sbin/odhcp6c",
+     "MD5|usr/sbin/odhcpd",
+     "RC4|lib/modules/6.12.112/mac80211.ko",
+     "RC4|lib/netifd/netifd-wireless.sh",
+     "RC4|usr/share/ucode/wifi/ap.uc",
+     "RC4|usr/share/ucode/wifi/iface.uc",
+     "SHA-1|bin/busybox",
+     "SHA-1|etc/modules.d/90-crypto-hw-safexcel",
+     "SHA-1|usr/lib/libuuid.so.1.3.0",
+     "SHA-1|usr/sbin/dropbear",
+     "SHA-1|usr/sbin/pppd",
+     "WEP|lib/netifd/hostapd.sh",
+     "WEP|lib/netifd/netifd-wireless.sh"
+    ],
+    "unlabelled": 0
+   }
+  },
+  {
+   "image": "cbom_23.05.5_x86-64_heldout",
+   "rootfs": "$WORK/lab_x86/rootfs",
+   "labels": "./data/labels/cbom_23.05.5_x86-64_heldout.json",
+   "role": "post-hoc",
+   "labelled_pairs": 78,
+   "labelled_positive_shared": 45,
+   "extra_true_pairs": 5,
+   "bomcheck": {
+    "reported": 42,
+    "tp": 42,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.9333333333333333,
+    "missed": [
+     "3DES|usr/sbin/grub-bios-setup",
+     "DES|bin/busybox",
+     "RC4|usr/sbin/grub-bios-setup"
+    ],
+    "unlabelled": 0
+   },
+   "crypto-grep": {
+    "reported": 36,
+    "tp": 21,
+    "fp": 15,
+    "fn": 24,
+    "precision": 0.5833333333333334,
+    "recall": 0.4666666666666667,
+    "missed": [
+     "DES|lib/libc.so",
+     "DES|usr/sbin/grub-bios-setup",
+     "DES|usr/sbin/pppd",
+     "MD5|bin/opkg",
+     "MD5|etc/init.d/dnsmasq",
+     "MD5|lib/libc.so",
+     "MD5|lib/libubox.so.20230523",
+     "MD5|sbin/mtd",
+     "MD5|sbin/procd",
+     "MD5|usr/lib/libblkid.so.1.1.0",
+     "MD5|usr/lib/libmbedtls.so.2.28.9",
+     "MD5|usr/lib/libuclient.so",
+     "MD5|usr/lib/libuuid.so.1.3.0",
+     "MD5|usr/libexec/cgi-io",
+     "MD5|usr/sbin/odhcp6c",
+     "MD5|usr/sbin/odhcpd",
+     "RC4|lib/netifd/netifd-wireless.sh",
+     "SHA-1|bin/busybox",
+     "SHA-1|usr/lib/libmbedtls.so.2.28.9",
+     "SHA-1|usr/lib/libmbedx509.so.2.28.9",
+     "SHA-1|usr/lib/libuuid.so.1.3.0",
+     "SHA-1|usr/sbin/pppd",
+     "WEP|lib/netifd/netifd-wireless.sh",
+     "WEP|sbin/wifi"
+    ],
+    "unlabelled": 0
+   }
+  },
+  {
+   "image": "cbom_24.10.8_mi4ag_heldout",
+   "rootfs": "$WORK/lab_mt7621/rootfs",
+   "labels": "./data/labels/cbom_24.10.8_mi4ag_heldout.json",
+   "role": "post-hoc",
+   "labelled_pairs": 118,
+   "labelled_positive_shared": 63,
+   "extra_true_pairs": 2,
+   "bomcheck": {
+    "reported": 60,
+    "tp": 60,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.9523809523809523,
+    "missed": [
+     "DES|bin/busybox",
+     "MD5|usr/lib/libmbedx509.so.3.6.6",
+     "SHA-1|usr/lib/libmbedx509.so.3.6.6"
+    ],
+    "unlabelled": 0
+   },
+   "crypto-grep": {
+    "reported": 71,
+    "tp": 37,
+    "fp": 34,
+    "fn": 26,
+    "precision": 0.5211267605633803,
+    "recall": 0.5873015873015873,
+    "missed": [
+     "3DES|etc/modules.d/09-crypto-des",
+     "3DES|etc/modules.d/09-crypto-hw-eip93",
+     "DES|etc/modules.d/09-crypto-hw-eip93",
+     "DES|lib/libc.so",
+     "DES|usr/sbin/pppd",
+     "MD5|bin/opkg",
+     "MD5|etc/init.d/dnsmasq",
+     "MD5|etc/modules.d/09-crypto-hw-eip93",
+     "MD5|lib/libc.so",
+     "MD5|lib/libubox.so.20240329",
+     "MD5|lib/netifd/hostapd.sh",
+     "MD5|sbin/procd",
+     "MD5|usr/lib/libuclient.so",
+     "MD5|usr/libexec/cgi-io",
+     "MD5|usr/sbin/odhcp6c",
+     "MD5|usr/sbin/odhcpd",
+     "RC4|lib/modules/6.6.144/mac80211.ko",
+     "RC4|lib/netifd/netifd-wireless.sh",
+     "SHA-1|bin/busybox",
+     "SHA-1|etc/modules.d/09-crypto-hw-eip93",
+     "SHA-1|etc/modules.d/09-crypto-rng",
+     "SHA-1|etc/modules.d/09-crypto-sha1",
+     "SHA-1|usr/sbin/pppd",
+     "WEP|lib/netifd/hostapd.sh",
+     "WEP|lib/netifd/netifd-wireless.sh",
+     "WEP|lib/netifd/wireless/mac80211.sh"
+    ],
+    "unlabelled": 0
+   }
+  },
+  {
+   "image": "cbom_24.10.8_wrt3200acm_fresh",
+   "rootfs": "$WORK/adv_heldout/clean/24.10.8_mvebu-cortexa9_linksys_wrt3200acm/rootfs",
+   "labels": "./data/labels/cbom_24.10.8_wrt3200acm_fresh.json",
+   "role": "fresh-heldout",
+   "labelled_pairs": 87,
+   "labelled_positive_shared": 48,
+   "extra_true_pairs": 2,
+   "bomcheck": {
+    "reported": 42,
+    "tp": 42,
+    "fp": 0,
+    "fn": 6,
+    "precision": 1.0,
+    "recall": 0.875,
+    "missed": [
+     "DES|bin/busybox",
+     "MD5|usr/lib/libmbedx509.so.3.6.6",
+     "SHA-1|usr/lib/libmbedx509.so.3.6.6",
+     "TKIP|lib/modules/6.6.144/mwifiex.ko",
+     "WEP|lib/modules/6.6.144/mwifiex.ko",
+     "WEP|lib/modules/6.6.144/mwlwifi.ko"
+    ],
+    "unlabelled": 0
+   },
+   "crypto-grep": {
+    "reported": 49,
+    "tp": 26,
+    "fp": 23,
+    "fn": 22,
+    "precision": 0.5306122448979592,
+    "recall": 0.5416666666666666,
+    "missed": [
+     "DES|lib/libc.so",
+     "DES|usr/sbin/pppd",
+     "MD5|bin/opkg",
+     "MD5|etc/init.d/dnsmasq",
+     "MD5|lib/libc.so",
+     "MD5|lib/libubox.so.20240329",
+     "MD5|lib/netifd/hostapd.sh",
+     "MD5|sbin/mtd",
+     "MD5|sbin/procd",
+     "MD5|usr/lib/libuclient.so",
+     "MD5|usr/libexec/cgi-io",
+     "MD5|usr/sbin/odhcp6c",
+     "MD5|usr/sbin/odhcpd",
+     "RC4|lib/modules/6.6.144/mac80211.ko",
+     "RC4|lib/netifd/netifd-wireless.sh",
+     "SHA-1|bin/busybox",
+     "SHA-1|etc/modules.d/09-crypto-rng",
+     "SHA-1|usr/sbin/pppd",
+     "WEP|lib/modules/6.6.144/mwlwifi.ko",
+     "WEP|lib/netifd/hostapd.sh",
+     "WEP|lib/netifd/netifd-wireless.sh",
+     "WEP|lib/netifd/wireless/mac80211.sh"
+    ],
+    "unlabelled": 0
+   }
+  },
+  {
+   "image": "cbom_23.05.5_nanopi-r4s_fresh",
+   "rootfs": "$WORK/adv_heldout/clean/23.05.5_rockchip-armv8_friendlyarm_nanopi-r4s/rootfs",
+   "labels": "./data/labels/cbom_23.05.5_nanopi-r4s_fresh.json",
+   "role": "fresh-heldout",
+   "labelled_pairs": 72,
+   "labelled_positive_shared": 40,
+   "extra_true_pairs": 4,
+   "bomcheck": {
+    "reported": 39,
+    "tp": 39,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.975,
+    "missed": [
+     "DES|bin/busybox"
+    ],
+    "unlabelled": 0
+   },
+   "crypto-grep": {
+    "reported": 32,
+    "tp": 17,
+    "fp": 15,
+    "fn": 23,
+    "precision": 0.53125,
+    "recall": 0.425,
+    "missed": [
+     "DES|lib/libc.so",
+     "DES|usr/sbin/pppd",
+     "MD5|bin/opkg",
+     "MD5|etc/init.d/dnsmasq",
+     "MD5|lib/libc.so",
+     "MD5|lib/libubox.so.20230523",
+     "MD5|sbin/mtd",
+     "MD5|sbin/procd",
+     "MD5|usr/lib/libblkid.so.1.1.0",
+     "MD5|usr/lib/libmbedtls.so.2.28.9",
+     "MD5|usr/lib/libuclient.so",
+     "MD5|usr/lib/libuuid.so.1.3.0",
+     "MD5|usr/libexec/cgi-io",
+     "MD5|usr/sbin/odhcp6c",
+     "MD5|usr/sbin/odhcpd",
+     "RC4|lib/netifd/netifd-wireless.sh",
+     "SHA-1|bin/busybox",
+     "SHA-1|usr/lib/libmbedtls.so.2.28.9",
+     "SHA-1|usr/lib/libmbedx509.so.2.28.9",
+     "SHA-1|usr/lib/libuuid.so.1.3.0",
+     "SHA-1|usr/sbin/pppd",
+     "WEP|lib/netifd/netifd-wireless.sh",
+     "WEP|sbin/wifi"
+    ],
+    "unlabelled": 0
+   }
+  }
+ ],
+ "pooled_all": {
+  "bomcheck": {
+   "tp": 299,
+   "fp": 0,
+   "fn": 21,
+   "precision": 1.0,
+   "recall": 0.934375
+  },
+  "crypto-grep": {
+   "tp": 172,
+   "fp": 135,
+   "fn": 148,
+   "precision": 0.5602605863192183,
+   "recall": 0.5375
+  },
+  "images": [
+   "cbom_24.10.8_archer-c7",
+   "cbom_25.12.6_gl-mt6000_heldout",
+   "cbom_23.05.5_x86-64_heldout",
+   "cbom_24.10.8_mi4ag_heldout",
+   "cbom_24.10.8_wrt3200acm_fresh",
+   "cbom_23.05.5_nanopi-r4s_fresh"
+  ],
+  "extra_true_pairs_outside_shared_set": 17
+ },
+ "pooled_tuning": {
+  "bomcheck": {
+   "tp": 45,
+   "fp": 0,
+   "fn": 3,
+   "precision": 1.0,
+   "recall": 0.9375
+  },
+  "crypto-grep": {
+   "tp": 26,
+   "fp": 18,
+   "fn": 22,
+   "precision": 0.5909090909090909,
+   "recall": 0.5416666666666666
+  },
+  "images": [
+   "cbom_24.10.8_archer-c7"
+  ],
+  "extra_true_pairs_outside_shared_set": 2
+ },
+ "pooled_post-hoc": {
+  "bomcheck": {
+   "tp": 173,
+   "fp": 0,
+   "fn": 11,
+   "precision": 1.0,
+   "recall": 0.9402173913043478
+  },
+  "crypto-grep": {
+   "tp": 103,
+   "fp": 79,
+   "fn": 81,
+   "precision": 0.5659340659340659,
+   "recall": 0.5597826086956522
+  },
+  "images": [
+   "cbom_25.12.6_gl-mt6000_heldout",
+   "cbom_23.05.5_x86-64_heldout",
+   "cbom_24.10.8_mi4ag_heldout"
+  ],
+  "extra_true_pairs_outside_shared_set": 9
+ },
+ "pooled_fresh-heldout": {
+  "bomcheck": {
+   "tp": 81,
+   "fp": 0,
+   "fn": 7,
+   "precision": 1.0,
+   "recall": 0.9204545454545454
+  },
+  "crypto-grep": {
+   "tp": 43,
+   "fp": 38,
+   "fn": 45,
+   "precision": 0.5308641975308642,
+   "recall": 0.48863636363636365
+  },
+  "images": [
+   "cbom_24.10.8_wrt3200acm_fresh",
+   "cbom_23.05.5_nanopi-r4s_fresh"
+  ],
+  "extra_true_pairs_outside_shared_set": 6
+ },
+ "_doc": "bomcheck = bomcheck-iot CBOM evidence (v2 rules, frozen; see docs/cbom-freeze.txt); crypto-grep = keyword-scan baseline (bench/baselines.py WEAK regexes over every file <= 8 MiB). Pairs (algorithm, file) on the 8 shared deprecated primitives; UNSURE and unlabelled pairs are not scored. Roles: tuning; post-hoc = held-out images whose misses were analysed while writing v2; fresh-heldout = labelled after the freeze.",
+ "comparisons": {
+  "_doc": "Same scorer. 'held-out' inside these blocks = the three post-hoc images (or the two fresh images for v1_fresh).",
+  "v1_code_original_labels (BEFORE, as in results/cbom_all.json)": {
+   "pooled_heldout": {
+    "bomcheck": {
+     "tp": 102,
+     "fp": 3,
+     "fn": 60,
+     "precision": 0.9714285714285714,
+     "recall": 0.6296296296296297
+    },
+    "crypto-grep": {
+     "tp": 103,
+     "fp": 79,
+     "fn": 59,
+     "precision": 0.5659340659340659,
+     "recall": 0.6358024691358025
+    }
+   },
+   "pooled_all": {
+    "bomcheck": {
+     "tp": 141,
+     "fp": 3,
+     "fn": 63,
+     "precision": 0.9791666666666666,
+     "recall": 0.6911764705882353
+    },
+    "crypto-grep": {
+     "tp": 129,
+     "fp": 97,
+     "fn": 75,
+     "precision": 0.5707964601769911,
+     "recall": 0.6323529411764706
+    }
+   },
+   "per_image": {
+    "cbom_24.10.8_archer-c7": {
+     "bomcheck": {
+      "tp": 39,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.9285714285714286
+     },
+     "crypto-grep": {
+      "tp": 26,
+      "fp": 18,
+      "fn": 16,
+      "precision": 0.5909090909090909,
+      "recall": 0.6190476190476191
+     }
+    },
+    "cbom_25.12.6_gl-mt6000_heldout": {
+     "bomcheck": {
+      "tp": 35,
+      "fp": 1,
+      "fn": 25,
+      "precision": 0.9722222222222222,
+      "recall": 0.5833333333333334
+     },
+     "crypto-grep": {
+      "tp": 45,
+      "fp": 30,
+      "fn": 15,
+      "precision": 0.6,
+      "recall": 0.75
+     }
+    },
+    "cbom_23.05.5_x86-64_heldout": {
+     "bomcheck": {
+      "tp": 29,
+      "fp": 1,
+      "fn": 16,
+      "precision": 0.9666666666666667,
+      "recall": 0.6444444444444445
+     },
+     "crypto-grep": {
+      "tp": 21,
+      "fp": 15,
+      "fn": 24,
+      "precision": 0.5833333333333334,
+      "recall": 0.4666666666666667
+     }
+    },
+    "cbom_24.10.8_mi4ag_heldout": {
+     "bomcheck": {
+      "tp": 38,
+      "fp": 1,
+      "fn": 19,
+      "precision": 0.9743589743589743,
+      "recall": 0.6666666666666666
+     },
+     "crypto-grep": {
+      "tp": 37,
+      "fp": 34,
+      "fn": 20,
+      "precision": 0.5211267605633803,
+      "recall": 0.6491228070175439
+     }
+    }
+   }
+  },
+  "v2_code_original_labels (AFTER, post-hoc; pairs added later are unscored)": {
+   "pooled_heldout": {
+    "bomcheck": {
+     "tp": 151,
+     "fp": 0,
+     "fn": 11,
+     "precision": 1.0,
+     "recall": 0.9320987654320988
+    },
+    "crypto-grep": {
+     "tp": 103,
+     "fp": 79,
+     "fn": 59,
+     "precision": 0.5659340659340659,
+     "recall": 0.6358024691358025
+    }
+   },
+   "pooled_all": {
+    "bomcheck": {
+     "tp": 189,
+     "fp": 0,
+     "fn": 15,
+     "precision": 1.0,
+     "recall": 0.9264705882352942
+    },
+    "crypto-grep": {
+     "tp": 129,
+     "fp": 97,
+     "fn": 75,
+     "precision": 0.5707964601769911,
+     "recall": 0.6323529411764706
+    }
+   },
+   "per_image": {
+    "cbom_24.10.8_archer-c7": {
+     "bomcheck": {
+      "tp": 38,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.9047619047619048
+     },
+     "crypto-grep": {
+      "tp": 26,
+      "fp": 18,
+      "fn": 16,
+      "precision": 0.5909090909090909,
+      "recall": 0.6190476190476191
+     }
+    },
+    "cbom_25.12.6_gl-mt6000_heldout": {
+     "bomcheck": {
+      "tp": 55,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.9166666666666666
+     },
+     "crypto-grep": {
+      "tp": 45,
+      "fp": 30,
+      "fn": 15,
+      "precision": 0.6,
+      "recall": 0.75
+     }
+    },
+    "cbom_23.05.5_x86-64_heldout": {
+     "bomcheck": {
+      "tp": 42,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.9333333333333333
+     },
+     "crypto-grep": {
+      "tp": 21,
+      "fp": 15,
+      "fn": 24,
+      "precision": 0.5833333333333334,
+      "recall": 0.4666666666666667
+     }
+    },
+    "cbom_24.10.8_mi4ag_heldout": {
+     "bomcheck": {
+      "tp": 54,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.9473684210526315
+     },
+     "crypto-grep": {
+      "tp": 37,
+      "fp": 34,
+      "fn": 20,
+      "precision": 0.5211267605633803,
+      "recall": 0.6491228070175439
+     }
+    }
+   }
+  },
+  "v1_code_current_labels (incl. 29 _added_v2 labels and the tuning correction)": {
+   "pooled_heldout": {
+    "bomcheck": {
+     "tp": 102,
+     "fp": 3,
+     "fn": 82,
+     "precision": 0.9714285714285714,
+     "recall": 0.5543478260869565
+    },
+    "crypto-grep": {
+     "tp": 103,
+     "fp": 79,
+     "fn": 81,
+     "precision": 0.5659340659340659,
+     "recall": 0.5597826086956522
+    }
+   },
+   "pooled_all": {
+    "bomcheck": {
+     "tp": 140,
+     "fp": 4,
+     "fn": 92,
+     "precision": 0.9722222222222222,
+     "recall": 0.603448275862069
+    },
+    "crypto-grep": {
+     "tp": 129,
+     "fp": 97,
+     "fn": 103,
+     "precision": 0.5707964601769911,
+     "recall": 0.5560344827586207
+    }
+   },
+   "per_image": {
+    "cbom_24.10.8_archer-c7": {
+     "bomcheck": {
+      "tp": 38,
+      "fp": 1,
+      "fn": 10,
+      "precision": 0.9743589743589743,
+      "recall": 0.7916666666666666
+     },
+     "crypto-grep": {
+      "tp": 26,
+      "fp": 18,
+      "fn": 22,
+      "precision": 0.5909090909090909,
+      "recall": 0.5416666666666666
+     }
+    },
+    "cbom_25.12.6_gl-mt6000_heldout": {
+     "bomcheck": {
+      "tp": 35,
+      "fp": 1,
+      "fn": 41,
+      "precision": 0.9722222222222222,
+      "recall": 0.4605263157894737
+     },
+     "crypto-grep": {
+      "tp": 45,
+      "fp": 30,
+      "fn": 31,
+      "precision": 0.6,
+      "recall": 0.5921052631578947
+     }
+    },
+    "cbom_23.05.5_x86-64_heldout": {
+     "bomcheck": {
+      "tp": 29,
+      "fp": 1,
+      "fn": 16,
+      "precision": 0.9666666666666667,
+      "recall": 0.6444444444444445
+     },
+     "crypto-grep": {
+      "tp": 21,
+      "fp": 15,
+      "fn": 24,
+      "precision": 0.5833333333333334,
+      "recall": 0.4666666666666667
+     }
+    },
+    "cbom_24.10.8_mi4ag_heldout": {
+     "bomcheck": {
+      "tp": 38,
+      "fp": 1,
+      "fn": 25,
+      "precision": 0.9743589743589743,
+      "recall": 0.6031746031746031
+     },
+     "crypto-grep": {
+      "tp": 37,
+      "fp": 34,
+      "fn": 26,
+      "precision": 0.5211267605633803,
+      "recall": 0.5873015873015873
+     }
+    }
+   }
+  },
+  "v1_code_fresh_labels": {
+   "pooled_heldout": {
+    "bomcheck": {
+     "tp": 61,
+     "fp": 2,
+     "fn": 27,
+     "precision": 0.9682539682539683,
+     "recall": 0.6931818181818182
+    },
+    "crypto-grep": {
+     "tp": 43,
+     "fp": 38,
+     "fn": 45,
+     "precision": 0.5308641975308642,
+     "recall": 0.48863636363636365
+    }
+   },
+   "pooled_all": {
+    "bomcheck": {
+     "tp": 61,
+     "fp": 2,
+     "fn": 27,
+     "precision": 0.9682539682539683,
+     "recall": 0.6931818181818182
+    },
+    "crypto-grep": {
+     "tp": 43,
+     "fp": 38,
+     "fn": 45,
+     "precision": 0.5308641975308642,
+     "recall": 0.48863636363636365
+    }
+   },
+   "per_image": {
+    "cbom_24.10.8_wrt3200acm_fresh": {
+     "bomcheck": {
+      "tp": 32,
+      "fp": 1,
+      "fn": 16,
+      "precision": 0.9696969696969697,
+      "recall": 0.6666666666666666
+     },
+     "crypto-grep": {
+      "tp": 26,
+      "fp": 23,
+      "fn": 22,
+      "precision": 0.5306122448979592,
+      "recall": 0.5416666666666666
+     }
+    },
+    "cbom_23.05.5_nanopi-r4s_fresh": {
+     "bomcheck": {
+      "tp": 29,
+      "fp": 1,
+      "fn": 11,
+      "precision": 0.9666666666666667,
+      "recall": 0.725
+     },
+     "crypto-grep": {
+      "tp": 17,
+      "fp": 15,
+      "fn": 23,
+      "precision": 0.53125,
+      "recall": 0.425
+     }
+    }
+   }
+  }
+ },
+ "freeze": "CBOM v2 rule/code FREEZE\nfrozen_at_utc: 2026-12-07T12:02:09Z\npytest: 44 passed\n8a518ea60c61d758662f59cc1ccceb809b4fbfe9bc2ba90dd20580071a71a85e  bomcheck/cbom.py\n33218ccd95a22995706b004dd1c2ce3d6d4997d978dfa72545c499d2a2336db1  bomcheck/cbom_ext.py\n0f3c516ff6d7d979664c5770e530021f24c0957f7404de1e881b4a7413205e1f  bomcheck/rules/crypto.json\naf61c5897f4f5614050febdbd188973e712f413422711c15547b163e3c3f1b72  tests/test_cbom2.py\na688c26d5e1795f3e6fca1a883f111b7919b6bd505442c94ebc40c90576d9253  scripts/cbom_label_all.py\n4b5f3cd4a3254d94ee37a9a43dd0ea7f291693f4f4a7f7547f389749d4025574  scripts/cbom_label_eval.py\n519dd95f42448e733577ebb2591c6f1df00ece778b795423ee68ddefd2f09bec  bench/baselines.py\n(scripts/cbom_label_*.py and bench/baselines.py unchanged; hashed for completeness)\n",
+ "reproduce": {
+  "v2_table": "cd . && python3 scripts/cbom_label_v2.py --out results/v2_all.json",
+  "v1_before": "cd . && python3 <checkout of commit 5479395>/scripts/cbom_label_all.py --tuning <labels at commit 5479395>/cbom_24.10.8_archer-c7.json.bak-1719 --out OUT.json <the 4 rootfs/label pairs, labels from <labels at commit 5479395>/*.bak-1719>"
+ }
+}

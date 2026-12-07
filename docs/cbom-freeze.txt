@@ -1,0 +1,11 @@
+CBOM v2 rule/code FREEZE
+frozen_at_utc: 2026-12-07T12:02:09Z
+pytest: 44 passed
+8a518ea60c61d758662f59cc1ccceb809b4fbfe9bc2ba90dd20580071a71a85e  bomcheck/cbom.py
+33218ccd95a22995706b004dd1c2ce3d6d4997d978dfa72545c499d2a2336db1  bomcheck/cbom_ext.py
+0f3c516ff6d7d979664c5770e530021f24c0957f7404de1e881b4a7413205e1f  bomcheck/rules/crypto.json
+af61c5897f4f5614050febdbd188973e712f413422711c15547b163e3c3f1b72  tests/test_cbom2.py
+a688c26d5e1795f3e6fca1a883f111b7919b6bd505442c94ebc40c90576d9253  scripts/cbom_label_all.py
+4b5f3cd4a3254d94ee37a9a43dd0ea7f291693f4f4a7f7547f389749d4025574  scripts/cbom_label_eval.py
+519dd95f42448e733577ebb2591c6f1df00ece778b795423ee68ddefd2f09bec  bench/baselines.py
+(scripts/cbom_label_*.py and bench/baselines.py unchanged; hashed for completeness)

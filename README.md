@@ -28,6 +28,24 @@ JBomAudit), with a harness that goes from a fresh clone to `PASS` in one command
 Paper: [`paper/bomcheck-iot-safeiot.pdf`](paper/bomcheck-iot-safeiot.pdf) · Pitch video:
 [`media/bomcheck-iot_safeiot_track2.mp4`](media/bomcheck-iot_safeiot_track2.mp4) · Licence: MIT
 
+## What it found in shipping firmware
+
+The declared BOMs below pass schema and minimum-element checks. Checked against the bytes, they are wrong:
+
+- **Undeclared AI models.** The Home Assistant Voice PE firmware carries 5 TFLite models (wake words, stop word,
+  voice-activity detector). `bomcheck-iot` carves them from the flat ESP32 image; all 5 are byte-identical (SHA-256)
+  to the published model files, and the vendor manifest declares none of them.
+  Across 71 firmware versions of five voice devices, the "Okay Nabu" model's bytes changed 8 times under the same
+  name, 5 times with no release-note mention. A PyPI wheel declared Apache-2.0 ships wake-word models whose names
+  match models licensed CC BY-NC-SA upstream (needs review).
+- **Undeclared crypto.** OpenWrt's SSH server (dropbear) statically bundles libtomcrypt and libtommath. No published
+  OpenWrt SBOM lists them, on 24 of 24 official images checked.
+- **Wrong versions.** 40 backported Wi-Fi modules (mac80211, ath9k, mt76) are declared at the host kernel's version
+  (6.6.144 instead of 6.6.144.6.12.96, code from Linux 6.12), so CVE matching scopes the wrong code.
+
+The OpenWrt findings were reported to the developers' list on 2026-12-07:
+https://lists.openwrt.org/pipermail/openwrt-devel/2026-December/045320.html
+
 ## Try it in one command
 
 ```sh
@@ -71,9 +89,19 @@ False alarms on the untouched images (all / automated): trusting the device DB 0
 
 False alarms on the untouched images (all / automated): trusting the device DB 0 / 0, `--reference` 2 / 2, `--reference --sibling` 0 / 0, DB-diff baseline 0 / 0.
 
-**CBOM detection against manual labels** on 3 held-out images (162 labelled algorithm-file pairs): bomcheck-iot precision 0.971, recall 0.630; keyword scan precision 0.566, recall 0.636.
+**Clean controls: false alarms on untouched official images with a correct SBOM** (36 images, development and held-out; per image in `results/cleanctl.json`):
+
+| mode | images | declared components | false alarms | rate | automated | verified byte-for-byte |
+|---|---|---|---|---|---|---|
+| `--reference` | 28 | 4090 | 28 | 0.69% | 0 | 85.2% |
+| `--reference --sibling` | 24 | 3441 | 1 | 0.03% | 0 | 93.6% |
+| database mode, apk 25.12 (per-file apk digests) | 8 | 1307 | 0 | 0.00% | -- | -- |
+
+**CBOM detection against manual labels.** Fresh held-out (2 images of 2 new targets, labelled after the rules were frozen; 88 true pairs): bomcheck-iot precision 1.000, recall 0.920; keyword scan 0.531 / 0.489; rule version 1 0.968 / 0.693. On the 3 earlier held-out images (now post hoc, every miss analysed in `docs/cbom-misses.md`): version 1 0.971 / 0.630, version 2 1.000 / 0.932.
 
 **Real edge-AI firmware:** 5 TFLite models carved from the Home Assistant Voice PE image (5 identical by SHA-256 to the published model files; the vendor manifest declares 0), 3 from the ESP32-S3-BOX-3 image (one wake word ships different bytes under the same name), 41 Hailo/IMX500 model containers in the Raspberry Pi packages (14 declared MIT whose upstream model is AGPL/GPL: needs review).
+
+**AI-BOM at scale** (108 vendor-distributed edge-AI artefacts from 5 ecosystems, every file checked against the vendor's published hash; 425 model instances, 88 distinct): filename matching finds 170, whole-file hash matching 56, content-based discovery (bomcheck-iot) 425, of which 286 are byte-identical to a published model file. Across 71 ESPHome firmware versions, a wake-word model's bytes changed 8 times under the same name, 5 times with no release-note mention. Per-model records: `results/edgeai2.json`; sources: `data/edgeai/SOURCES2.md`.
 <!-- RESULTS:END -->
 
 ## What it checks
@@ -181,17 +209,25 @@ As a gate in a firmware repository's workflow (full file: [`ci/github-action.yml
 A sample SARIF file is [`pipeline/4_analysis_output/bomcheck-iot/report.sarif`](pipeline/4_analysis_output/bomcheck-iot/report.sarif).
 Each finding class is a SARIF rule, and the verification level is a rule property.
 
-## What it adds over database-reconciling verifiers
+## How it differs from other BOM verifiers
 
-1. It names the lying database record (`SBOM-DEVICE-DB-CONFLICT`) instead of only bypassing it, and it detects 1-byte
-   patches on opkg images, which carry no file digests.
-2. CBOM detection is measured against manual labels on four images, not checked for self-consistency.
-3. AI-BOM claims are tested on models carved from shipping firmware and matched to the published files by hash, not
-   by file presence.
-4. It covers apk-based OpenWrt 25.12 and the full SBOM-quality layer (schema, NTIA elements, SPDX licences,
-   identifiers, dependency graph).
-5. Its real-data study separates out-of-scope omissions from true defects, using the vendor's own build recipes as
-   the ground truth.
+Checking BOM claims against the publisher's signed packages instead of the device database is an idea other verifiers
+share; BOMwitness, written for the same event, reaches it independently. What `bomcheck-iot` shows in addition:
+
+1. **Real findings, reported upstream**: undeclared wake-word models, undeclared libtomcrypt on 24/24 images, 40 wrong
+   backport versions (above).
+2. **CBOM detection power, not self-consistency**: crypto evidence is scored against manual labels, including two
+   images labelled only after the rules were frozen, against a keyword-scan baseline, with every miss classified
+   (`docs/cbom-misses.md`).
+3. **AI-BOM checks on shipping firmware**: models carved from real device images and matched by SHA-256 to the
+   published files, with filename and hash baselines, not file presence on synthetic fixtures.
+4. **The lying record is named** (`SBOM-DEVICE-DB-CONFLICT`), not only bypassed; 1-byte patches are found on opkg
+   images, which carry no file digests.
+5. **apk-based OpenWrt 25.12** and the full SBOM-quality layer (schema, NTIA elements, SPDX licences, identifiers,
+   dependency graph).
+
+External tools: BomTrace, Syft and cve-bin-tool were **not run** here (see Limitations). The paper quotes the
+results BOMwitness published for them on its own benchmark, clearly marked, next to our measured rows.
 
 ## Evaluation and reproducibility
 
@@ -202,8 +238,10 @@ Every number in the paper comes from the scripts below. The step-by-step command
 | Real vendor SBOMs | 24 official OpenWrt images (23.05.5, 24.10.8, 25.12.6; 5 targets) and the SBOMs OpenWrt publishes; ground truth from OpenWrt's build recipes | `scripts/run_corpus.py`, `scripts/analyze_real.py` |
 | Adversarial benchmark | held-out: 12 official images on 3 targets never used in development (ipq40xx, mvebu, rockchip; 23.05.5 and 24.10.8). Tuning: 6 ath79/ramips images. BOM errors are scored under honest, colluding and stripped databases; firmware errors are unaware (implant, 1-byte patch, cross-release swap, deleted package). Rules frozen at a commit before the held-out run | `bench/advbench.py`, `bench/advreport.py` |
 | Taxonomy benchmark | 72 variants, 2,058 faults of 28 classes, plus 545 hard-tier evasions | `bench/faultbench.py`, `bench/metrics.py` |
-| CBOM evidence | manual (algorithm, file) labels on 4 images from 4 targets and 3 releases; 3 held out | `data/labels/`, `scripts/cbom_label_all.py` |
+| Clean controls | all 36 official images above, untouched, with the exact SBOM: false alarms per declared component | `bench/cleanctl.py` |
+| CBOM evidence | manual (algorithm, file) labels on 6 images from 6 targets and 3 releases: 1 tuning, 3 post hoc (misses analysed), 2 labelled after the rules were frozen | `data/labels/`, `scripts/cbom_label_v2.py`, `docs/cbom-misses.md` |
 | Real edge-AI firmware | Home Assistant Voice PE and ESP32-S3-BOX-3 (ESPHome), Raspberry Pi AI Camera and AI Kit model packages | `scripts/edgeai_study.py`, `results/edgeai.json` |
+| AI-BOM at scale | 108 artefacts: 71 ESPHome OTA images of 5 voice devices, Raspberry Pi IMX500/Hailo packages, Google Coral models, 31 PyPI voice-library releases; filename and hash baselines | `scripts/edgeai_scale.py`, `scripts/edgeai_fetch/`, `results/edgeai2.json`, `data/edgeai/SOURCES2.md` |
 
 Tests: `python3 -m pytest tests`. They include positive and negative controls for signature checks, carving and
 tampering.
@@ -214,11 +252,10 @@ https://lists.openwrt.org/pipermail/openwrt-devel/2026-December/045320.html
 
 ## Limitations
 
-- **Third-party tools were not run.** Syft, Trivy, cdxgen, cve-bin-tool and EMBA were not run: the machine this work
-  was built on blocks downloading third-party binaries, and we did not route around that block. The DB-diff baseline
-  is our re-implementation of what a package-database generator sees. Syft's and Trivy's OpenWrt catalogers read the
-  same database, so its colluding and stripped rows show the limit of that whole approach, but they are not
-  measurements of those tools.
+- **Third-party tools were not run.** BomTrace, Syft, Trivy, cdxgen, cve-bin-tool and EMBA were not executed: the
+  machine this work was built on blocks running third-party prebuilt code, and we did not route around that block.
+  The DB-diff baseline is our own re-implementation of what a package-database reader sees. The paper's external
+  baseline table quotes published numbers (from BOMwitness's README, on its own benchmark), marked "not run by us".
 - **Reference coverage.** The signed reference covers opkg releases (23.05, 24.10) down to the file level. apk
   releases (25.12) are covered at the index level, and their per-file digests come from the device database.
 - **Feed drift.** Feed packages are rebuilt during a release's life. Without a sibling image, a differing feed file
@@ -227,7 +264,8 @@ https://lists.openwrt.org/pipermail/openwrt-devel/2026-December/045320.html
   opaque blob of unknown format raises `AIBOM-OPAQUE-BLOB`.
 - **Needs review.** Deprecated-primitive findings, kernel CVE matches and the `ssh-rsa` SHA-1 signature finding are
   marked *needs review*.
-- **Single annotator.** The CBOM labels were made by one annotator; they are published for re-labelling.
+- **Single annotator.** The CBOM labels were made by one annotator; they are published for re-labelling. Eight
+  labelled pairs are name-only (for example MD5 in `libmbedx509`) and cannot be verified from the bytes.
 
 ## Extending
 

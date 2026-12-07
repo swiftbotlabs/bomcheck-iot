@@ -3,7 +3,7 @@
  "specVersion": "1.6",
  "version": 1,
  "metadata": {
-  "timestamp": "2026-12-07T07:27:15Z",
+  "timestamp": "2026-12-07T13:11:14Z",
   "tools": {
    "components": [
     {
@@ -24,7 +24,7 @@
    ]
   }
  },
- "serialNumber": "urn:uuid:c8d4e403-b851-450f-bd3b-f0b132dbae51",
+ "serialNumber": "urn:uuid:e56b2c97-2140-46c5-a7f0-8b5d0492fbf0",
  "components": [
   {
    "type": "cryptographic-asset",
@@ -204,8 +204,16 @@
       "additionalContext": "uses (script:des-ecb)"
      },
      {
+      "location": "lib/libc.so",
+      "additionalContext": "provides (symbol-set:setkey+encrypt)"
+     },
+     {
       "location": "usr/lib/libmbedcrypto.so.3.6.6",
-      "additionalContext": "provides (symbol:mbedtls_des_)"
+      "additionalContext": "uses (table)"
+     },
+     {
+      "location": "usr/sbin/pppd",
+      "additionalContext": "provides (symbol-token:DesEncrypt)"
      }
     ]
    },
@@ -419,7 +427,7 @@
      },
      {
       "location": "lib/libubox.so.20240329",
-      "additionalContext": "provides (symbol:md5sum)"
+      "additionalContext": "uses (round-constants)"
      },
      {
       "location": "lib/netifd/hostapd.sh",
@@ -438,16 +446,12 @@
       "additionalContext": "uses (script-tool:\\bmd5sum\\b)"
      },
      {
-      "location": "lib/upgrade/stage2",
-      "additionalContext": "uses (script-tool:\\bmd5sum\\b)"
-     },
-     {
       "location": "sbin/mtd",
-      "additionalContext": "uses (symbol:md5sum)"
+      "additionalContext": "uses (symbol:md5_end)"
      },
      {
       "location": "sbin/procd",
-      "additionalContext": "uses (symbol:md5_hash)"
+      "additionalContext": "uses (symbol:md5_end)"
      },
      {
       "location": "sbin/reload_config",
@@ -455,23 +459,27 @@
      },
      {
       "location": "usr/lib/libmbedcrypto.so.3.6.6",
-      "additionalContext": "provides (symbol:mbedtls_md5)"
+      "additionalContext": "uses (round-constants)"
      },
      {
       "location": "usr/lib/libuclient.so",
-      "additionalContext": "uses (symbol:md5_hash)"
+      "additionalContext": "uses (symbol:md5_end)"
      },
      {
       "location": "usr/lib/rpcd/file.so",
       "additionalContext": "uses (symbol:md5sum)"
      },
      {
+      "location": "usr/libexec/cgi-io",
+      "additionalContext": "uses (exec:md5sum)"
+     },
+     {
       "location": "usr/sbin/odhcp6c",
-      "additionalContext": "uses (symbol:md5_hash)"
+      "additionalContext": "uses (symbol:md5_end)"
      },
      {
       "location": "usr/sbin/odhcpd",
-      "additionalContext": "uses (symbol:md5_hash)"
+      "additionalContext": "uses (symbol:md5_end)"
      },
      {
       "location": "usr/sbin/pppd",
@@ -504,7 +512,7 @@
     "occurrences": [
      {
       "location": "lib/modules/6.6.144/mac80211.ko",
-      "additionalContext": "provides (implied-by:TKIP)"
+      "additionalContext": "provides (kernel-sym:arc4_setkey)"
      },
      {
       "location": "lib/netifd/netifd-wireless.sh",
@@ -586,16 +594,20 @@
       "additionalContext": "uses (constant)"
      },
      {
+      "location": "etc/modules.d/09-crypto-rng",
+      "additionalContext": "uses (modules.d:drbg)"
+     },
+     {
       "location": "lib/modules/6.6.144/drbg.ko",
       "additionalContext": "provides (kmod)"
      },
      {
       "location": "usr/lib/libmbedcrypto.so.3.6.6",
-      "additionalContext": "provides (symbol:mbedtls_sha1)"
+      "additionalContext": "uses (round-constants)"
      },
      {
       "location": "usr/sbin/dropbear",
-      "additionalContext": "uses (implied-by:ssh-rsa (SHA-1 sig))"
+      "additionalContext": "uses (round-constants)"
      },
      {
       "location": "usr/sbin/pppd",
@@ -603,7 +615,7 @@
      },
      {
       "location": "usr/sbin/wpad",
-      "additionalContext": "uses (implied-by:CCMP)"
+      "additionalContext": "uses (message:pbkdf2_sha1)"
      },
      {
       "location": "usr/share/hostap/hostapd.uc",
@@ -637,6 +649,10 @@
      {
       "location": "bin/busybox",
       "additionalContext": "uses (constant)"
+     },
+     {
+      "location": "etc/modules.d/09-crypto-rng",
+      "additionalContext": "uses (modules.d:drbg)"
      },
      {
       "location": "lib/libc.so",
@@ -679,6 +695,10 @@
    },
    "evidence": {
     "occurrences": [
+     {
+      "location": "etc/modules.d/09-crypto-sha512",
+      "additionalContext": "uses (modules.d:sha512_generic)"
+     },
      {
       "location": "lib/libc.so",
       "additionalContext": "uses (constant)"
@@ -764,6 +784,18 @@
      {
       "location": "lib/modules/6.6.144/mac80211.ko",
       "additionalContext": "provides (kmod)"
+     },
+     {
+      "location": "lib/netifd/hostapd.sh",
+      "additionalContext": "uses (script-rule:wep_keyidx)"
+     },
+     {
+      "location": "lib/netifd/netifd-wireless.sh",
+      "additionalContext": "uses (script-rule:prepare_key_wep)"
+     },
+     {
+      "location": "lib/netifd/wireless/mac80211.sh",
+      "additionalContext": "uses (script-rule:prepare_key_wep)"
      }
     ]
    },
@@ -774,7 +806,7 @@
     },
     {
      "name": "bomcheck:in-use",
-     "value": "false"
+     "value": "true"
     }
    ]
   },

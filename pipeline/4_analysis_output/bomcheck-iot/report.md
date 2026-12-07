@@ -5,7 +5,7 @@
 - **kernel**: `6.6.144`
 - **evidence**: {'files': 1094, 'elf': 161, 'packages': 142, 'unowned': 0}
 
-**377 findings** - by BOM {'SBOM': 362, 'CBOM': 14, 'XBOM': 1} - by severity {'medium': 110, 'high': 8, 'low': 253, 'info': 6} - automated/needs-review/unverifiable {'automated': 367, 'unverifiable': 3, 'needs-review': 7}
+**378 findings** - by BOM {'SBOM': 362, 'CBOM': 15, 'XBOM': 1} - by severity {'medium': 111, 'high': 8, 'low': 253, 'info': 6} - automated/needs-review/unverifiable {'automated': 367, 'unverifiable': 3, 'needs-review': 8}
 
 | class | n | severity | verification |
 |---|---:|---|---|
@@ -13,7 +13,7 @@
 | SBOM-VERSION-MISMATCH | 5 | high | automated |
 | XBOM-CRYPTO-LIB-UNDECLARED | 1 | high | automated |
 | CBOM-CERT-EXPIRED | 1 | medium | automated |
-| CBOM-DEPRECATED-PRIMITIVE | 7 | medium | needs-review |
+| CBOM-DEPRECATED-PRIMITIVE | 8 | medium | needs-review |
 | SBOM-NO-DEPENDENCY-GRAPH | 1 | medium | automated |
 | SBOM-NO-IDENTIFIER | 87 | medium | automated |
 | SBOM-NTIA-MINIMUM | 3 | medium | automated |
@@ -34,11 +34,12 @@
 - `high` **XBOM-CRYPTO-LIB-UNDECLARED** `libtomcrypt` - crypto provider libtomcrypt (in usr/sbin/dropbear) has no SBOM component; vendored inside dropbear
 - `medium` **CBOM-CERT-EXPIRED** `etc/ssl/certs/ca-certificates.crt#456b5054` - expired 2026-11-27 (CN=Entrust Root Certification Authority,OU=(c) 2006 Entrust\) in trust store
 - `medium` **CBOM-DEPRECATED-PRIMITIVE** `Blowfish` - Blowfish: 64-bit block (Sweet32); used by 1 file(s) _(needs-review)_
-- `medium` **CBOM-DEPRECATED-PRIMITIVE** `DES` - DES: 56-bit key; used by 1 file(s) _(needs-review)_
-- `medium` **CBOM-DEPRECATED-PRIMITIVE** `MD5` - MD5: collisions (RFC 6151); used by 19 file(s) _(needs-review)_
+- `medium` **CBOM-DEPRECATED-PRIMITIVE** `DES` - DES: 56-bit key; used by 2 file(s) _(needs-review)_
+- `medium` **CBOM-DEPRECATED-PRIMITIVE** `MD5` - MD5: collisions (RFC 6151); used by 21 file(s) _(needs-review)_
 - `medium` **CBOM-DEPRECATED-PRIMITIVE** `RC4` - RC4: RFC 7465 prohibits; used by 2 file(s) _(needs-review)_
-- `medium` **CBOM-DEPRECATED-PRIMITIVE** `SHA-1` - SHA-1: collisions; NIST SP 800-131A r2 disallows for signatures, retires SHA-1 by 2030; used by 5 file(s) _(needs-review)_
+- `medium` **CBOM-DEPRECATED-PRIMITIVE** `SHA-1` - SHA-1: collisions; NIST SP 800-131A r2 disallows for signatures, retires SHA-1 by 2030; used by 7 file(s) _(needs-review)_
 - `medium` **CBOM-DEPRECATED-PRIMITIVE** `TKIP` - TKIP: deprecated by IEEE 802.11-2012; used by 2 file(s) _(needs-review)_
+- `medium` **CBOM-DEPRECATED-PRIMITIVE** `WEP` - WEP: broken (RC4/IV reuse); used by 3 file(s) _(needs-review)_
 - `medium` **CBOM-DEPRECATED-PRIMITIVE** `ssh-rsa (SHA-1 sig)` - ssh-rsa (SHA-1 sig): RFC 8332/9142: SHA-1 RSA signatures. Evidence is the string ssh-rsa, which is also the RSA key-type name used with rsa-sha2-256/512; whether SHA-1 signatures are offered depends on the build option (dropbear DROPBEAR_RSA_SHA1), so confirm against the build config; used by 1 file(s) _(needs-review)_
 - `medium` **SBOM-MISSING-COMPONENT** `kmod-ath10k-ct` - installed kernel module kmod-ath10k-ct 6.6.144.2024.07.30~ac71b14d-r2 not in SBOM
 - `medium` **SBOM-MISSING-COMPONENT** `kmod-hwmon-core` - installed kernel module kmod-hwmon-core 6.6.144-r1 not in SBOM
@@ -223,4 +224,3 @@
 - `low` **SBOM-LICENSE-NONSPDX** `libubus` - deprecated SPDX id 'LGPL-2.1'
 - `low` **SBOM-LICENSE-NONSPDX** `libuci` - deprecated SPDX id 'LGPL-2.1'
 - `low` **SBOM-LICENSE-NONSPDX** `libuclient` - valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text
-- `low` **SBOM-LICENSE-NONSPDX** `libucode` - valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text

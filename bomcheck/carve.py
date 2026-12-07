@@ -91,8 +91,8 @@ class _FB:
 
     def vector(self, pos: int, elem: int):
         n = self.u32(pos)
-        if n > MAX_VEC:
-            raise Bad("vector too long")
+        if n > MAX_VEC and elem != 1:   # byte vectors (weight buffers, custom-op blobs such as the Edge TPU
+            raise Bad("vector too long")  # program) may exceed 1 MiB; _chk below still bounds them to the input
         self._chk(pos + 4, n * elem)
         return pos + 4, n
 

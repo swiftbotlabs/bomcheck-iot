@@ -287,3 +287,14 @@ def test_discover_flat_and_extend(tmp_path):
     assert ("hailo-hef", "usr/share/m/net.hef") in fmts
     assert ("tflite", "usr/share/m/blob.dat@0x64") in fmts
     assert len(aibom.discover(ev)["models"]) == 0      # positive control: the existing discovery alone sees neither
+
+
+def test_large_byte_buffer_parses_and_carves():
+    # weight buffers / Edge TPU custom-op blobs larger than MAX_VEC (1 Mi elements) are byte vectors bounded by the
+    # input; they must not make the parser reject the whole model (Coral *_edgetpu.tflite, inception_v4)
+    big = bytes(range(256)) * 4700                       # 1,203,200 bytes > 1 << 20
+    m = build_model(weights=big)
+    s = carve.parse_tflite(m)
+    assert s["length"] == len(m) and s["weights_bytes"] == len(big)
+    got = carve.carve_tflite(b"\xaa" * 4096 + m + b"\xbb" * 100, min_len=64)
+    assert [(g["offset"], g["length"]) for g in got] == [(4096, len(m))]

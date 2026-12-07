@@ -319,7 +319,8 @@
   "WPA: RC4 ": "RC4",
   "TKIP countermeasures": "TKIP",
   "TKIP counter": "TKIP",
-  "Michael MIC": "TKIP"
+  "Michael MIC": "TKIP",
+  "pbkdf2_sha1": "SHA-1"
  },
  "script_ciphers": {
   "_doc": "cipher arguments of crypto CLIs invoked from shell/ucode scripts",
@@ -374,5 +375,159 @@
  "_implies_doc": "protocol-level implications: WPA2-PSK key derivation is PBKDF2-HMAC-SHA1 (IEEE 802.11i); TKIP is RC4-based; ssh-rsa signs with SHA-1",
  "implies_uses_only": [
   "CCMP"
- ]
+ ],
+ "_messages_doc": "messages: an error/log string that names the function the code path calls (e.g. hostapd 'Error in pbkdf2_sha1()' is printed by the WPA-PSK derivation that calls it)",
+ "v2": {
+  "_doc": "cbom2 rules (2026-12-07). Each entry is a general mechanism; _why says which. No file names from any labelled image.",
+  "kernel_api_leaves": {
+   "_why": "a .ko that registers or requests a kernel crypto-API algorithm carries its cra_name / template expression / alias=crypto-<name> as a NUL-terminated string; the expression's leaves name the primitives",
+   "md5": "MD5",
+   "sha1": "SHA-1",
+   "des": "DES",
+   "des3_ede": "3DES",
+   "arc4": "RC4"
+  },
+  "kernel_lib_symbols": {
+   "_why": "kernel crypto-library functions (lib/crypto) named in a module's symbol tables: the module exports (implements) or imports (calls) the primitive",
+   "des_encrypt": "DES",
+   "des_decrypt": "DES",
+   "des_expand_key": "DES",
+   "des3_ede_encrypt": "3DES",
+   "des3_ede_decrypt": "3DES",
+   "des3_ede_expand_key": "3DES",
+   "arc4_setkey": "RC4",
+   "arc4_crypt": "RC4",
+   "sha1_transform": "SHA-1",
+   "sha1_init_raw": "SHA-1",
+   "sha1_init": "SHA-1"
+  },
+  "modules_d": {
+   "_why": "a boot-time module list (one module name per line) loads those modules, so it configures the primitives the named modules implement in this image",
+   "dirs": [
+    "etc/modules.d/",
+    "etc/modules-boot.d/"
+   ]
+  },
+  "symbol_tokens": {
+   "_why": "an exported or imported dynamic symbol whose identifier contains the primitive's name as a whole token is that primitive's API (uuid_generate_md5, MD5Init, DesEncrypt)",
+   "map": {
+    "md5": "MD5",
+    "sha1": "SHA-1",
+    "des": "DES",
+    "des3": "3DES",
+    "3des": "3DES",
+    "ede3": "3DES",
+    "rc4": "RC4",
+    "arc4": "RC4",
+    "arcfour": "RC4",
+    "dsa": "DSA"
+   },
+   "stop": []
+  },
+  "symbol_sets": [
+   {
+    "_why": "POSIX/XSI setkey() and encrypt() are specified as DES block encryption",
+    "all": [
+     "setkey",
+     "encrypt"
+    ],
+    "alg": "DES"
+   }
+  ],
+  "immediate_constants": {
+   "_why": "hash round constants as table words or instruction immediates (x86 imm32, aarch64 movz/movk, ARM movw/movt, MIPS lui+ori/addiu); several distinct ones within a window = the compression function",
+   "MD5": {
+    "words": [
+     "d76aa478",
+     "e8c7b756",
+     "242070db",
+     "c1bdceee",
+     "f57c0faf",
+     "4787c62a",
+     "a8304613",
+     "fd469501",
+     "698098d8",
+     "8b44f7af",
+     "ffff5bb1",
+     "895cd7be",
+     "6b901122",
+     "fd987193",
+     "a679438e",
+     "49b40821"
+    ],
+    "min": 6,
+    "window": 16384
+   },
+   "SHA-1": {
+    "words": [
+     "5a827999",
+     "6ed9eba1",
+     "8f1bbcdc",
+     "ca62c1d6",
+     "c3d2e1f0"
+    ],
+    "require": [
+     "ca62c1d6"
+    ],
+    "min": 3,
+    "window": 16384,
+    "_note": "ca62c1d6 is required: RIPEMD-160 shares the other K values"
+   }
+  },
+  "tables": {
+   "_why": "the standard combined DES S-box/P-box table (SP1 of the Outerbridge layout used by mbedTLS, libgcrypt, libtomcrypt) as contiguous 32-bit words",
+   "DES": [
+    "01010400",
+    "00000000",
+    "00010000",
+    "01010404",
+    "01010004",
+    "00010404",
+    "00000004",
+    "00010000"
+   ]
+  },
+  "tls_suite_names": {
+   "_why": "IANA/library TLS cipher-suite names in a binary's suite table; TLS libraries compile a suite into the table only when its cipher is built in",
+   "TLS[-_][A-Z0-9_-]{0,40}?WITH[-_]3DES[-_]EDE[-_]CBC": "3DES",
+   "TLS[-_][A-Z0-9_-]{0,40}?WITH[-_]RC4[-_]128": "RC4",
+   "TLS[-_][A-Z0-9_-]{0,40}?WITH[-_]DES[-_]CBC[-_]": "DES"
+  },
+  "exec_tools": {
+   "_why": "a binary that can exec/spawn processes and carries the exact argv word of a hashing CLI runs that CLI",
+   "tools": {
+    "md5sum": "MD5",
+    "sha1sum": "SHA-1"
+   },
+   "exec_imports": [
+    "execl",
+    "execle",
+    "execlp",
+    "execv",
+    "execve",
+    "execvp",
+    "execvpe",
+    "posix_spawn",
+    "posix_spawnp",
+    "system",
+    "popen"
+   ]
+  },
+  "script_rules": {
+   "_why": "configuration keys and calls in shell/ucode/lua: hostapd/wpa_supplicant WEP keys (wep_key0..3, wep_tx_keyidx, wep_default_key), WEP key formatting, auth_type=wep, ucode/lua hash calls md5()/sha1()",
+   "\\bwep_key\\d|\\bwep_key\\$|\\bwep_(?:tx_)?keyidx\\b|\\bwep_default_key\\b|\\bprepare_key_wep\\b|\\bauth_type=\"?wep\\b": "WEP",
+   "(?<![\\w.$])md5\\(": "MD5",
+   "(?<![\\w.$])sha1\\(": "SHA-1"
+  },
+  "script_context_rules": [
+   {
+    "_why": "a script that sets or branches on the WPA pairwise/group cipher setting and names TKIP configures TKIP",
+    "token": "\\bTKIP\\b",
+    "context": "wpa_pairwise|rsn_pairwise|wpa_cipher|group_cipher|\\bpairwise\\b",
+    "lines": 3,
+    "alg": "TKIP"
+   }
+  ],
+  "script_for_list_excluded": true
+ }
 }

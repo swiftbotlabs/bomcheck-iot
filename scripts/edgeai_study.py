@@ -3,9 +3,9 @@
 and packages, compare them with what the vendor declares, and run the full bomcheck pipeline on the unpacked
 package trees.
 
-Run with:  python3 -I -u scripts/edgeai_study.py [--data /data/safeiot/data/edgeai] [--out /data/safeiot/results/edgeai.json]
+Run with:  python3 -I -u scripts/edgeai_study.py [--data data/edgeai] [--out results/edgeai.json]
 
-Inputs are downloaded beforehand (see /data/safeiot/data/edgeai/SOURCES.md); this script only reads bytes.
+Inputs are downloaded beforehand (see data/edgeai/SOURCES.md); this script only reads bytes.
 Nothing downloaded is executed. Debian packages are unpacked with the stdlib only (ar + tar, 'data' filter,
 size caps)."""
 from __future__ import annotations
@@ -562,9 +562,9 @@ def carved_tree(src: dict, image: str, dest: str) -> str:
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default="/data/safeiot/data/edgeai")
-    ap.add_argument("--work", default="/data/safeiot/edgeai/work")
-    ap.add_argument("--out", default="/data/safeiot/results/edgeai.json")
+    ap.add_argument("--data", default="data/edgeai")
+    ap.add_argument("--work", default="work/edgeai")
+    ap.add_argument("--out", default="results/edgeai.json")
     a = ap.parse_args(argv)
     os.makedirs(a.work, exist_ok=True)
     results = {"generated_by": "scripts/edgeai_study.py", "sources": []}

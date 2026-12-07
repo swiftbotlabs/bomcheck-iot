@@ -14,3 +14,4 @@ data/nvd/
 data/ai/
 !data/labels/
 .pipeline-work/
+data/edgeai2/

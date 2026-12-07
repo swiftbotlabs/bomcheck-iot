@@ -1,0 +1,1598 @@
+{
+ "summary": {
+  "ref": {
+   "images": 28,
+   "components": 4090,
+   "false_alarms": 28,
+   "automated": 0,
+   "rate": 0.00685,
+   "automated_rate": 0.0,
+   "per_image": [
+    1,
+    1,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    1,
+    1,
+    1,
+    0,
+    2,
+    2,
+    2,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2
+   ],
+   "status": {
+    "verified": 3484,
+    "unconfirmed": 119,
+    "drift": 190,
+    "differs": 20,
+    "meta": 249,
+    "absent": 28
+   },
+   "by_class": {
+    "SBOM-INTEGRITY": 28
+   },
+   "examples": [
+    "SBOM-INTEGRITY usr/sbin/e2fsck [needs review]",
+    "SBOM-INTEGRITY usr/sbin/mke2fs [needs review]",
+    "SBOM-INTEGRITY usr/sbin/px5g [needs review]",
+    "SBOM-INTEGRITY usr/sbin/wpad [needs review]"
+   ]
+  },
+  "ref+sibling": {
+   "images": 24,
+   "components": 3441,
+   "false_alarms": 1,
+   "automated": 0,
+   "rate": 0.00029,
+   "automated_rate": 0.0,
+   "per_image": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "status": {
+    "verified": 3220,
+    "unconfirmed": 17,
+    "drift": 2,
+    "differs": 1,
+    "meta": 201,
+    "absent": 0
+   },
+   "by_class": {
+    "SBOM-INTEGRITY": 1
+   },
+   "examples": [
+    "SBOM-INTEGRITY usr/sbin/wpad [needs review]"
+   ]
+  },
+  "db_apk": {
+   "images": 8,
+   "components": 1307,
+   "false_alarms": 0,
+   "examples": []
+  }
+ },
+ "rows": [
+  {
+   "image": "23.05.5_ipq40xx-generic_glinet_gl-b1300",
+   "release": "23.05.5",
+   "target": "ipq40xx/generic",
+   "components": 144,
+   "files": 1039,
+   "executables": 157,
+   "mode": "reference",
+   "sibling": "avm_fritzbox-4040",
+   "ref": {
+    "false_alarms": [
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/wpad",
+      "detail": "content differs from the signed feed build of wpad-basic-mbedtls; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/wpad"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     }
+    ],
+    "status": {
+     "verified": 126,
+     "unconfirmed": 0,
+     "drift": 8,
+     "differs": 1,
+     "meta": 8,
+     "absent": 1
+    },
+    "files_matched": 569,
+    "unreferenced_files": 1,
+    "drift_files": 17,
+    "config_files": 4
+   },
+   "ref+sibling": {
+    "false_alarms": [],
+    "status": {
+     "verified": 136,
+     "unconfirmed": 0,
+     "drift": 0,
+     "differs": 0,
+     "meta": 8,
+     "absent": 0
+    },
+    "files_matched": 592,
+    "unreferenced_files": 0,
+    "drift_files": 0,
+    "config_files": 0
+   }
+  },
+  {
+   "image": "23.05.5_ipq40xx-generic_avm_fritzbox-4040",
+   "release": "23.05.5",
+   "target": "ipq40xx/generic",
+   "components": 147,
+   "files": 1051,
+   "executables": 160,
+   "mode": "reference",
+   "sibling": "glinet_gl-b1300",
+   "ref": {
+    "false_alarms": [
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/wpad",
+      "detail": "content differs from the signed feed build of wpad-basic-mbedtls; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/wpad"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     }
+    ],
+    "status": {
+     "verified": 126,
+     "unconfirmed": 3,
+     "drift": 8,
+     "differs": 1,
+     "meta": 8,
+     "absent": 1
+    },
+    "files_matched": 572,
+    "unreferenced_files": 1,
+    "drift_files": 17,
+    "config_files": 4
+   },
+   "ref+sibling": {
+    "false_alarms": [],
+    "status": {
+     "verified": 136,
+     "unconfirmed": 3,
+     "drift": 0,
+     "differs": 0,
+     "meta": 8,
+     "absent": 0
+    },
+    "files_matched": 595,
+    "unreferenced_files": 0,
+    "drift_files": 0,
+    "config_files": 0
+   }
+  },
+  {
+   "image": "23.05.5_mvebu-cortexa9_linksys_wrt3200acm",
+   "release": "23.05.5",
+   "target": "mvebu/cortexa9",
+   "components": 149,
+   "files": 1075,
+   "executables": 170,
+   "mode": "reference",
+   "sibling": "linksys_wrt1900acs",
+   "ref": {
+    "false_alarms": [],
+    "status": {
+     "verified": 123,
+     "unconfirmed": 7,
+     "drift": 9,
+     "differs": 0,
+     "meta": 9,
+     "absent": 1
+    },
+    "files_matched": 590,
+    "unreferenced_files": 1,
+    "drift_files": 18,
+    "config_files": 4
+   },
+   "ref+sibling": {
+    "false_alarms": [],
+    "status": {
+     "verified": 139,
+     "unconfirmed": 1,
+     "drift": 0,
+     "differs": 0,
+     "meta": 9,
+     "absent": 0
+    },
+    "files_matched": 613,
+    "unreferenced_files": 0,
+    "drift_files": 0,
+    "config_files": 0
+   }
+  },
+  {
+   "image": "23.05.5_mvebu-cortexa9_linksys_wrt1900acs",
+   "release": "23.05.5",
+   "target": "mvebu/cortexa9",
+   "components": 134,
+   "files": 998,
+   "executables": 151,
+   "mode": "reference",
+   "sibling": "linksys_wrt3200acm",
+   "ref": {
+    "false_alarms": [],
+    "status": {
+     "verified": 111,
+     "unconfirmed": 6,
+     "drift": 9,
+     "differs": 0,
+     "meta": 7,
+     "absent": 1
+    },
+    "files_matched": 558,
+    "unreferenced_files": 1,
+    "drift_files": 18,
+    "config_files": 4
+   },
+   "ref+sibling": {
+    "false_alarms": [],
+    "status": {
+     "verified": 127,
+     "unconfirmed": 0,
+     "drift": 0,
+     "differs": 0,
+     "meta": 7,
+     "absent": 0
+    },
+    "files_matched": 581,
+    "unreferenced_files": 0,
+    "drift_files": 0,
+    "config_files": 0
+   }
+  },
+  {
+   "image": "23.05.5_rockchip-armv8_friendlyarm_nanopi-r4s",
+   "release": "23.05.5",
+   "target": "rockchip/armv8",
+   "components": 125,
+   "files": 950,
+   "executables": 141,
+   "mode": "reference",
+   "sibling": "radxa_rock-pi-4a",
+   "ref": {
+    "false_alarms": [
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/e2fsck",
+      "detail": "content differs from the signed feed build of e2fsprogs; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/e2fsck"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     },
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/mke2fs",
+      "detail": "content differs from the signed feed build of e2fsprogs; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/mke2fs"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     },
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/px5g",
+      "detail": "content differs from the signed feed build of px5g-mbedtls; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/px5g"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     }
+    ],
+    "status": {
+     "verified": 106,
+     "unconfirmed": 1,
+     "drift": 7,
+     "differs": 2,
+     "meta": 8,
+     "absent": 1
+    },
+    "files_matched": 535,
+    "unreferenced_files": 1,
+    "drift_files": 16,
+    "config_files": 4
+   },
+   "ref+sibling": {
+    "false_alarms": [],
+    "status": {
+     "verified": 116,
+     "unconfirmed": 1,
+     "drift": 0,
+     "differs": 0,
+     "meta": 8,
+     "absent": 0
+    },
+    "files_matched": 559,
+    "unreferenced_files": 0,
+    "drift_files": 0,
+    "config_files": 0
+   }
+  },
+  {
+   "image": "23.05.5_rockchip-armv8_radxa_rock-pi-4a",
+   "release": "23.05.5",
+   "target": "rockchip/armv8",
+   "components": 119,
+   "files": 902,
+   "executables": 140,
+   "mode": "reference",
+   "sibling": "friendlyarm_nanopi-r4s",
+   "ref": {
+    "false_alarms": [
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/e2fsck",
+      "detail": "content differs from the signed feed build of e2fsprogs; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/e2fsck"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     },
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/mke2fs",
+      "detail": "content differs from the signed feed build of e2fsprogs; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/mke2fs"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     },
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/px5g",
+      "detail": "content differs from the signed feed build of px5g-mbedtls; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/px5g"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     }
+    ],
+    "status": {
+     "verified": 101,
+     "unconfirmed": 0,
+     "drift": 7,
+     "differs": 2,
+     "meta": 8,
+     "absent": 1
+    },
+    "files_matched": 505,
+    "unreferenced_files": 1,
+    "drift_files": 16,
+    "config_files": 4
+   },
+   "ref+sibling": {
+    "false_alarms": [],
+    "status": {
+     "verified": 111,
+     "unconfirmed": 0,
+     "drift": 0,
+     "differs": 0,
+     "meta": 8,
+     "absent": 0
+    },
+    "files_matched": 529,
+    "unreferenced_files": 0,
+    "drift_files": 0,
+    "config_files": 0
+   }
+  },
+  {
+   "image": "24.10.8_ipq40xx-generic_glinet_gl-b1300",
+   "release": "24.10.8",
+   "target": "ipq40xx/generic",
+   "components": 148,
+   "files": 1081,
+   "executables": 155,
+   "mode": "reference",
+   "sibling": "avm_fritzbox-4040",
+   "ref": {
+    "false_alarms": [],
+    "status": {
+     "verified": 134,
+     "unconfirmed": 0,
+     "drift": 5,
+     "differs": 0,
+     "meta": 8,
+     "absent": 1
+    },
+    "files_matched": 606,
+    "unreferenced_files": 3,
+    "drift_files": 9,
+    "config_files": 4
+   },
+   "ref+sibling": {
+    "false_alarms": [],
+    "status": {
+     "verified": 140,
+     "unconfirmed": 0,
+     "drift": 0,
+     "differs": 0,
+     "meta": 8,
+     "absent": 0
+    },
+    "files_matched": 622,
+    "unreferenced_files": 0,
+    "drift_files": 0,
+    "config_files": 0
+   }
+  },
+  {
+   "image": "24.10.8_ipq40xx-generic_avm_fritzbox-4040",
+   "release": "24.10.8",
+   "target": "ipq40xx/generic",
+   "components": 151,
+   "files": 1094,
+   "executables": 158,
+   "mode": "reference",
+   "sibling": "glinet_gl-b1300",
+   "ref": {
+    "false_alarms": [],
+    "status": {
+     "verified": 134,
+     "unconfirmed": 3,
+     "drift": 5,
+     "differs": 0,
+     "meta": 8,
+     "absent": 1
+    },
+    "files_matched": 609,
+    "unreferenced_files": 4,
+    "drift_files": 9,
+    "config_files": 4
+   },
+   "ref+sibling": {
+    "false_alarms": [],
+    "status": {
+     "verified": 140,
+     "unconfirmed": 3,
+     "drift": 0,
+     "differs": 0,
+     "meta": 8,
+     "absent": 0
+    },
+    "files_matched": 625,
+    "unreferenced_files": 1,
+    "drift_files": 0,
+    "config_files": 0
+   }
+  },
+  {
+   "image": "24.10.8_mvebu-cortexa9_linksys_wrt3200acm",
+   "release": "24.10.8",
+   "target": "mvebu/cortexa9",
+   "components": 153,
+   "files": 1119,
+   "executables": 172,
+   "mode": "reference",
+   "sibling": "linksys_wrt1900acs",
+   "ref": {
+    "false_alarms": [],
+    "status": {
+     "verified": 128,
+     "unconfirmed": 10,
+     "drift": 5,
+     "differs": 0,
+     "meta": 9,
+     "absent": 1
+    },
+    "files_matched": 629,
+    "unreferenced_files": 3,
+    "drift_files": 9,
+    "config_files": 4
+   },
+   "ref+sibling": {
+    "false_alarms": [],
+    "status": {
+     "verified": 143,
+     "unconfirmed": 1,
+     "drift": 0,
+     "differs": 0,
+     "meta": 9,
+     "absent": 0
+    },
+    "files_matched": 645,
+    "unreferenced_files": 0,
+    "drift_files": 0,
+    "config_files": 0
+   }
+  },
+  {
+   "image": "24.10.8_mvebu-cortexa9_linksys_wrt1900acs",
+   "release": "24.10.8",
+   "target": "mvebu/cortexa9",
+   "components": 138,
+   "files": 1042,
+   "executables": 152,
+   "mode": "reference",
+   "sibling": "linksys_wrt3200acm",
+   "ref": {
+    "false_alarms": [],
+    "status": {
+     "verified": 116,
+     "unconfirmed": 9,
+     "drift": 5,
+     "differs": 0,
+     "meta": 7,
+     "absent": 1
+    },
+    "files_matched": 596,
+    "unreferenced_files": 4,
+    "drift_files": 9,
+    "config_files": 4
+   },
+   "ref+sibling": {
+    "false_alarms": [],
+    "status": {
+     "verified": 131,
+     "unconfirmed": 0,
+     "drift": 0,
+     "differs": 0,
+     "meta": 7,
+     "absent": 0
+    },
+    "files_matched": 612,
+    "unreferenced_files": 1,
+    "drift_files": 0,
+    "config_files": 0
+   }
+  },
+  {
+   "image": "24.10.8_rockchip-armv8_friendlyarm_nanopi-r4s",
+   "release": "24.10.8",
+   "target": "rockchip/armv8",
+   "components": 128,
+   "files": 983,
+   "executables": 138,
+   "mode": "reference",
+   "sibling": "radxa_rock-pi-4a",
+   "ref": {
+    "false_alarms": [
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/e2fsck",
+      "detail": "content differs from the signed feed build of e2fsprogs; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/e2fsck"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     },
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/mke2fs",
+      "detail": "content differs from the signed feed build of e2fsprogs; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/mke2fs"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     }
+    ],
+    "status": {
+     "verified": 111,
+     "unconfirmed": 1,
+     "drift": 5,
+     "differs": 1,
+     "meta": 9,
+     "absent": 1
+    },
+    "files_matched": 565,
+    "unreferenced_files": 3,
+    "drift_files": 9,
+    "config_files": 4
+   },
+   "ref+sibling": {
+    "false_alarms": [],
+    "status": {
+     "verified": 118,
+     "unconfirmed": 1,
+     "drift": 0,
+     "differs": 0,
+     "meta": 9,
+     "absent": 0
+    },
+    "files_matched": 583,
+    "unreferenced_files": 0,
+    "drift_files": 0,
+    "config_files": 0
+   }
+  },
+  {
+   "image": "24.10.8_rockchip-armv8_radxa_rock-pi-4a",
+   "release": "24.10.8",
+   "target": "rockchip/armv8",
+   "components": 121,
+   "files": 929,
+   "executables": 137,
+   "mode": "reference",
+   "sibling": "friendlyarm_nanopi-r4s",
+   "ref": {
+    "false_alarms": [
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/e2fsck",
+      "detail": "content differs from the signed feed build of e2fsprogs; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/e2fsck"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     },
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/mke2fs",
+      "detail": "content differs from the signed feed build of e2fsprogs; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/mke2fs"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     }
+    ],
+    "status": {
+     "verified": 106,
+     "unconfirmed": 0,
+     "drift": 5,
+     "differs": 1,
+     "meta": 8,
+     "absent": 1
+    },
+    "files_matched": 532,
+    "unreferenced_files": 3,
+    "drift_files": 9,
+    "config_files": 4
+   },
+   "ref+sibling": {
+    "false_alarms": [],
+    "status": {
+     "verified": 113,
+     "unconfirmed": 0,
+     "drift": 0,
+     "differs": 0,
+     "meta": 8,
+     "absent": 0
+    },
+    "files_matched": 550,
+    "unreferenced_files": 0,
+    "drift_files": 0,
+    "config_files": 0
+   }
+  },
+  {
+   "image": "23.05.5_ath79-generic_tplink_archer-c7-v2",
+   "release": "23.05.5",
+   "target": "ath79/generic",
+   "components": 146,
+   "files": 1051,
+   "executables": 159,
+   "mode": "reference",
+   "sibling": "glinet_gl-ar300m16",
+   "ref": {
+    "false_alarms": [
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/wpad",
+      "detail": "content differs from the signed feed build of wpad-basic-mbedtls; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/wpad"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     }
+    ],
+    "status": {
+     "verified": 126,
+     "unconfirmed": 2,
+     "drift": 8,
+     "differs": 1,
+     "meta": 8,
+     "absent": 1
+    },
+    "files_matched": 575,
+    "unreferenced_files": 1,
+    "drift_files": 17,
+    "config_files": 4
+   },
+   "ref+sibling": {
+    "false_alarms": [],
+    "status": {
+     "verified": 136,
+     "unconfirmed": 2,
+     "drift": 0,
+     "differs": 0,
+     "meta": 8,
+     "absent": 0
+    },
+    "files_matched": 598,
+    "unreferenced_files": 0,
+    "drift_files": 0,
+    "config_files": 0
+   }
+  },
+  {
+   "image": "23.05.5_ath79-generic_glinet_gl-ar300m16",
+   "release": "23.05.5",
+   "target": "ath79/generic",
+   "components": 141,
+   "files": 1028,
+   "executables": 155,
+   "mode": "reference",
+   "sibling": "tplink_archer-c7-v2",
+   "ref": {
+    "false_alarms": [
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/wpad",
+      "detail": "content differs from the signed feed build of wpad-basic-mbedtls; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/wpad"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     }
+    ],
+    "status": {
+     "verified": 123,
+     "unconfirmed": 0,
+     "drift": 8,
+     "differs": 1,
+     "meta": 8,
+     "absent": 1
+    },
+    "files_matched": 567,
+    "unreferenced_files": 1,
+    "drift_files": 17,
+    "config_files": 4
+   },
+   "ref+sibling": {
+    "false_alarms": [],
+    "status": {
+     "verified": 133,
+     "unconfirmed": 0,
+     "drift": 0,
+     "differs": 0,
+     "meta": 8,
+     "absent": 0
+    },
+    "files_matched": 590,
+    "unreferenced_files": 0,
+    "drift_files": 0,
+    "config_files": 0
+   }
+  },
+  {
+   "image": "23.05.5_ramips-mt7621_xiaomi_mi-router-4a-gigabit",
+   "release": "23.05.5",
+   "target": "ramips/mt7621",
+   "components": 137,
+   "files": 1012,
+   "executables": 155,
+   "mode": "reference",
+   "sibling": "ubnt_edgerouter-x",
+   "ref": {
+    "false_alarms": [
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/wpad",
+      "detail": "content differs from the signed feed build of wpad-basic-mbedtls; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/wpad"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     }
+    ],
+    "status": {
+     "verified": 119,
+     "unconfirmed": 1,
+     "drift": 8,
+     "differs": 1,
+     "meta": 7,
+     "absent": 1
+    },
+    "files_matched": 563,
+    "unreferenced_files": 1,
+    "drift_files": 17,
+    "config_files": 4
+   },
+   "ref+sibling": {
+    "false_alarms": [
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/wpad",
+      "detail": "content differs from the signed feed build of wpad-basic-mbedtls; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/wpad"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     }
+    ],
+    "status": {
+     "verified": 127,
+     "unconfirmed": 1,
+     "drift": 1,
+     "differs": 1,
+     "meta": 7,
+     "absent": 0
+    },
+    "files_matched": 583,
+    "unreferenced_files": 0,
+    "drift_files": 1,
+    "config_files": 1
+   }
+  },
+  {
+   "image": "23.05.5_ramips-mt7621_ubnt_edgerouter-x",
+   "release": "23.05.5",
+   "target": "ramips/mt7621",
+   "components": 114,
+   "files": 902,
+   "executables": 139,
+   "mode": "reference",
+   "sibling": "xiaomi_mi-router-4a-gigabit",
+   "ref": {
+    "false_alarms": [],
+    "status": {
+     "verified": 99,
+     "unconfirmed": 0,
+     "drift": 7,
+     "differs": 0,
+     "meta": 7,
+     "absent": 1
+    },
+    "files_matched": 524,
+    "unreferenced_files": 1,
+    "drift_files": 16,
+    "config_files": 4
+   },
+   "ref+sibling": {
+    "false_alarms": [],
+    "status": {
+     "verified": 107,
+     "unconfirmed": 0,
+     "drift": 0,
+     "differs": 0,
+     "meta": 7,
+     "absent": 0
+    },
+    "files_matched": 544,
+    "unreferenced_files": 0,
+    "drift_files": 0,
+    "config_files": 1
+   }
+  },
+  {
+   "image": "23.05.5_mediatek-filogic_glinet_gl-mt6000",
+   "release": "23.05.5",
+   "target": "mediatek/filogic",
+   "components": 164,
+   "files": 1136,
+   "executables": 173,
+   "mode": "reference",
+   "sibling": "bananapi_bpi-r3",
+   "ref": {
+    "false_alarms": [
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/px5g",
+      "detail": "content differs from the signed feed build of px5g-mbedtls; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/px5g"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     },
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/wpad",
+      "detail": "content differs from the signed feed build of wpad-basic-mbedtls; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/wpad"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     }
+    ],
+    "status": {
+     "verified": 132,
+     "unconfirmed": 9,
+     "drift": 9,
+     "differs": 2,
+     "meta": 11,
+     "absent": 1
+    },
+    "files_matched": 602,
+    "unreferenced_files": 1,
+    "drift_files": 19,
+    "config_files": 4
+   },
+   "ref+sibling": {
+    "false_alarms": [],
+    "status": {
+     "verified": 153,
+     "unconfirmed": 0,
+     "drift": 0,
+     "differs": 0,
+     "meta": 11,
+     "absent": 0
+    },
+    "files_matched": 628,
+    "unreferenced_files": 0,
+    "drift_files": 0,
+    "config_files": 0
+   }
+  },
+  {
+   "image": "23.05.5_mediatek-filogic_bananapi_bpi-r3",
+   "release": "23.05.5",
+   "target": "mediatek/filogic",
+   "components": 170,
+   "files": 1165,
+   "executables": 178,
+   "mode": "reference",
+   "sibling": "glinet_gl-mt6000",
+   "ref": {
+    "false_alarms": [
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/px5g",
+      "detail": "content differs from the signed feed build of px5g-mbedtls; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/px5g"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     },
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/wpad",
+      "detail": "content differs from the signed feed build of wpad-basic-mbedtls; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/wpad"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     }
+    ],
+    "status": {
+     "verified": 138,
+     "unconfirmed": 9,
+     "drift": 9,
+     "differs": 2,
+     "meta": 11,
+     "absent": 1
+    },
+    "files_matched": 613,
+    "unreferenced_files": 1,
+    "drift_files": 19,
+    "config_files": 4
+   },
+   "ref+sibling": {
+    "false_alarms": [],
+    "status": {
+     "verified": 159,
+     "unconfirmed": 0,
+     "drift": 0,
+     "differs": 0,
+     "meta": 11,
+     "absent": 0
+    },
+    "files_matched": 639,
+    "unreferenced_files": 0,
+    "drift_files": 0,
+    "config_files": 0
+   }
+  },
+  {
+   "image": "23.05.5_x86-64_generic",
+   "release": "23.05.5",
+   "target": "x86/64",
+   "components": 150,
+   "files": 1069,
+   "executables": 161,
+   "mode": "reference",
+   "sibling": null,
+   "ref": {
+    "false_alarms": [
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/e2fsck",
+      "detail": "content differs from the signed feed build of e2fsprogs; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/e2fsck"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     },
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/mke2fs",
+      "detail": "content differs from the signed feed build of e2fsprogs; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/mke2fs"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     }
+    ],
+    "status": {
+     "verified": 126,
+     "unconfirmed": 2,
+     "drift": 7,
+     "differs": 1,
+     "meta": 13,
+     "absent": 1
+    },
+    "files_matched": 580,
+    "unreferenced_files": 1,
+    "drift_files": 16,
+    "config_files": 4
+   }
+  },
+  {
+   "image": "23.05.5_bcm27xx-bcm2711_rpi-4",
+   "release": "23.05.5",
+   "target": "bcm27xx/bcm2711",
+   "components": 157,
+   "files": 1126,
+   "executables": 185,
+   "mode": "reference",
+   "sibling": null,
+   "ref": {
+    "false_alarms": [
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/e2fsck",
+      "detail": "content differs from the signed feed build of e2fsprogs; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/e2fsck"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     },
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/mke2fs",
+      "detail": "content differs from the signed feed build of e2fsprogs; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/mke2fs"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     },
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/px5g",
+      "detail": "content differs from the signed feed build of px5g-mbedtls; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/px5g"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     }
+    ],
+    "status": {
+     "verified": 124,
+     "unconfirmed": 10,
+     "drift": 9,
+     "differs": 2,
+     "meta": 11,
+     "absent": 1
+    },
+    "files_matched": 613,
+    "unreferenced_files": 1,
+    "drift_files": 18,
+    "config_files": 4
+   }
+  },
+  {
+   "image": "24.10.8_ath79-generic_tplink_archer-c7-v2",
+   "release": "24.10.8",
+   "target": "ath79/generic",
+   "components": 150,
+   "files": 1094,
+   "executables": 161,
+   "mode": "reference",
+   "sibling": "glinet_gl-ar300m16",
+   "ref": {
+    "false_alarms": [],
+    "status": {
+     "verified": 134,
+     "unconfirmed": 2,
+     "drift": 5,
+     "differs": 0,
+     "meta": 8,
+     "absent": 1
+    },
+    "files_matched": 613,
+    "unreferenced_files": 3,
+    "drift_files": 9,
+    "config_files": 4
+   },
+   "ref+sibling": {
+    "false_alarms": [],
+    "status": {
+     "verified": 140,
+     "unconfirmed": 2,
+     "drift": 0,
+     "differs": 0,
+     "meta": 8,
+     "absent": 0
+    },
+    "files_matched": 629,
+    "unreferenced_files": 0,
+    "drift_files": 0,
+    "config_files": 0
+   }
+  },
+  {
+   "image": "24.10.8_ath79-generic_glinet_gl-ar300m16",
+   "release": "24.10.8",
+   "target": "ath79/generic",
+   "components": 145,
+   "files": 1071,
+   "executables": 157,
+   "mode": "reference",
+   "sibling": "tplink_archer-c7-v2",
+   "ref": {
+    "false_alarms": [],
+    "status": {
+     "verified": 131,
+     "unconfirmed": 0,
+     "drift": 5,
+     "differs": 0,
+     "meta": 8,
+     "absent": 1
+    },
+    "files_matched": 605,
+    "unreferenced_files": 3,
+    "drift_files": 9,
+    "config_files": 4
+   },
+   "ref+sibling": {
+    "false_alarms": [],
+    "status": {
+     "verified": 137,
+     "unconfirmed": 0,
+     "drift": 0,
+     "differs": 0,
+     "meta": 8,
+     "absent": 0
+    },
+    "files_matched": 621,
+    "unreferenced_files": 0,
+    "drift_files": 0,
+    "config_files": 0
+   }
+  },
+  {
+   "image": "24.10.8_ramips-mt7621_xiaomi_mi-router-4a-gigabit",
+   "release": "24.10.8",
+   "target": "ramips/mt7621",
+   "components": 147,
+   "files": 1092,
+   "executables": 164,
+   "mode": "reference",
+   "sibling": "ubnt_edgerouter-x",
+   "ref": {
+    "false_alarms": [],
+    "status": {
+     "verified": 129,
+     "unconfirmed": 2,
+     "drift": 8,
+     "differs": 0,
+     "meta": 7,
+     "absent": 1
+    },
+    "files_matched": 616,
+    "unreferenced_files": 4,
+    "drift_files": 12,
+    "config_files": 4
+   },
+   "ref+sibling": {
+    "false_alarms": [],
+    "status": {
+     "verified": 137,
+     "unconfirmed": 2,
+     "drift": 1,
+     "differs": 0,
+     "meta": 7,
+     "absent": 0
+    },
+    "files_matched": 633,
+    "unreferenced_files": 1,
+    "drift_files": 1,
+    "config_files": 1
+   }
+  },
+  {
+   "image": "24.10.8_ramips-mt7621_ubnt_edgerouter-x",
+   "release": "24.10.8",
+   "target": "ramips/mt7621",
+   "components": 124,
+   "files": 973,
+   "executables": 145,
+   "mode": "reference",
+   "sibling": "xiaomi_mi-router-4a-gigabit",
+   "ref": {
+    "false_alarms": [],
+    "status": {
+     "verified": 109,
+     "unconfirmed": 0,
+     "drift": 7,
+     "differs": 0,
+     "meta": 7,
+     "absent": 1
+    },
+    "files_matched": 568,
+    "unreferenced_files": 3,
+    "drift_files": 11,
+    "config_files": 4
+   },
+   "ref+sibling": {
+    "false_alarms": [],
+    "status": {
+     "verified": 117,
+     "unconfirmed": 0,
+     "drift": 0,
+     "differs": 0,
+     "meta": 7,
+     "absent": 0
+    },
+    "files_matched": 585,
+    "unreferenced_files": 0,
+    "drift_files": 0,
+    "config_files": 1
+   }
+  },
+  {
+   "image": "24.10.8_mediatek-filogic_glinet_gl-mt6000",
+   "release": "24.10.8",
+   "target": "mediatek/filogic",
+   "components": 170,
+   "files": 1188,
+   "executables": 174,
+   "mode": "reference",
+   "sibling": "bananapi_bpi-r3",
+   "ref": {
+    "false_alarms": [],
+    "status": {
+     "verified": 139,
+     "unconfirmed": 13,
+     "drift": 6,
+     "differs": 0,
+     "meta": 11,
+     "absent": 1
+    },
+    "files_matched": 643,
+    "unreferenced_files": 4,
+    "drift_files": 11,
+    "config_files": 4
+   },
+   "ref+sibling": {
+    "false_alarms": [],
+    "status": {
+     "verified": 159,
+     "unconfirmed": 0,
+     "drift": 0,
+     "differs": 0,
+     "meta": 11,
+     "absent": 0
+    },
+    "files_matched": 661,
+    "unreferenced_files": 1,
+    "drift_files": 0,
+    "config_files": 0
+   }
+  },
+  {
+   "image": "24.10.8_mediatek-filogic_bananapi_bpi-r3",
+   "release": "24.10.8",
+   "target": "mediatek/filogic",
+   "components": 176,
+   "files": 1216,
+   "executables": 179,
+   "mode": "reference",
+   "sibling": "glinet_gl-mt6000",
+   "ref": {
+    "false_alarms": [],
+    "status": {
+     "verified": 145,
+     "unconfirmed": 13,
+     "drift": 6,
+     "differs": 0,
+     "meta": 11,
+     "absent": 1
+    },
+    "files_matched": 654,
+    "unreferenced_files": 3,
+    "drift_files": 11,
+    "config_files": 4
+   },
+   "ref+sibling": {
+    "false_alarms": [],
+    "status": {
+     "verified": 165,
+     "unconfirmed": 0,
+     "drift": 0,
+     "differs": 0,
+     "meta": 11,
+     "absent": 0
+    },
+    "files_matched": 672,
+    "unreferenced_files": 0,
+    "drift_files": 0,
+    "config_files": 0
+   }
+  },
+  {
+   "image": "24.10.8_x86-64_generic",
+   "release": "24.10.8",
+   "target": "x86/64",
+   "components": 175,
+   "files": 1233,
+   "executables": 171,
+   "mode": "reference",
+   "sibling": null,
+   "ref": {
+    "false_alarms": [
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/e2fsck",
+      "detail": "content differs from the signed feed build of e2fsprogs; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/e2fsck"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     },
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/mke2fs",
+      "detail": "content differs from the signed feed build of e2fsprogs; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/mke2fs"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     }
+    ],
+    "status": {
+     "verified": 152,
+     "unconfirmed": 3,
+     "drift": 5,
+     "differs": 1,
+     "meta": 13,
+     "absent": 1
+    },
+    "files_matched": 674,
+    "unreferenced_files": 3,
+    "drift_files": 9,
+    "config_files": 4
+   }
+  },
+  {
+   "image": "24.10.8_bcm27xx-bcm2711_rpi-4",
+   "release": "24.10.8",
+   "target": "bcm27xx/bcm2711",
+   "components": 167,
+   "files": 1201,
+   "executables": 190,
+   "mode": "reference",
+   "sibling": null,
+   "ref": {
+    "false_alarms": [
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/e2fsck",
+      "detail": "content differs from the signed feed build of e2fsprogs; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/e2fsck"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     },
+     {
+      "cls": "SBOM-INTEGRITY",
+      "subject": "usr/sbin/mke2fs",
+      "detail": "content differs from the signed feed build of e2fsprogs; a same-version feed rebuild cannot be excluded without an official sibling image (--sibling)",
+      "evidence": [
+       "usr/sbin/mke2fs"
+      ],
+      "severity": "medium",
+      "verification": "needs review",
+      "kind": "SBOM"
+     }
+    ],
+    "status": {
+     "verified": 136,
+     "unconfirmed": 13,
+     "drift": 5,
+     "differs": 1,
+     "meta": 11,
+     "absent": 1
+    },
+    "files_matched": 666,
+    "unreferenced_files": 3,
+    "drift_files": 9,
+    "config_files": 4
+   }
+  },
+  {
+   "image": "25.12.6_ath79-generic_tplink_archer-c7-v2",
+   "release": "25.12.6",
+   "target": "ath79/generic",
+   "components": 157,
+   "files": 869,
+   "executables": 160,
+   "mode": "db (apk digests)",
+   "integrity_checked": 863,
+   "db": []
+  },
+  {
+   "image": "25.12.6_ath79-generic_glinet_gl-ar300m16",
+   "release": "25.12.6",
+   "target": "ath79/generic",
+   "components": 151,
+   "files": 854,
+   "executables": 156,
+   "mode": "db (apk digests)",
+   "integrity_checked": 848,
+   "db": []
+  },
+  {
+   "image": "25.12.6_ramips-mt7621_xiaomi_mi-router-4a-gigabit",
+   "release": "25.12.6",
+   "target": "ramips/mt7621",
+   "components": 152,
+   "files": 874,
+   "executables": 168,
+   "mode": "db (apk digests)",
+   "integrity_checked": 868,
+   "db": []
+  },
+  {
+   "image": "25.12.6_ramips-mt7621_ubnt_edgerouter-x",
+   "release": "25.12.6",
+   "target": "ramips/mt7621",
+   "components": 128,
+   "files": 777,
+   "executables": 148,
+   "mode": "db (apk digests)",
+   "integrity_checked": 771,
+   "db": []
+  },
+  {
+   "image": "25.12.6_mediatek-filogic_glinet_gl-mt6000",
+   "release": "25.12.6",
+   "target": "mediatek/filogic",
+   "components": 177,
+   "files": 928,
+   "executables": 178,
+   "mode": "db (apk digests)",
+   "integrity_checked": 922,
+   "db": []
+  },
+  {
+   "image": "25.12.6_mediatek-filogic_bananapi_bpi-r3",
+   "release": "25.12.6",
+   "target": "mediatek/filogic",
+   "components": 183,
+   "files": 945,
+   "executables": 183,
+   "mode": "db (apk digests)",
+   "integrity_checked": 939,
+   "db": []
+  },
+  {
+   "image": "25.12.6_x86-64_generic",
+   "release": "25.12.6",
+   "target": "x86/64",
+   "components": 182,
+   "files": 940,
+   "executables": 171,
+   "mode": "db (apk digests)",
+   "integrity_checked": 934,
+   "db": []
+  },
+  {
+   "image": "25.12.6_bcm27xx-bcm2711_rpi-4",
+   "release": "25.12.6",
+   "target": "bcm27xx/bcm2711",
+   "components": 177,
+   "files": 959,
+   "executables": 190,
+   "mode": "db (apk digests)",
+   "integrity_checked": 953,
+   "db": []
+  }
+ ]
+}

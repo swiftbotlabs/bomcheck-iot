@@ -77,3 +77,22 @@ so results do not drift with the calendar. Benchmark seeds are deterministic (se
   positive.
 - **Edge-AI.** Carved models are compared by SHA-256 with the model files their publishers release
   (data/edgeai/SOURCES.md).
+
+## Round 3 additions (2026-12-07)
+
+Clean controls (false alarms on untouched official images, correct SBOM):
+
+    python3 bench/cleanctl.py results/cleanctl.json data/openwrt-heldout/corpus.json data/openwrt/corpus.json \
+        --work work/cleanctl --ref-cache ref-cache
+
+CBOM rule version 2 (miss analysis in docs/cbom-misses.md; freeze record in docs/cbom-freeze.txt; the two `*_fresh`
+label files were made after that freeze):
+
+    python3 scripts/cbom_label_v2.py --out results/cbom_all_v2.json
+    sha256sum -c <(grep -E '^[0-9a-f]{64}  ' docs/cbom-freeze.txt)
+
+AI-BOM at scale (downloads are checked against the vendor-published hash and never executed; see
+data/edgeai/SOURCES2.md):
+
+    python3 -I scripts/edgeai_fetch/fetch_esphome.py ...   # see the script header for arguments
+    python3 -I scripts/edgeai_scale.py --data data/edgeai2 --data1 data/edgeai --out results/edgeai2.json

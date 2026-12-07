@@ -65,16 +65,16 @@
    "unowned": 0
   },
   "runtime_s": {
-   "unpack": 6.05,
-   "evidence": 41.13,
-   "checks": 2.17
+   "unpack": 0.17,
+   "evidence": 1.3,
+   "checks": 0.72
   }
  },
  "summary": {
-  "total": 377,
+  "total": 378,
   "by_class": {
    "CBOM-CERT-EXPIRED": 1,
-   "CBOM-DEPRECATED-PRIMITIVE": 7,
+   "CBOM-DEPRECATED-PRIMITIVE": 8,
    "CBOM-QUANTUM-VULNERABLE": 6,
    "SBOM-LICENSE-NONSPDX": 143,
    "SBOM-MISSING-COMPONENT": 10,
@@ -88,16 +88,16 @@
   },
   "by_bom": {
    "SBOM": 362,
-   "CBOM": 14,
+   "CBOM": 15,
    "XBOM": 1
   },
   "by_verification": {
    "automated": 367,
    "unverifiable": 3,
-   "needs-review": 7
+   "needs-review": 8
   },
   "by_severity": {
-   "medium": 110,
+   "medium": 111,
    "high": 8,
    "low": 253,
    "info": 6
@@ -219,9 +219,10 @@
   {
    "cls": "CBOM-DEPRECATED-PRIMITIVE",
    "subject": "DES",
-   "detail": "DES: 56-bit key; used by 1 file(s)",
+   "detail": "DES: 56-bit key; used by 2 file(s)",
    "evidence": [
-    "lib/functions/system.sh"
+    "lib/functions/system.sh",
+    "usr/lib/libmbedcrypto.so.3.6.6"
    ],
    "severity": "medium",
    "verification": "needs-review",
@@ -230,16 +231,16 @@
   {
    "cls": "CBOM-DEPRECATED-PRIMITIVE",
    "subject": "MD5",
-   "detail": "MD5: collisions (RFC 6151); used by 19 file(s)",
+   "detail": "MD5: collisions (RFC 6151); used by 21 file(s)",
    "evidence": [
     "bin/busybox",
     "bin/opkg",
     "etc/init.d/dnsmasq",
     "lib/libc.so",
     "lib/libfstools.so",
+    "lib/libubox.so.20240329",
     "lib/netifd/hostapd.sh",
-    "lib/upgrade/dualboot_datachk.sh",
-    "lib/upgrade/failsafe_datachk.sh"
+    "lib/upgrade/dualboot_datachk.sh"
    ],
    "severity": "medium",
    "verification": "needs-review",
@@ -260,9 +261,11 @@
   {
    "cls": "CBOM-DEPRECATED-PRIMITIVE",
    "subject": "SHA-1",
-   "detail": "SHA-1: collisions; NIST SP 800-131A r2 disallows for signatures, retires SHA-1 by 2030; used by 5 file(s)",
+   "detail": "SHA-1: collisions; NIST SP 800-131A r2 disallows for signatures, retires SHA-1 by 2030; used by 7 file(s)",
    "evidence": [
     "bin/busybox",
+    "etc/modules.d/09-crypto-rng",
+    "usr/lib/libmbedcrypto.so.3.6.6",
     "usr/sbin/dropbear",
     "usr/sbin/pppd",
     "usr/sbin/wpad",
@@ -279,6 +282,19 @@
    "evidence": [
     "lib/netifd/netifd-wireless.sh",
     "usr/sbin/wpad"
+   ],
+   "severity": "medium",
+   "verification": "needs-review",
+   "kind": "CBOM"
+  },
+  {
+   "cls": "CBOM-DEPRECATED-PRIMITIVE",
+   "subject": "WEP",
+   "detail": "WEP: broken (RC4/IV reuse); used by 3 file(s)",
+   "evidence": [
+    "lib/netifd/hostapd.sh",
+    "lib/netifd/netifd-wireless.sh",
+    "lib/netifd/wireless/mac80211.sh"
    ],
    "severity": "medium",
    "verification": "needs-review",

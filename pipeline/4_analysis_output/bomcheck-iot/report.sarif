@@ -7808,7 +7808,7 @@
      "ruleId": "CBOM-DEPRECATED-PRIMITIVE",
      "level": "warning",
      "message": {
-      "text": "DES: DES: 56-bit key; used by 1 file(s)"
+      "text": "DES: DES: 56-bit key; used by 2 file(s)"
      },
      "locations": [
       {
@@ -7888,7 +7888,7 @@
      "ruleId": "CBOM-DEPRECATED-PRIMITIVE",
      "level": "warning",
      "message": {
-      "text": "MD5: MD5: collisions (RFC 6151); used by 19 file(s)"
+      "text": "MD5: MD5: collisions (RFC 6151); used by 21 file(s)"
      },
      "locations": [
       {
@@ -7948,7 +7948,7 @@
      "ruleId": "CBOM-DEPRECATED-PRIMITIVE",
      "level": "warning",
      "message": {
-      "text": "SHA-1: SHA-1: collisions; NIST SP 800-131A r2 disallows for signatures, retires SHA-1 by 2030; used by 5 file(s)"
+      "text": "SHA-1: SHA-1: collisions; NIST SP 800-131A r2 disallows for signatures, retires SHA-1 by 2030; used by 7 file(s)"
      },
      "locations": [
       {
@@ -7975,6 +7975,26 @@
        "physicalLocation": {
         "artifactLocation": {
          "uri": "lib/netifd/netifd-wireless.sh"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "verification": "needs-review",
+      "bom": "CBOM"
+     }
+    },
+    {
+     "ruleId": "CBOM-DEPRECATED-PRIMITIVE",
+     "level": "warning",
+     "message": {
+      "text": "WEP: WEP: broken (RC4/IV reuse); used by 3 file(s)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "lib/netifd/hostapd.sh"
         }
        }
       }

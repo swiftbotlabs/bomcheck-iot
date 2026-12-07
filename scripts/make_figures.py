@@ -251,6 +251,59 @@ if EA:
     M["aiBoxModels"] = box["comparison"]["found"]
     M["aiRpiModels"] = rpi["comparison"]["found"]
     M["aiRpiLicReview"] = len(rpi["comparison"].get("license_needs_review", []))
+CB2 = _load(f"{R}/cbom_all_v2.json")
+if CB2:
+    def _pr(c, nm):
+        M[f"{nm}P"], M[f"{nm}R"] = f"{c['precision']:.2f}", f"{c['recall']:.2f}"
+        M[f"{nm}TP"], M[f"{nm}FP"], M[f"{nm}FN"] = c["tp"], c["fp"], c["fn"]
+    fr = CB2["pooled_fresh-heldout"]
+    _pr(fr["bomcheck"], "cbFresh"); _pr(fr["crypto-grep"], "kwFresh")
+    M["cbFreshN"] = fr["bomcheck"]["tp"] + fr["bomcheck"]["fn"]
+    M["cbFreshImgs"] = len(fr["images"])
+    C = CB2["comparisons"]
+    v1f = [v for k, v in C.items() if k.startswith("v1_code_fresh")][0]["pooled_heldout"]["bomcheck"]
+    _pr(v1f, "cbVoneFresh")
+    v1 = [v for k, v in C.items() if k.startswith("v1_code_original")][0]["pooled_heldout"]
+    v2 = [v for k, v in C.items() if k.startswith("v2_code_original")][0]["pooled_heldout"]
+    _pr(v1["bomcheck"], "cbPostVone"); _pr(v2["bomcheck"], "cbPostVtwo"); _pr(v2["crypto-grep"], "kwPost")
+    M["cbPostN"] = v2["bomcheck"]["tp"] + v2["bomcheck"]["fn"]
+CL = _load(f"{R}/cleanctl.json")
+if CL:
+    S = CL["summary"]
+    for t, k in (("ref", "Ref"), ("ref+sibling", "Sib")):
+        x = S[t]
+        M[f"cl{k}Imgs"], M[f"cl{k}Comps"], M[f"cl{k}FA"], M[f"cl{k}Auto"] = x["images"], x["components"], x["false_alarms"], x["automated"]
+        M[f"cl{k}Rate"] = f"{100 * x['rate']:.2f}"
+        M[f"cl{k}AutoRate"] = f"{100 * x['automated_rate']:.2f}"
+        M[f"cl{k}Clean"] = sum(1 for n in x["per_image"] if n == 0)
+        M[f"cl{k}Max"] = max(x["per_image"]) if x["per_image"] else 0
+        st = x["status"]
+        M[f"cl{k}Verified"] = st["verified"]
+        M[f"cl{k}VerPct"] = f"{100 * st['verified'] / max(1, x['components']):.1f}"
+        M[f"cl{k}Unconf"], M[f"cl{k}Drift"], M[f"cl{k}Meta"], M[f"cl{k}Absent"], M[f"cl{k}Differs"] = (
+            st["unconfirmed"], st["drift"], st["meta"], st["absent"], st["differs"])
+    a = S["db_apk"]
+    M["clApkImgs"], M["clApkComps"], M["clApkFA"] = a["images"], a["components"], a["false_alarms"]
+    M["clImgs"] = len(CL["rows"])
+E2 = _load(f"{R}/edgeai2.json")
+if E2:
+    T = E2["totals"]
+    M["aiInputs"], M["aiInst"], M["aiDistinct"] = T["inputs"], T["model_instances"], T["distinct_models"]
+    M["aiEco"] = len(T["ecosystems"])
+    M["aiFn"], M["aiFnD"] = T["instances_found_filename"], T["distinct_found_filename"]
+    M["aiHash"], M["aiHashD"] = T["instances_found_hash"], T["distinct_found_hash"]
+    M["aiContent"], M["aiContentD"] = T["instances_found_content"], T["distinct_found_content"]
+    M["aiFnFP"] = T["instances_found_filename_false_positive"]
+    M["aiCarvedPub"] = sum(s["summary"]["instances"]["carved_or_parsed_bytes_match_reference"] for s in E2["sources"])
+    esp = [s for s in E2["sources"] if s["kind"] == "esp"]
+    M["aiEspInputs"] = sum(s["summary"]["inputs"] for s in esp)
+    M["aiEspInst"] = sum(s["summary"]["instances"]["total"] for s in esp)
+    M["aiEspFn"] = sum(s["summary"]["instances"]["filename"] for s in esp)
+    M["aiEspHash"] = sum(s["summary"]["instances"]["hash"] for s in esp)
+    chg = [c for s in esp for c in s["longitudinal"]["byte_changes_same_name"]]
+    M["aiSwaps"] = len(chg)
+    M["aiSwapsUndecl"] = sum(1 for c in chg if c["vendor_manifest_or_package_declares_model_change"] is False)
+    M["aiLicFind"] = sum(len(s["licence_findings"]) for s in E2["sources"])
 with open(f"{OUT}/numbers.tex", "a") as f:
     for k, v in M.items():
         f.write(f"\\newcommand{{\\{k}}}{{{v}}}\n")

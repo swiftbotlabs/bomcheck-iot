@@ -56,7 +56,7 @@
   "MD5|lib/netifd/hostapd.sh": "TP-nonsec",
   "MD5|lib/upgrade/failsafe_datachk.sh": "TP-nonsec",
   "MD5|lib/upgrade/openmesh.sh": "TP-nonsec",
-  "MD5|lib/upgrade/stage2": "TP-nonsec",
+  "MD5|lib/upgrade/stage2": "FP",
   "MD5|sbin/procd": "TP-nonsec",
   "MD5|usr/lib/libuclient.so": "TP",
   "MD5|usr/sbin/odhcp6c": "TP",
@@ -64,10 +64,35 @@
   "RC4|lib/modules/6.6.144/mac80211.ko": "TP",
   "SHA-1|lib/modules/6.6.144/mac80211.ko": "FP",
   "MD5|bin/opkg": "TP",
-  "RC4|lib/netifd/netifd-wireless.sh": "TP"
+  "RC4|lib/netifd/netifd-wireless.sh": "TP",
+  "DES|lib/libc.so": "TP",
+  "DES|usr/sbin/pppd": "TP",
+  "MD5|usr/libexec/cgi-io": "TP-nonsec",
+  "SHA-1|etc/modules.d/09-crypto-rng": "TP",
+  "WEP|lib/netifd/hostapd.sh": "TP",
+  "WEP|lib/netifd/netifd-wireless.sh": "TP",
+  "WEP|lib/netifd/wireless/mac80211.sh": "TP"
  },
  "_doc2": "Second labelling pass (same annotator) added pairs that only bomcheck reported; each was checked by reading the importing code path (md5_* imports from libubox, md5sum in scripts, TKIP->arc4 in mac80211). This image was used to tune rules; see the held-out image file for an untuned estimate.",
  "_notes": {
   "2026-12-07 late labels": "MD5|bin/opkg: opkg computes and compares package/conffile MD5 sums (strings \"Package %s md5sum mismatch\", file_md5sum_alloc). RC4|netifd-wireless.sh: configures WEP/TKIP ciphers (RC4); labelled as on the held-out image. Both pairs were reported by bomcheck but unlabelled in the first pass."
+ },
+ "_corrections": {
+  "MD5|lib/upgrade/stage2": {
+   "old": "TP-nonsec",
+   "new": "FP",
+   "why": "md5sum appears only as a word in the `for binary in ...` list of tools copied into the sysupgrade ramfs; the script never runs md5sum. The three held-out files label the byte-identical script FP and their _notes say that convention was followed; this tuning label was the inconsistent one.",
+   "when": "2026-12-07 (cbom2)"
+  }
+ },
+ "_added_v2": {
+  "_doc": "Pairs first reported by the cbom2 rules that the earlier labelling pass had not labelled (they were outside its candidate set). Each was labelled by reading the file, using the same criterion and the conventions already in these files. They are added AFTER seeing our method's output, so they can only help our method; results are reported both with and without them (STATUS.md).",
+  "DES|lib/libc.so": "TP: musl exports setkey/encrypt (XSI DES) and DES crypt (implements), as on x86/mi4ag",
+  "DES|usr/sbin/pppd": "TP: defines DesEncrypt/DesDecrypt for MS-CHAP (invokes DES), as on x86/mi4ag",
+  "MD5|usr/libexec/cgi-io": "TP-nonsec: argv strings '/bin/busybox' 'md5sum' with exec imports: runs md5sum on uploaded file (integrity), as on x86/mi4ag",
+  "SHA-1|etc/modules.d/09-crypto-rng": "TP: loads drbg at boot; drbg instantiates hmac(sha1) DRBGs (configures)",
+  "WEP|lib/netifd/hostapd.sh": "TP: hostapd_append_wep_key writes wep_key0..3 / wep_keyidx into hostapd config (configures), as labelled on the mi4ag image",
+  "WEP|lib/netifd/netifd-wireless.sh": "TP: defines prepare_key_wep() and sets auth_type=wep for *wep* encryption (configures), as on mi4ag/x86",
+  "WEP|lib/netifd/wireless/mac80211.sh": "TP: auth_type=wep builds WEP keyspec via prepare_key_wep for adhoc/mesh (configures), as on mi4ag"
  }
 }
