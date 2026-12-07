@@ -1,0 +1,14 @@
+\setlength{\tabcolsep}{1.8pt}\begin{tabular}{@{}lrccccc@{}}
+\toprule
+& & \multicolumn{2}{c}{ours} & \multicolumn{3}{c}{re-implemented baselines} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+BOM & faults & P/R & hard & NTIA R & diff P/R & schema R \\
+\midrule
+SBOM & 1104 & 1.00/1.00 & 65/113 & 0.16 & 0.15/0.40 & 0.00 \\
+CBOM & 720 & 1.00/1.00 & 144/144 & 0.00 & --/0.00 & 0.00 \\
+AI-BOM & 162 & 1.00/1.00 & 72/216 & 0.00 & --/0.00 & 0.00 \\
+Cross-BOM & 72 & 1.00/1.00 & 72/72 & 0.00 & --/0.00 & 0.00 \\
+\midrule
+All & 2058 & \textbf{1.00/1.00} & 353/545 & 0.09 & 0.15/0.22 & 0.00 \\
+\bottomrule
+\end{tabular}

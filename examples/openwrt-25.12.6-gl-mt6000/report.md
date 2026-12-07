@@ -1,0 +1,229 @@
+# bomcheck-iot report: openwrt-25.12.6-mediatek-filogic-glinet_gl-mt6000-squashfs-sysupgrade.bin
+
+- **release**: `25.12.6`
+- **target**: `mediatek/filogic`
+- **device**: `glinet_gl-mt6000`
+- **sbom**: `data/openwrt/25.12.6/mediatek-filogic/bom.cdx.json`
+- **pkgdb**: `apk`
+- **kernel**: `6.12.112`
+- **evidence**: {'files': 928, 'elf': 178, 'packages': 177, 'unowned': 0}
+
+**404 findings** - by BOM {'SBOM': 390, 'CBOM': 13, 'XBOM': 1} - by severity {'medium': 129, 'high': 20, 'low': 249, 'info': 6} - automated/needs-review/unverifiable {'automated': 393, 'unverifiable': 3, 'needs-review': 8}
+
+| class | n | severity | verification |
+|---|---:|---|---|
+| SBOM-MISSING-COMPONENT | 42 | high | automated |
+| SBOM-VULNERABLE-COMPONENT | 4 | high | automated (3), needs-review (1) |
+| XBOM-CRYPTO-LIB-UNDECLARED | 1 | high | automated |
+| CBOM-DEPRECATED-PRIMITIVE | 7 | medium | needs-review |
+| SBOM-LICENSE-MISSING | 1 | medium | automated |
+| SBOM-NO-DEPENDENCY-GRAPH | 1 | medium | automated |
+| SBOM-NO-IDENTIFIER | 87 | medium | automated |
+| SBOM-NTIA-MINIMUM | 3 | medium | automated |
+| SBOM-PROVENANCE-UNVERIFIABLE | 3 | medium | unverifiable |
+| SBOM-LICENSE-NONSPDX | 138 | low | automated |
+| SBOM-VERSION-INCOMPLETE | 111 | low | automated |
+| CBOM-QUANTUM-VULNERABLE | 6 | info | automated |
+
+## Findings (high and medium first, max 200)
+
+- `high` **SBOM-MISSING-COMPONENT** `e2fsprogs` - installed package e2fsprogs 1.47.3-r1 not in SBOM
+- `high` **SBOM-MISSING-COMPONENT** `f2fsck` - installed package f2fsck 1.16.0-r4 not in SBOM
+- `high` **SBOM-MISSING-COMPONENT** `iw` - installed package iw 6.17-r1 not in SBOM
+- `high` **SBOM-MISSING-COMPONENT** `kmod-mt7986-firmware` - installed firmware blob kmod-mt7986-firmware 6.12.112.2026.03.19~39c960c3-r3 not in SBOM
+- `high` **SBOM-MISSING-COMPONENT** `libblkid` - installed package libblkid1 2.41.5-r1 not in SBOM
+- `high` **SBOM-MISSING-COMPONENT** `libcomerr` - installed package libcomerr0 1.47.3-r1 not in SBOM
+- `high` **SBOM-MISSING-COMPONENT** `libe2p` - installed package libe2p2 1.47.3-r1 not in SBOM
+- `high` **SBOM-MISSING-COMPONENT** `libext2fs` - installed package libext2fs2 1.47.3-r1 not in SBOM
+- `high` **SBOM-MISSING-COMPONENT** `libf2fs` - installed package libf2fs6 1.16.0-r4 not in SBOM
+- `high` **SBOM-MISSING-COMPONENT** `libpthread` - installed package libpthread 1.2.5-r5 not in SBOM
+- `high` **SBOM-MISSING-COMPONENT** `librt` - installed package librt 1.2.5-r5 not in SBOM
+- `high` **SBOM-MISSING-COMPONENT** `libss` - installed package libss2 1.47.3-r1 not in SBOM
+- `high` **SBOM-MISSING-COMPONENT** `libuuid` - installed package libuuid1 2.41.5-r1 not in SBOM
+- `high` **SBOM-MISSING-COMPONENT** `mkf2fs` - installed package mkf2fs 1.16.0-r4 not in SBOM
+- `high` **SBOM-MISSING-COMPONENT** `mt7986-wo-firmware` - installed firmware blob mt7986-wo-firmware 20260221-r1 not in SBOM
+- `high` **SBOM-MISSING-COMPONENT** `ucode-mod-digest` - installed package ucode-mod-digest 2026.01.16~85922056-r2 not in SBOM
+- `high` **SBOM-MISSING-COMPONENT** `wifi-scripts` - installed package wifi-scripts 1.0-r1 not in SBOM
+- `high` **SBOM-MISSING-COMPONENT** `wireless-regdb` - installed package wireless-regdb 2026.09.03-r1 not in SBOM
+- `high` **SBOM-VULNERABLE-COMPONENT** `kernel` - 402 NVD CVEs match cpe:2.3:o:linux:linux_kernel:6.12.112:*:*:*:*:*:*:* (shared by 34 packages) (identity from sbom); top: CVE-2026-31536(9.8), CVE-2026-31608(9.8), CVE-2026-31609(9.8), CVE-2026-43185(9.8), CVE-2026-43198(9.8) _(needs-review)_
+- `high` **XBOM-CRYPTO-LIB-UNDECLARED** `libtomcrypt` - crypto provider libtomcrypt (in usr/sbin/dropbear) has no SBOM component; vendored inside dropbear
+- `medium` **CBOM-DEPRECATED-PRIMITIVE** `Blowfish` - Blowfish: 64-bit block (Sweet32); used by 1 file(s) _(needs-review)_
+- `medium` **CBOM-DEPRECATED-PRIMITIVE** `DES` - DES: 56-bit key; used by 1 file(s) _(needs-review)_
+- `medium` **CBOM-DEPRECATED-PRIMITIVE** `MD5` - MD5: collisions (RFC 6151); used by 16 file(s) _(needs-review)_
+- `medium` **CBOM-DEPRECATED-PRIMITIVE** `RC4` - RC4: RFC 7465 prohibits; used by 2 file(s) _(needs-review)_
+- `medium` **CBOM-DEPRECATED-PRIMITIVE** `SHA-1` - SHA-1: collisions; NIST SP 800-131A r2 disallows for signatures, retires SHA-1 by 2030; used by 3 file(s) _(needs-review)_
+- `medium` **CBOM-DEPRECATED-PRIMITIVE** `TKIP` - TKIP: deprecated by IEEE 802.11-2012; used by 2 file(s) _(needs-review)_
+- `medium` **CBOM-DEPRECATED-PRIMITIVE** `ssh-rsa (SHA-1 sig)` - ssh-rsa (SHA-1 sig): RFC 8332/9142: SHA-1 RSA signatures. Evidence is the string ssh-rsa, which is also the RSA key-type name used with rsa-sha2-256/512; whether SHA-1 signatures are offered depends on the build option (dropbear DROPBEAR_RSA_SHA1), so confirm against the build config; used by 1 file(s) _(needs-review)_
+- `medium` **SBOM-LICENSE-MISSING** `eip197-mini-firmware` - no licence declared
+- `medium` **SBOM-MISSING-COMPONENT** `kmod-cfg80211` - installed kernel module kmod-cfg80211 6.12.112.6.18.55-r2 not in SBOM
+- `medium` **SBOM-MISSING-COMPONENT** `kmod-crypto-ccm` - installed kernel module kmod-crypto-ccm 6.12.112-r1 not in SBOM
+- `medium` **SBOM-MISSING-COMPONENT** `kmod-crypto-cmac` - installed kernel module kmod-crypto-cmac 6.12.112-r1 not in SBOM
+- `medium` **SBOM-MISSING-COMPONENT** `kmod-crypto-ctr` - installed kernel module kmod-crypto-ctr 6.12.112-r1 not in SBOM
+- `medium` **SBOM-MISSING-COMPONENT** `kmod-crypto-gcm` - installed kernel module kmod-crypto-gcm 6.12.112-r1 not in SBOM
+- `medium` **SBOM-MISSING-COMPONENT** `kmod-crypto-geniv` - installed kernel module kmod-crypto-geniv 6.12.112-r1 not in SBOM
+- `medium` **SBOM-MISSING-COMPONENT** `kmod-crypto-gf128` - installed kernel module kmod-crypto-gf128 6.12.112-r1 not in SBOM
+- `medium` **SBOM-MISSING-COMPONENT** `kmod-crypto-ghash` - installed kernel module kmod-crypto-ghash 6.12.112-r1 not in SBOM
+- `medium` **SBOM-MISSING-COMPONENT** `kmod-crypto-rng` - installed kernel module kmod-crypto-rng 6.12.112-r1 not in SBOM
+- `medium` **SBOM-MISSING-COMPONENT** `kmod-crypto-seqiv` - installed kernel module kmod-crypto-seqiv 6.12.112-r1 not in SBOM
+- `medium` **SBOM-MISSING-COMPONENT** `kmod-crypto-sha3` - installed kernel module kmod-crypto-sha3 6.12.112-r1 not in SBOM
+- `medium` **SBOM-MISSING-COMPONENT** `kmod-hwmon-core` - installed kernel module kmod-hwmon-core 6.12.112-r1 not in SBOM
+- `medium` **SBOM-MISSING-COMPONENT** `kmod-i2c-core` - installed kernel module kmod-i2c-core 6.12.112-r1 not in SBOM
+- `medium` **SBOM-MISSING-COMPONENT** `kmod-mac80211` - installed kernel module kmod-mac80211 6.12.112.6.18.55-r2 not in SBOM
+- `medium` **SBOM-MISSING-COMPONENT** `kmod-mt76-connac` - installed kernel module kmod-mt76-connac 6.12.112.2026.03.19~39c960c3-r3 not in SBOM
+- `medium` **SBOM-MISSING-COMPONENT** `kmod-mt76-core` - installed kernel module kmod-mt76-core 6.12.112.2026.03.19~39c960c3-r3 not in SBOM
+- `medium` **SBOM-MISSING-COMPONENT** `kmod-mt7915e` - installed kernel module kmod-mt7915e 6.12.112.2026.03.19~39c960c3-r3 not in SBOM
+- `medium` **SBOM-MISSING-COMPONENT** `kmod-nls-base` - installed kernel module kmod-nls-base 6.12.112-r1 not in SBOM
+- `medium` **SBOM-MISSING-COMPONENT** `kmod-thermal` - installed kernel module kmod-thermal 6.12.112-r1 not in SBOM
+- `medium` **SBOM-MISSING-COMPONENT** `kmod-usb-common` - installed kernel module kmod-usb-common 6.12.112-r1 not in SBOM
+- `medium` **SBOM-MISSING-COMPONENT** `kmod-usb-core` - installed kernel module kmod-usb-core 6.12.112-r1 not in SBOM
+- `medium` **SBOM-MISSING-COMPONENT** `kmod-usb-xhci-hcd` - installed kernel module kmod-usb-xhci-hcd 6.12.112-r1 not in SBOM
+- `medium` **SBOM-MISSING-COMPONENT** `kmod-usb-xhci-mtk` - installed kernel module kmod-usb-xhci-mtk 6.12.112-r1 not in SBOM
+- `medium` **SBOM-MISSING-COMPONENT** `kmod-usb3` - installed kernel module kmod-usb3 6.12.112-r1 not in SBOM
+- `medium` **SBOM-NO-DEPENDENCY-GRAPH** `document` - 0 dependency relationships for 135 components
+- `medium` **SBOM-NO-IDENTIFIER** `apk-mbedtls` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `attendedsysupgrade-common` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `base-files` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `ca-bundle` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `cgi-io` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `eip197-mini-firmware` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `firewall4` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `fit-check-sign` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `fitblk` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `fstools` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `fwtool` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `getrandom` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `jshn` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `jsonfilter` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `kmod-gpio-button-hotplug` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `libblobmsg-json` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `libc` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `libgcc` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `libiwinfo` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `libiwinfo-data` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `libjson-script` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `liblucihttp` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `liblucihttp-ucode` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `libnl-tiny` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `libubox` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `libubus` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `libuci` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `libuclient` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `libucode` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `libudebug` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `libustream-mbedtls` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `logd` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `luci` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `luci-app-attendedsysupgrade` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `luci-app-firewall` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `luci-app-package-manager` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `luci-base` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `luci-lib-uqr` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `luci-light` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `luci-mod-admin-full` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `luci-mod-network` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `luci-mod-status` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `luci-mod-system` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `luci-proto-ipv6` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `luci-proto-ppp` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `luci-ssl` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `luci-theme-bootstrap` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `mtd` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `netifd` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `nftables-json` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `odhcp6c` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `odhcpd-ipv6only` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `openwrt-keyring` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `owut` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `procd` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `procd-seccomp` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `procd-ujail` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `px5g-mbedtls` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `rpcd` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `rpcd-mod-file` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `rpcd-mod-iwinfo` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `rpcd-mod-luci` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `rpcd-mod-rpcsys` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `rpcd-mod-rrdns` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `rpcd-mod-ucode` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `uboot-envtools` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `ubox` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `ubus` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `ubusd` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `uci` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `uclient-fetch` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `ucode` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `ucode-mod-fs` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `ucode-mod-html` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `ucode-mod-log` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `ucode-mod-math` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `ucode-mod-nl80211` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `ucode-mod-rtnl` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `ucode-mod-ubus` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `ucode-mod-uci` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `ucode-mod-uclient` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `ucode-mod-uloop` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `uhttpd` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `uhttpd-mod-ubus` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `urandom-seed` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `urngd` - no cpe or purl
+- `medium` **SBOM-NO-IDENTIFIER** `usign` - no cpe or purl
+- `medium` **SBOM-NTIA-MINIMUM** `element:author` - document names no SBOM author
+- `medium` **SBOM-NTIA-MINIMUM** `element:supplier` - 135/135 components lack supplier
+- `medium` **SBOM-NTIA-MINIMUM** `element:unique identifier (purl/cpe/hash)` - 87/135 components lack unique identifier (purl/cpe/hash)
+- `medium` **SBOM-PROVENANCE-UNVERIFIABLE** `document` - no metadata.component: SBOM does not say which device/image it describes _(unverifiable)_
+- `medium` **SBOM-PROVENANCE-UNVERIFIABLE** `document` - no component hashes: declared artefacts cannot be bound to the shipped bytes _(unverifiable)_
+- `medium` **SBOM-PROVENANCE-UNVERIFIABLE** `document` - document is unsigned _(unverifiable)_
+- `medium` **SBOM-VULNERABLE-COMPONENT** `busybox` - 2 NVD CVEs match cpe:2.3:a:busybox:busybox:1.37.0:*:*:*:*:*:*:* (identity from sbom); top: CVE-2025-60876(6.5), CVE-2025-46394(3.2)
+- `medium` **SBOM-VULNERABLE-COMPONENT** `libmbedtls` - 1 NVD CVEs match cpe:2.3:a:arm:mbed_tls:3.6.7:*:*:*:*:*:*:* (identity from sbom); top: CVE-2025-66442(5.1)
+- `medium` **SBOM-VULNERABLE-COMPONENT** `zlib` - 2 NVD CVEs match cpe:2.3:a:zlib:zlib:1.3.1:*:*:*:*:*:*:* (identity from sbom); top: CVE-2026-22184(4.6), CVE-2026-27171(2.9)
+- `low` **SBOM-LICENSE-NONSPDX** `apk-mbedtls` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `attendedsysupgrade-common` - deprecated SPDX id 'GPL-2.0'
+- `low` **SBOM-LICENSE-NONSPDX** `base-files` - deprecated SPDX id 'GPL-2.0'
+- `low` **SBOM-LICENSE-NONSPDX** `busybox` - deprecated SPDX id 'GPL-2.0'
+- `low` **SBOM-LICENSE-NONSPDX** `ca-bundle` - valid SPDX id 'GPL-2.0-or-later' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `ca-bundle` - valid SPDX id 'MPL-2.0' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `cgi-io` - valid SPDX id 'GPL-2.0-or-later' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `dnsmasq` - deprecated SPDX id 'GPL-2.0'
+- `low` **SBOM-LICENSE-NONSPDX** `dropbear` - valid SPDX id 'MIT' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `firewall4` - valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `fit-check-sign` - deprecated SPDX id 'GPL-2.0'
+- `low` **SBOM-LICENSE-NONSPDX** `fit-check-sign` - deprecated SPDX id 'GPL-2.0+'
+- `low` **SBOM-LICENSE-NONSPDX** `fitblk` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `fstools` - deprecated SPDX id 'GPL-2.0'
+- `low` **SBOM-LICENSE-NONSPDX** `fwtool` - deprecated SPDX id 'GPL-2.0'
+- `low` **SBOM-LICENSE-NONSPDX** `getrandom` - deprecated SPDX id 'GPL-2.0'
+- `low` **SBOM-LICENSE-NONSPDX** `hostapd-common` - valid SPDX id 'BSD-3-Clause' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `jansson` - valid SPDX id 'MIT' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `jshn` - valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `jsonfilter` - valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kernel` - deprecated SPDX id 'GPL-2.0'
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-crypto-aead` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-crypto-authenc` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-crypto-crc32c` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-crypto-des` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-crypto-hash` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-crypto-hmac` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-crypto-hw-safexcel` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-crypto-manager` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-crypto-md5` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-crypto-null` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-crypto-sha1` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-crypto-sha256` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-crypto-sha512` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-gpio-button-hotplug` - deprecated SPDX id 'GPL-2.0'
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-leds-gpio` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-lib-crc-ccitt` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-lib-crc32c` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-nf-conntrack` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-nf-conntrack6` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-nf-flow` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-nf-log` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-nf-log6` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-nf-nat` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-nf-reject` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-nf-reject6` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-nfnetlink` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-nft-core` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-nft-fib` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-nft-nat` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text
+- `low` **SBOM-LICENSE-NONSPDX** `kmod-nft-offload` - valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text

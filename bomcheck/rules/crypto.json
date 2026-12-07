@@ -1,0 +1,378 @@
+{
+ "_doc": "Crypto evidence rules. symbols: imported/defined dynamic symbol prefix -> algorithm. strings: exact NUL-terminated string in a binary -> algorithm (protocol suite names). kmods: kernel module basename -> algorithm. Each algorithm has primitive, deprecated flag + reason, quantum-vulnerable flag.",
+ "algorithms": {
+  "MD5": {
+   "primitive": "hash",
+   "deprecated": true,
+   "why": "collisions (RFC 6151)"
+  },
+  "SHA-1": {
+   "primitive": "hash",
+   "deprecated": true,
+   "why": "collisions; NIST SP 800-131A r2 disallows for signatures, retires SHA-1 by 2030"
+  },
+  "SHA-256": {
+   "primitive": "hash"
+  },
+  "SHA-512": {
+   "primitive": "hash"
+  },
+  "DES": {
+   "primitive": "block-cipher",
+   "deprecated": true,
+   "why": "56-bit key"
+  },
+  "3DES": {
+   "primitive": "block-cipher",
+   "deprecated": true,
+   "why": "64-bit block, SP 800-131A disallowed after 2023"
+  },
+  "RC4": {
+   "primitive": "stream-cipher",
+   "deprecated": true,
+   "why": "RFC 7465 prohibits"
+  },
+  "AES": {
+   "primitive": "block-cipher"
+  },
+  "ChaCha20-Poly1305": {
+   "primitive": "ae"
+  },
+  "RSA": {
+   "primitive": "pke",
+   "quantum_vulnerable": true
+  },
+  "DSA": {
+   "primitive": "signature",
+   "deprecated": true,
+   "why": "FIPS 186-5 removed DSA",
+   "quantum_vulnerable": true
+  },
+  "ECDSA": {
+   "primitive": "signature",
+   "quantum_vulnerable": true
+  },
+  "Ed25519": {
+   "primitive": "signature",
+   "quantum_vulnerable": true
+  },
+  "X25519": {
+   "primitive": "key-agree",
+   "quantum_vulnerable": true
+  },
+  "ECDH": {
+   "primitive": "key-agree",
+   "quantum_vulnerable": true
+  },
+  "DH-group1": {
+   "primitive": "key-agree",
+   "deprecated": true,
+   "why": "1024-bit MODP (Logjam)",
+   "quantum_vulnerable": true
+  },
+  "DH-group14-SHA1": {
+   "primitive": "key-agree",
+   "deprecated": true,
+   "why": "SHA-1 exchange hash (RFC 9142)",
+   "quantum_vulnerable": true
+  },
+  "DH-group14-SHA256": {
+   "primitive": "key-agree",
+   "quantum_vulnerable": true
+  },
+  "HMAC-MD5": {
+   "primitive": "mac",
+   "deprecated": true,
+   "why": "RFC 9142 / MD5"
+  },
+  "HMAC-SHA1": {
+   "primitive": "mac",
+   "deprecated": true,
+   "why": "RFC 9142 SHOULD NOT for SSH"
+  },
+  "HMAC-SHA256": {
+   "primitive": "mac"
+  },
+  "ssh-rsa (SHA-1 sig)": {
+   "primitive": "signature",
+   "deprecated": true,
+   "why": "RFC 8332/9142: SHA-1 RSA signatures. Evidence is the string ssh-rsa, which is also the RSA key-type name used with rsa-sha2-256/512; whether SHA-1 signatures are offered depends on the build option (dropbear DROPBEAR_RSA_SHA1), so confirm against the build config",
+   "quantum_vulnerable": true
+  },
+  "sntrup761x25519": {
+   "primitive": "kem",
+   "pqc": true
+  },
+  "ML-KEM": {
+   "primitive": "kem",
+   "pqc": true
+  },
+  "WEP": {
+   "primitive": "stream-cipher",
+   "deprecated": true,
+   "why": "broken (RC4/IV reuse)"
+  },
+  "TKIP": {
+   "primitive": "stream-cipher",
+   "deprecated": true,
+   "why": "deprecated by IEEE 802.11-2012"
+  },
+  "CCMP": {
+   "primitive": "ae"
+  },
+  "SAE": {
+   "primitive": "key-agree",
+   "quantum_vulnerable": true
+  },
+  "Blowfish": {
+   "primitive": "block-cipher",
+   "deprecated": true,
+   "why": "64-bit block (Sweet32)"
+  }
+ },
+ "symbols": {
+  "mbedtls_md5": "MD5",
+  "MD5_Init": "MD5",
+  "EVP_md5": "MD5",
+  "wc_InitMd5": "MD5",
+  "mbedtls_sha1": "SHA-1",
+  "SHA1_Init": "SHA-1",
+  "EVP_sha1": "SHA-1",
+  "wc_InitSha": "SHA-1",
+  "mbedtls_des_": "DES",
+  "DES_set_key": "DES",
+  "EVP_des_": "DES",
+  "mbedtls_des3_": "3DES",
+  "EVP_des_ede3": "3DES",
+  "wc_Des3_": "3DES",
+  "mbedtls_arc4": "RC4",
+  "RC4_set_key": "RC4",
+  "EVP_rc4": "RC4",
+  "wc_Arc4": "RC4",
+  "mbedtls_aes_": "AES",
+  "AES_set_encrypt_key": "AES",
+  "EVP_aes_": "AES",
+  "wc_AesSetKey": "AES",
+  "mbedtls_rsa_": "RSA",
+  "RSA_new": "RSA",
+  "wc_InitRsaKey": "RSA",
+  "mbedtls_ecdsa_": "ECDSA",
+  "ECDSA_": "ECDSA",
+  "mbedtls_ecdh_": "ECDH",
+  "mbedtls_sha256": "SHA-256",
+  "SHA256_Init": "SHA-256",
+  "mbedtls_sha512": "SHA-512",
+  "mbedtls_chachapoly": "ChaCha20-Poly1305",
+  "mbedtls_dhm_": "DH-group14-SHA256",
+  "md5_begin": "MD5",
+  "md5_hash": "MD5",
+  "md5_end": "MD5",
+  "sha1_init": "SHA-1",
+  "md5sum": "MD5"
+ },
+ "strings": {
+  "diffie-hellman-group1-sha1": "DH-group1",
+  "diffie-hellman-group14-sha1": "DH-group14-SHA1",
+  "diffie-hellman-group14-sha256": "DH-group14-SHA256",
+  "curve25519-sha256": "X25519",
+  "ecdh-sha2-nistp256": "ECDH",
+  "ssh-ed25519": "Ed25519",
+  "ecdsa-sha2-nistp256": "ECDSA",
+  "ssh-rsa": "ssh-rsa (SHA-1 sig)",
+  "rsa-sha2-256": "RSA",
+  "ssh-dss": "DSA",
+  "3des-cbc": "3DES",
+  "aes128-ctr": "AES",
+  "aes256-ctr": "AES",
+  "chacha20-poly1305@openssh.com": "ChaCha20-Poly1305",
+  "hmac-sha1": "HMAC-SHA1",
+  "hmac-md5": "HMAC-MD5",
+  "hmac-sha2-256": "HMAC-SHA256",
+  "sntrup761x25519-sha512": "sntrup761x25519",
+  "mlkem768x25519-sha256": "ML-KEM",
+  "TKIP": "TKIP",
+  "CCMP": "CCMP",
+  "SAE": "SAE",
+  "WEP40": "WEP",
+  "WEP104": "WEP"
+ },
+ "kmods": {
+  "md5": "MD5",
+  "sha1_generic": "SHA-1",
+  "des_generic": "DES",
+  "arc4": "RC4",
+  "libarc4": "RC4",
+  "aes_generic": "AES",
+  "sha256_generic": "SHA-256",
+  "sha512_generic": "SHA-512",
+  "ecdh_generic": "ECDH",
+  "mac80211": [
+   "WEP",
+   "TKIP",
+   "CCMP"
+  ],
+  "cfg80211": [
+   "WEP"
+  ],
+  "drbg": [
+   "SHA-1",
+   "SHA-256"
+  ],
+  "lib80211_crypt_wep": "WEP",
+  "lib80211_crypt_tkip": "TKIP"
+ },
+ "providers": {
+  "mbedtls": {
+   "files": "libmbedcrypto\\.so",
+   "sbom": [
+    "libmbedtls",
+    "mbedtls"
+   ]
+  },
+  "openssl": {
+   "files": "libcrypto\\.so",
+   "sbom": [
+    "libopenssl",
+    "openssl",
+    "libopenssl3"
+   ]
+  },
+  "wolfssl": {
+   "files": "libwolfssl\\.so",
+   "sbom": [
+    "libwolfssl",
+    "wolfssl"
+   ]
+  },
+  "libtomcrypt": {
+   "files": "(^|/)(dropbear|dbclient)$",
+   "sbom": [
+    "libtomcrypt"
+   ],
+   "vendored_in": "dropbear"
+  },
+  "linux-crypto": {
+   "files": "\\.ko$",
+   "sbom": [
+    "kernel",
+    "linux"
+   ]
+  }
+ },
+ "min_key_bits": {
+  "RSA": 2048,
+  "DSA": 2048,
+  "EC": 224
+ },
+ "string_paths": "(^|/)(dropbear|dbclient|sshd|ssh|wpad|hostapd|wpa_supplicant)$",
+ "constants": {
+  "AES": {
+   "bytes": "637c777bf26b6fc53001672bfed7ab76"
+  },
+  "SHA-256": {
+   "words32": [
+    "428a2f98",
+    "71374491",
+    "b5c0fbcf"
+   ]
+  },
+  "SHA-512": {
+   "words64": [
+    "428a2f98d728ae22"
+   ]
+  },
+  "MD5": {
+   "words32": [
+    "d76aa478",
+    "e8c7b756",
+    "242070db"
+   ]
+  },
+  "SHA-1": {
+   "words32": [
+    "5a827999",
+    "6ed9eba1",
+    "8f1bbcdc"
+   ]
+  },
+  "ChaCha20-Poly1305": {
+   "ascii": "expand 32-byte k"
+  },
+  "DES": {
+   "bytes": "0e040d01020f0b08030a060c05090007"
+  },
+  "Blowfish": {
+   "words32": [
+    "243f6a88",
+    "85a308d3",
+    "13198a2e"
+   ]
+  }
+ },
+ "vendored": {
+  "dropbear": [
+   "libtomcrypt",
+   "libtommath"
+  ]
+ },
+ "messages": {
+  "WPA: RC4 ": "RC4",
+  "TKIP countermeasures": "TKIP",
+  "TKIP counter": "TKIP",
+  "Michael MIC": "TKIP"
+ },
+ "script_ciphers": {
+  "_doc": "cipher arguments of crypto CLIs invoked from shell/ucode scripts",
+  "regex": "(?:uencrypt|openssl\\s+enc)[^\\n]*?-c(?:ipher)?\\s+([A-Za-z0-9-]+)|openssl\\s+enc\\s+-([A-Za-z0-9-]+)",
+  "map": {
+   "des-ede3": "3DES",
+   "des3": "3DES",
+   "des": "DES",
+   "rc4": "RC4",
+   "aes": "AES",
+   "bf": "Blowfish"
+  }
+ },
+ "oid_names": {
+  "md5WithRSAEncryption": "MD5",
+  "sha1WithRSAEncryption": "SHA-1",
+  "dsaWithSHA1": "DSA"
+ },
+ "script_tools": {
+  "\\bmd5sum\\b": "MD5",
+  "\\bsha1sum\\b": "SHA-1",
+  "\\.md5\\(": "MD5",
+  "\\.sha1\\(": "SHA-1",
+  "wpa_cipher=\"[^\"]*TKIP": "TKIP"
+ },
+ "crypt_strings": {
+  "$1$": "MD5",
+  "$5$": "SHA-256",
+  "$6$": "SHA-512",
+  "$2a$": "Blowfish"
+ },
+ "implies": {
+  "ssh-rsa (SHA-1 sig)": [
+   "SHA-1"
+  ],
+  "DH-group14-SHA1": [
+   "SHA-1"
+  ],
+  "HMAC-SHA1": [
+   "SHA-1"
+  ],
+  "HMAC-MD5": [
+   "MD5"
+  ],
+  "TKIP": [
+   "RC4"
+  ],
+  "CCMP": [
+   "SHA-1"
+  ]
+ },
+ "_implies_doc": "protocol-level implications: WPA2-PSK key derivation is PBKDF2-HMAC-SHA1 (IEEE 802.11i); TKIP is RC4-based; ssh-rsa signs with SHA-1",
+ "implies_uses_only": [
+  "CCMP"
+ ]
+}

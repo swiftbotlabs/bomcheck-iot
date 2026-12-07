@@ -1,0 +1,31 @@
+# Example: gate a firmware build on its declared BOMs being true for the image.
+# Copy to .github/workflows/bomcheck.yml in the firmware repository and adjust paths.
+name: bomcheck
+on: [push, pull_request]
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  verify-boms:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: |
+          sudo apt-get install -y squashfs-tools
+          pip install bomcheck-iot/
+      # build/firmware.bin, build/bom.cdx.json etc. come from your build step
+      - name: Verify SBOM, CBOM and AI-BOM against the image
+        run: |
+          bomcheck verify --image build/firmware.bin \
+            --sbom build/bom.cdx.json --cbom build/cbom.cdx.json --aibom build/aibom.cdx.json \
+            --out bomcheck-out --fail-on high
+      - name: Upload findings to code scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with: { sarif_file: bomcheck-out/report.sarif }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: bomcheck-report, path: bomcheck-out }

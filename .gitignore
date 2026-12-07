@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+work/
+results/
+out/
+data/openwrt/
+data/nvd/
+data/ai/
+!data/labels/
+paper/*.aux
+paper/*.log
+paper/*.out

@@ -1,0 +1,229 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.6",
+ "serialNumber": "urn:uuid:b101e24a-84d5-40c8-af3d-6e68989c9541",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-12-07T00:00:00Z",
+  "authors": [
+   {
+    "name": "Swift Bot Labs"
+   }
+  ],
+  "supplier": {
+   "name": "Swift Bot Labs"
+  },
+  "component": {
+   "type": "application",
+   "bom-ref": "bomcheck-iot",
+   "name": "bomcheck-iot",
+   "version": "0.1.0",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "purl": "pkg:pypi/bomcheck-iot@0.1.0"
+  }
+ },
+ "components": [
+  {
+   "type": "library",
+   "bom-ref": "pypi/cryptography",
+   "name": "cryptography",
+   "version": "46.0.5",
+   "purl": "pkg:pypi/cryptography@46.0.5",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR BSD-3-Clause"
+    }
+   ],
+   "scope": "required",
+   "supplier": {
+    "name": "Python Cryptographic Authority"
+   },
+   "description": "version tested; requirements.txt gives the supported range"
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi/jsonschema",
+   "name": "jsonschema",
+   "version": "4.19.2",
+   "purl": "pkg:pypi/jsonschema@4.19.2",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "scope": "required",
+   "supplier": {
+    "name": "Julian Berman"
+   },
+   "description": "version tested; requirements.txt gives the supported range"
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi/referencing",
+   "name": "referencing",
+   "purl": "pkg:pypi/referencing@0.36.2",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "scope": "required",
+   "description": "dependency of jsonschema, imported directly",
+   "supplier": {
+    "name": "Julian Berman"
+   },
+   "version": "0.36.2"
+  },
+  {
+   "type": "application",
+   "bom-ref": "deb/squashfs-tools",
+   "name": "squashfs-tools",
+   "description": "unsquashfs, external program",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-or-later"
+     }
+    }
+   ],
+   "scope": "required",
+   "supplier": {
+    "name": "Phillip Lougher"
+   },
+   "version": "4.7.5",
+   "purl": "pkg:generic/squashfs-tools@4.7.5"
+  },
+  {
+   "type": "data",
+   "bom-ref": "data/cyclonedx-schemas",
+   "name": "CycloneDX JSON schemas",
+   "version": "1.2-1.6",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "data": [
+    {
+     "type": "other",
+     "name": "bom-1.6.schema.json"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "18f57f7482593bad9f21b4feed09084640cbeff419d62ad5090c5ceccca5b37d"
+    }
+   ],
+   "supplier": {
+    "name": "OWASP Foundation"
+   }
+  },
+  {
+   "type": "data",
+   "bom-ref": "data/spdx-license-list",
+   "name": "SPDX License List",
+   "licenses": [
+    {
+     "license": {
+      "id": "CC0-1.0"
+     }
+    }
+   ],
+   "data": [
+    {
+     "type": "other",
+     "name": "spdx-licenses.json"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d3373f4dde781043d94f33da9b2ef27a9c61a998fb3f541abe3f97fdac08b042"
+    }
+   ],
+   "supplier": {
+    "name": "Linux Foundation (SPDX)"
+   }
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "test/mnist-12",
+   "name": "mnist-12.onnx",
+   "scope": "excluded",
+   "description": "test fixture",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5c688690f8bacf667d4c2074af5ad0646ca328d7ab03eccf944a65b320171bdd"
+    }
+   ],
+   "supplier": {
+    "name": "ONNX Model Zoo"
+   },
+   "version": "12"
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "test/hello-world",
+   "name": "hello_world_int8.tflite",
+   "scope": "excluded",
+   "description": "test fixture",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "505ee4fae7fa46ab67bea4c08b4969eb3eb8b9114c50595ec4a29d9a27993202"
+    }
+   ],
+   "supplier": {
+    "name": "TensorFlow Lite Micro"
+   },
+   "version": "1"
+  }
+ ],
+ "dependencies": [
+  {
+   "ref": "bomcheck-iot",
+   "dependsOn": [
+    "pypi/cryptography",
+    "pypi/jsonschema",
+    "pypi/referencing",
+    "deb/squashfs-tools",
+    "data/cyclonedx-schemas",
+    "data/spdx-license-list"
+   ]
+  },
+  {
+   "ref": "pypi/jsonschema",
+   "dependsOn": [
+    "pypi/referencing"
+   ]
+  }
+ ]
+}

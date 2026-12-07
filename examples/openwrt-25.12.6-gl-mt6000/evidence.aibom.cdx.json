@@ -1,0 +1,29 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.6",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-12-07T04:57:21Z",
+  "tools": {
+   "components": [
+    {
+     "type": "application",
+     "name": "bomcheck-iot",
+     "version": "0.1.0"
+    }
+   ]
+  },
+  "component": {
+   "type": "firmware",
+   "name": "openwrt-25.12.6-mediatek-filogic-glinet_gl-mt6000-squashfs-sysupgrade.bin",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a25a05977027deae000b10b025b75ed3e9c12a4b7d42ae57e8d5a8a019493658"
+    }
+   ]
+  }
+ },
+ "serialNumber": "urn:uuid:924a56ab-06d5-437f-b959-c5d06cdc1832",
+ "components": []
+}

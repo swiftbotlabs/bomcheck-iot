@@ -1,0 +1,16 @@
+bomcheck-iot is licensed under the MIT License (see LICENSE).
+
+Third-party material bundled in this repository:
+
+- bomcheck/data/schema/bom-1.2..1.6.schema.json, jsf-0.82.schema.json, spdx.schema.json
+  CycloneDX JSON schemas, (c) OWASP Foundation / Ecma TC54, Apache License 2.0.
+- bomcheck/data/spdx-licenses.json, bomcheck/data/spdx-exceptions.json
+  SPDX License List data, (c) Linux Foundation and its contributors, CC0-1.0.
+- tests/fixtures/mnist-12.onnx
+  MNIST model from the ONNX Model Zoo (onnx/models), Apache License 2.0.
+- tests/fixtures/hello_world_int8.tflite
+  "hello_world" example model from TensorFlow Lite Micro (tensorflow/tflite-micro), Apache License 2.0.
+
+The OpenWrt images, SBOMs and build recipes used in the evaluation are downloaded by scripts/fetch_openwrt.py
+from the OpenWrt project and are not redistributed here. The AI runtimes and sample models used by the benchmark are
+downloaded by scripts/fetch_ai_assets.sh and are not redistributed here.

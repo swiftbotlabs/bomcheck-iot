@@ -1,0 +1,25 @@
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.2\textwidth}cr@{\hspace{8pt}}l>{\raggedright\arraybackslash}p{0.2\textwidth}cr@{}}
+\toprule
+Class & What it means & & real & Class & What it means & & real \\
+\midrule
+\texttt{S-MISSING-COMPONENT} & Installed component missing from SBOM & A & 534 & \texttt{C-WEAK-KEY} & Key size below current minimum & A & -- \\
+\texttt{S-PHANTOM-COMPONENT} & Declared component not present in firmware & A & 9 & \texttt{C-CERT-EXPIRED} & Expired certificate & A & 48 \\
+\texttt{S-VERSION-MISMATCH} & Declared version differs from installed version & A & 40 & \texttt{C-CERT-SELF-SIGNED} & Self-signed non-CA certificate & R & -- \\
+\texttt{S-VERSION-INCOMPLETE} & Declared version omits the package revision & A & 2651 & \texttt{C-CERT-WEAK-SIGNATURE} & Certificate signed with MD5/SHA-1 & A & -- \\
+\texttt{S-UNDECLARED-DEPENDENCY} & Bundled or linked dependency not declared & R & 32 & \texttt{C-HARDCODED-PRIVATE-KEY} & Private key embedded in firmware & A & -- \\
+\texttt{S-NO-DEPENDENCY-GRAPH} & SBOM has no dependency relationships & A & 24 & \texttt{C-UNDECLARED-ASSET} & Cryptographic asset found but not declared & A & -- \\
+\texttt{S-BINARY-VERSION-CONFLICT} & Version found in binary differs from declared version & R & -- & \texttt{C-PHANTOM-ASSET} & Declared cryptographic asset not found & R & -- \\
+\texttt{S-UNOWNED-FILE} & Executable not owned by any declared/installed package & R & -- & \texttt{C-ASSET-MISMATCH} & Declared crypto parameters differ from evidence & A & -- \\
+\texttt{S-INTEGRITY} & File content differs from package-manager checksum & A & -- & \texttt{C-QUANTUM-VULNERABLE} & Quantum-vulnerable public-key algorithm (PQC migration) & A & 152 \\
+\texttt{S-VULNERABLE-COMPONENT} & Component version has known vulnerabilities & A & 117 & \texttt{X-CRYPTO-LIB-UNDECLARED} & Crypto implementation in CBOM evidence missing from SBOM & A & 24 \\
+\texttt{S-LICENSE-MISSING} & Component has no licence & A & 17 & \texttt{X-CRYPTO-LIB-VERSION} & CBOM provider version differs from SBOM component version & A & -- \\
+\texttt{S-LICENSE-NONSPDX} & Licence is a free-text name or deprecated SPDX id & A & 3263 & \texttt{AI-OPAQUE-BLOB} & Unowned high-entropy file of unknown format (possible encrypted model) & U & -- \\
+\texttt{S-LICENSE-MISMATCH} & Declared licence differs from package metadata & R & -- & \texttt{AI-UNDECLARED-MODEL} & AI model file not declared in AI-BOM & A & -- \\
+\texttt{S-NO-IDENTIFIER} & No CPE/PURL: component invisible to vulnerability scanners & A & 2263 & \texttt{AI-PHANTOM-MODEL} & Declared AI model not present & A & -- \\
+\texttt{S-INTEGRITY-UNVERIFIABLE} & Packaged files cannot be integrity-checked (package DB stores no digests) & U & 16 & \texttt{AI-MODEL-HASH-MISMATCH} & Model file hash differs from AI-BOM & A & -- \\
+\texttt{S-PROVENANCE-UNVERIFIABLE} & Provenance claim cannot be verified (no hash/supplier/subject) & U & 72 & \texttt{AI-MISSING-METADATA} & Model card / metadata fields missing & A & -- \\
+\texttt{S-NTIA-MINIMUM} & NTIA minimum element missing & A & 72 & \texttt{AI-RUNTIME-INCONSISTENT} & Model/runtime dependency inconsistent with SBOM & A & -- \\
+\texttt{S-SCHEMA} & Document does not validate against its CycloneDX schema & A & -- & \texttt{AI-UNDECLARED-RUNTIME} & AI runtime library present but not declared & A & -- \\
+\texttt{C-DEPRECATED-PRIMITIVE} & Deprecated cryptographic primitive in use & R & 176 &  &  &  &  \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,4934 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.6",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-12-07T04:57:21Z",
+  "tools": {
+   "components": [
+    {
+     "type": "application",
+     "name": "bomcheck-iot",
+     "version": "0.1.0"
+    }
+   ]
+  },
+  "component": {
+   "type": "firmware",
+   "name": "openwrt-25.12.6-mediatek-filogic-glinet_gl-mt6000-squashfs-sysupgrade.bin",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a25a05977027deae000b10b025b75ed3e9c12a4b7d42ae57e8d5a8a019493658"
+    }
+   ]
+  }
+ },
+ "serialNumber": "urn:uuid:c9bc11a7-8a39-461f-8c3e-15f6cf353da0",
+ "components": [
+  {
+   "type": "application",
+   "bom-ref": "pkg/apk-mbedtls",
+   "name": "apk-mbedtls",
+   "version": "3.0.5-r3",
+   "purl": "pkg:generic/openwrt/apk-mbedtls@3.0.5-r3?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/bin/apk"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/attendedsysupgrade-common",
+   "name": "attendedsysupgrade-common",
+   "version": "10",
+   "purl": "pkg:generic/openwrt/attendedsysupgrade-common@10?arch=noarch",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/base-files",
+   "name": "base-files",
+   "version": "1718~981c978eff",
+   "purl": "pkg:generic/openwrt/base-files@1718~981c978eff?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/busybox",
+   "name": "busybox",
+   "version": "1.37.0-r6",
+   "purl": "pkg:generic/openwrt/busybox@1.37.0-r6?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "bin/busybox"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/ca-bundle",
+   "name": "ca-bundle",
+   "version": "20260816-r1",
+   "purl": "pkg:generic/openwrt/ca-bundle@20260816-r1?arch=noarch",
+   "licenses": [
+    {
+     "expression": "GPL-2.0-or-later MPL-2.0"
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/ssl/certs/ca-certificates.crt"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/cgi-io",
+   "name": "cgi-io",
+   "version": "2026.07.21~31cb3c89-r1",
+   "purl": "pkg:generic/openwrt/cgi-io@2026.07.21~31cb3c89-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-or-later"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/libexec/cgi-io"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/dnsmasq",
+   "name": "dnsmasq",
+   "version": "2.93-r1",
+   "purl": "pkg:generic/openwrt/dnsmasq@2.93-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/sbin/dnsmasq"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/dropbear",
+   "name": "dropbear",
+   "version": "2025.89-r3",
+   "purl": "pkg:generic/openwrt/dropbear@2025.89-r3?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/sbin/dropbear"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/e2fsprogs",
+   "name": "e2fsprogs",
+   "version": "1.47.3-r1",
+   "purl": "pkg:generic/openwrt/e2fsprogs@1.47.3-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/sbin/e2fsck"
+     },
+     {
+      "location": "usr/sbin/mke2fs"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/eip197-mini-firmware",
+   "name": "eip197-mini-firmware",
+   "version": "20260221-r1",
+   "purl": "pkg:generic/openwrt/eip197-mini-firmware@20260221-r1?arch=aarch64_cortex-a53"
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/f2fsck",
+   "name": "f2fsck",
+   "version": "1.16.0-r4",
+   "purl": "pkg:generic/openwrt/f2fsck@1.16.0-r4?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/sbin/fsck.f2fs"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/firewall4",
+   "name": "firewall4",
+   "version": "2025.03.17~b6e51575-r2",
+   "purl": "pkg:generic/openwrt/firewall4@2025.03.17~b6e51575-r2?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/fit-check-sign",
+   "name": "fit-check-sign",
+   "version": "2025.10-r2",
+   "purl": "pkg:generic/openwrt/fit-check-sign@2025.10-r2?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0 GPL-2.0+"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/bin/fit_check_sign"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/fitblk",
+   "name": "fitblk",
+   "version": "2",
+   "purl": "pkg:generic/openwrt/fitblk@2?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/sbin/fitblk"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/fstools",
+   "name": "fstools",
+   "version": "2026.05.23~16718b6e-r1",
+   "purl": "pkg:generic/openwrt/fstools@2026.05.23~16718b6e-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/libfstools.so"
+     },
+     {
+      "location": "sbin/factoryreset"
+     },
+     {
+      "location": "sbin/mount_root"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/fwtool",
+   "name": "fwtool",
+   "version": "2025.10.03~04cd252e-r1",
+   "purl": "pkg:generic/openwrt/fwtool@2025.10.03~04cd252e-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/bin/fwtool"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/getrandom",
+   "name": "getrandom",
+   "version": "2025.10.30~6f78fa49-r1",
+   "purl": "pkg:generic/openwrt/getrandom@2025.10.30~6f78fa49-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/bin/getrandom"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/hostapd-common",
+   "name": "hostapd-common",
+   "version": "2025.08.26~ca266cc2-r6",
+   "purl": "pkg:generic/openwrt/hostapd-common@2025.08.26~ca266cc2-r6?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/iw",
+   "name": "iw",
+   "version": "6.17-r1",
+   "purl": "pkg:generic/openwrt/iw@6.17-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/sbin/iw"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/jansson4",
+   "name": "jansson",
+   "version": "2.14.1-r1",
+   "purl": "pkg:generic/openwrt/jansson@2.14.1-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libjansson.so.4.14.0"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/jshn",
+   "name": "jshn",
+   "version": "2026.06.19~7dd12784-r1",
+   "purl": "pkg:generic/openwrt/jshn@2026.06.19~7dd12784-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/bin/jshn"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/jsonfilter",
+   "name": "jsonfilter",
+   "version": "2026.03.16~b9034210-r1",
+   "purl": "pkg:generic/openwrt/jsonfilter@2026.03.16~b9034210-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/bin/jsonfilter"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kernel",
+   "name": "kernel",
+   "version": "6.12.112~f0a7348f9cb959e1bf4d0447669b031e-r1",
+   "purl": "pkg:generic/openwrt/kernel@6.12.112~f0a7348f9cb959e1bf4d0447669b031e-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-cfg80211",
+   "name": "kmod-cfg80211",
+   "version": "6.12.112.6.18.55-r2",
+   "purl": "pkg:generic/openwrt/kmod-cfg80211@6.12.112.6.18.55-r2?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/cfg80211.ko"
+     },
+     {
+      "location": "lib/modules/6.12.112/compat.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-crypto-aead",
+   "name": "kmod-crypto-aead",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-crypto-aead@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-crypto-authenc",
+   "name": "kmod-crypto-authenc",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-crypto-authenc@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/authenc.ko"
+     },
+     {
+      "location": "lib/modules/6.12.112/authencesn.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-crypto-ccm",
+   "name": "kmod-crypto-ccm",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-crypto-ccm@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-crypto-cmac",
+   "name": "kmod-crypto-cmac",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-crypto-cmac@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-crypto-crc32c",
+   "name": "kmod-crypto-crc32c",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-crypto-crc32c@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-crypto-ctr",
+   "name": "kmod-crypto-ctr",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-crypto-ctr@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-crypto-des",
+   "name": "kmod-crypto-des",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-crypto-des@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/des_generic.ko"
+     },
+     {
+      "location": "lib/modules/6.12.112/libdes.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-crypto-gcm",
+   "name": "kmod-crypto-gcm",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-crypto-gcm@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-crypto-geniv",
+   "name": "kmod-crypto-geniv",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-crypto-geniv@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/geniv.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-crypto-gf128",
+   "name": "kmod-crypto-gf128",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-crypto-gf128@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-crypto-ghash",
+   "name": "kmod-crypto-ghash",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-crypto-ghash@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-crypto-hash",
+   "name": "kmod-crypto-hash",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-crypto-hash@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-crypto-hmac",
+   "name": "kmod-crypto-hmac",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-crypto-hmac@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-crypto-hw-safexcel",
+   "name": "kmod-crypto-hw-safexcel",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-crypto-hw-safexcel@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/crypto_safexcel.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-crypto-manager",
+   "name": "kmod-crypto-manager",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-crypto-manager@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-crypto-md5",
+   "name": "kmod-crypto-md5",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-crypto-md5@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/md5.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-crypto-null",
+   "name": "kmod-crypto-null",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-crypto-null@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-crypto-rng",
+   "name": "kmod-crypto-rng",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-crypto-rng@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-crypto-seqiv",
+   "name": "kmod-crypto-seqiv",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-crypto-seqiv@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/seqiv.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-crypto-sha1",
+   "name": "kmod-crypto-sha1",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-crypto-sha1@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/sha1-ce.ko"
+     },
+     {
+      "location": "lib/modules/6.12.112/sha1_generic.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-crypto-sha256",
+   "name": "kmod-crypto-sha256",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-crypto-sha256@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-crypto-sha3",
+   "name": "kmod-crypto-sha3",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-crypto-sha3@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-crypto-sha512",
+   "name": "kmod-crypto-sha512",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-crypto-sha512@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/sha512-arm64.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-gpio-button-hotplug",
+   "name": "kmod-gpio-button-hotplug",
+   "version": "6.12.112-r5",
+   "purl": "pkg:generic/openwrt/kmod-gpio-button-hotplug@6.12.112-r5?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/gpio-button-hotplug.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-hwmon-core",
+   "name": "kmod-hwmon-core",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-hwmon-core@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-i2c-core",
+   "name": "kmod-i2c-core",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-i2c-core@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-leds-gpio",
+   "name": "kmod-leds-gpio",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-leds-gpio@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/leds-gpio.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-lib-crc-ccitt",
+   "name": "kmod-lib-crc-ccitt",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-lib-crc-ccitt@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-lib-crc32c",
+   "name": "kmod-lib-crc32c",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-lib-crc32c@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/libcrc32c.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-mac80211",
+   "name": "kmod-mac80211",
+   "version": "6.12.112.6.18.55-r2",
+   "purl": "pkg:generic/openwrt/kmod-mac80211@6.12.112.6.18.55-r2?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/mac80211.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-mt76-connac",
+   "name": "kmod-mt76-connac",
+   "version": "6.12.112.2026.03.19~39c960c3-r3",
+   "purl": "pkg:generic/openwrt/kmod-mt76-connac@6.12.112.2026.03.19~39c960c3-r3?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause-Clear"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/mt76-connac-lib.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-mt76-core",
+   "name": "kmod-mt76-core",
+   "version": "6.12.112.2026.03.19~39c960c3-r3",
+   "purl": "pkg:generic/openwrt/kmod-mt76-core@6.12.112.2026.03.19~39c960c3-r3?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause-Clear"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/mt76.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-mt7915e",
+   "name": "kmod-mt7915e",
+   "version": "6.12.112.2026.03.19~39c960c3-r3",
+   "purl": "pkg:generic/openwrt/kmod-mt7915e@6.12.112.2026.03.19~39c960c3-r3?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause-Clear"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/mt7915e.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-mt7986-firmware",
+   "name": "kmod-mt7986-firmware",
+   "version": "6.12.112.2026.03.19~39c960c3-r3",
+   "purl": "pkg:generic/openwrt/kmod-mt7986-firmware@6.12.112.2026.03.19~39c960c3-r3?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause-Clear"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-nf-conntrack",
+   "name": "kmod-nf-conntrack",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-nf-conntrack@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/nf_conntrack.ko"
+     },
+     {
+      "location": "lib/modules/6.12.112/nf_defrag_ipv4.ko"
+     },
+     {
+      "location": "lib/modules/6.12.112/nf_defrag_ipv6.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-nf-conntrack6",
+   "name": "kmod-nf-conntrack6",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-nf-conntrack6@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-nf-flow",
+   "name": "kmod-nf-flow",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-nf-flow@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/nf_flow_table.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-nf-log",
+   "name": "kmod-nf-log",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-nf-log@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/nf_log_syslog.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-nf-log6",
+   "name": "kmod-nf-log6",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-nf-log6@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-nf-nat",
+   "name": "kmod-nf-nat",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-nf-nat@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/nf_nat.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-nf-reject",
+   "name": "kmod-nf-reject",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-nf-reject@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/nf_reject_ipv4.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-nf-reject6",
+   "name": "kmod-nf-reject6",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-nf-reject6@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/nf_reject_ipv6.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-nfnetlink",
+   "name": "kmod-nfnetlink",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-nfnetlink@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/nfnetlink.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-nft-core",
+   "name": "kmod-nft-core",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-nft-core@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/nf_tables.ko"
+     },
+     {
+      "location": "lib/modules/6.12.112/nft_ct.ko"
+     },
+     {
+      "location": "lib/modules/6.12.112/nft_hash.ko"
+     },
+     {
+      "location": "lib/modules/6.12.112/nft_limit.ko"
+     },
+     {
+      "location": "lib/modules/6.12.112/nft_log.ko"
+     },
+     {
+      "location": "lib/modules/6.12.112/nft_numgen.ko"
+     },
+     {
+      "location": "lib/modules/6.12.112/nft_quota.ko"
+     },
+     {
+      "location": "lib/modules/6.12.112/nft_redir.ko"
+     },
+     {
+      "location": "lib/modules/6.12.112/nft_reject.ko"
+     },
+     {
+      "location": "lib/modules/6.12.112/nft_reject_inet.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-nft-fib",
+   "name": "kmod-nft-fib",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-nft-fib@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/nft_fib.ko"
+     },
+     {
+      "location": "lib/modules/6.12.112/nft_fib_inet.ko"
+     },
+     {
+      "location": "lib/modules/6.12.112/nft_fib_ipv4.ko"
+     },
+     {
+      "location": "lib/modules/6.12.112/nft_fib_ipv6.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-nft-nat",
+   "name": "kmod-nft-nat",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-nft-nat@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/nft_chain_nat.ko"
+     },
+     {
+      "location": "lib/modules/6.12.112/nft_masq.ko"
+     },
+     {
+      "location": "lib/modules/6.12.112/nft_nat.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-nft-offload",
+   "name": "kmod-nft-offload",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-nft-offload@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/nf_flow_table_inet.ko"
+     },
+     {
+      "location": "lib/modules/6.12.112/nft_flow_offload.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-nls-base",
+   "name": "kmod-nls-base",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-nls-base@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-ppp",
+   "name": "kmod-ppp",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-ppp@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/ppp_async.ko"
+     },
+     {
+      "location": "lib/modules/6.12.112/ppp_generic.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-pppoe",
+   "name": "kmod-pppoe",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-pppoe@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/pppoe.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-pppox",
+   "name": "kmod-pppox",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-pppox@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/pppox.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-slhc",
+   "name": "kmod-slhc",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-slhc@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/slhc.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-thermal",
+   "name": "kmod-thermal",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-thermal@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-usb-common",
+   "name": "kmod-usb-common",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-usb-common@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/usb-common.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-usb-core",
+   "name": "kmod-usb-core",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-usb-core@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/usbcore.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-usb-xhci-hcd",
+   "name": "kmod-usb-xhci-hcd",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-usb-xhci-hcd@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/xhci-hcd.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-usb-xhci-mtk",
+   "name": "kmod-usb-xhci-mtk",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-usb-xhci-mtk@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/xhci-mtk-hcd.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/kmod-usb3",
+   "name": "kmod-usb3",
+   "version": "6.12.112-r1",
+   "purl": "pkg:generic/openwrt/kmod-usb3@6.12.112-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/modules/6.12.112/xhci-pci.ko"
+     },
+     {
+      "location": "lib/modules/6.12.112/xhci-plat-hcd.ko"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libblkid1",
+   "name": "libblkid",
+   "version": "2.41.5-r1",
+   "purl": "pkg:generic/openwrt/libblkid@2.41.5-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "LGPL-2.1-or-later"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libblkid.so.1.1.0"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libblobmsg-json20260213",
+   "name": "libblobmsg-json",
+   "version": "2026.06.19~7dd12784-r1",
+   "purl": "pkg:generic/openwrt/libblobmsg-json@2026.06.19~7dd12784-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/libblobmsg_json.so.20260213"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libc",
+   "name": "libc",
+   "version": "1.2.5-r5",
+   "purl": "pkg:generic/openwrt/libc@1.2.5-r5?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-3.0-with-GCC-exception"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/libc.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libcomerr0",
+   "name": "libcomerr",
+   "version": "1.47.3-r1",
+   "purl": "pkg:generic/openwrt/libcomerr@1.47.3-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libcom_err.so.0.0"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libe2p2",
+   "name": "libe2p",
+   "version": "1.47.3-r1",
+   "purl": "pkg:generic/openwrt/libe2p@1.47.3-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libe2p.so.2.3"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libext2fs2",
+   "name": "libext2fs",
+   "version": "1.47.3-r1",
+   "purl": "pkg:generic/openwrt/libext2fs@1.47.3-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libext2fs.so.2.4"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libf2fs6",
+   "name": "libf2fs",
+   "version": "1.16.0-r4",
+   "purl": "pkg:generic/openwrt/libf2fs@1.16.0-r4?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libf2fs.so.10.0.0"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libgcc1",
+   "name": "libgcc",
+   "version": "14.3.0-r5",
+   "purl": "pkg:generic/openwrt/libgcc@14.3.0-r5?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-3.0-with-GCC-exception"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/libgcc_s.so.1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libiwinfo-data",
+   "name": "libiwinfo-data",
+   "version": "2026.05.26~66bdd1a0-r1",
+   "purl": "pkg:generic/openwrt/libiwinfo-data@2026.05.26~66bdd1a0-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libiwinfo20230701",
+   "name": "libiwinfo",
+   "version": "2026.05.26~66bdd1a0-r1",
+   "purl": "pkg:generic/openwrt/libiwinfo@2026.05.26~66bdd1a0-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libiwinfo.so.20230701"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libjson-c5",
+   "name": "libjson-c",
+   "version": "0.18-r1",
+   "purl": "pkg:generic/openwrt/libjson-c@0.18-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libjson-c.so.5.4.0"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libjson-script20260213",
+   "name": "libjson-script",
+   "version": "2026.06.19~7dd12784-r1",
+   "purl": "pkg:generic/openwrt/libjson-script@2026.06.19~7dd12784-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/libjson_script.so.20260213"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/liblucihttp-ucode",
+   "name": "liblucihttp-ucode",
+   "version": "2023.03.15~9b5b683f-r1",
+   "purl": "pkg:generic/openwrt/liblucihttp-ucode@2023.03.15~9b5b683f-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/ucode/lucihttp.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/liblucihttp0",
+   "name": "liblucihttp",
+   "version": "2023.03.15~9b5b683f-r1",
+   "purl": "pkg:generic/openwrt/liblucihttp@2023.03.15~9b5b683f-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/liblucihttp.so.0.1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libmbedtls21",
+   "name": "libmbedtls",
+   "version": "3.6.7-r1",
+   "purl": "pkg:generic/openwrt/libmbedtls@3.6.7-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-or-later"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libmbedcrypto.so.3.6.7"
+     },
+     {
+      "location": "usr/lib/libmbedtls.so.3.6.7"
+     },
+     {
+      "location": "usr/lib/libmbedx509.so.3.6.7"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libmnl0",
+   "name": "libmnl",
+   "version": "1.0.5-r1",
+   "purl": "pkg:generic/openwrt/libmnl@1.0.5-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "LGPL-2.1+"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libmnl.so.0.2.0"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libnftnl11",
+   "name": "libnftnl",
+   "version": "1.3.1-r1",
+   "purl": "pkg:generic/openwrt/libnftnl@1.3.1-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-or-later"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libnftnl.so.11.7.0"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libnl-tiny1",
+   "name": "libnl-tiny",
+   "version": "2025.12.02~40493a65-r1",
+   "purl": "pkg:generic/openwrt/libnl-tiny@2025.12.02~40493a65-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "LGPL-2.1"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libnl-tiny.so.1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libpthread",
+   "name": "libpthread",
+   "version": "1.2.5-r5",
+   "purl": "pkg:generic/openwrt/libpthread@1.2.5-r5?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-3.0-with-GCC-exception"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/librt",
+   "name": "librt",
+   "version": "1.2.5-r5",
+   "purl": "pkg:generic/openwrt/librt@1.2.5-r5?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-3.0-with-GCC-exception"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libss2",
+   "name": "libss",
+   "version": "1.47.3-r1",
+   "purl": "pkg:generic/openwrt/libss@1.47.3-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libss.so.2.0"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libubox20260213",
+   "name": "libubox",
+   "version": "2026.06.19~7dd12784-r1",
+   "purl": "pkg:generic/openwrt/libubox@2026.06.19~7dd12784-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/libubox.so.20260213"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libubus20251202",
+   "name": "libubus",
+   "version": "2026.06.28~24864e78-r2",
+   "purl": "pkg:generic/openwrt/libubus@2026.06.28~24864e78-r2?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "LGPL-2.1"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/libubus.so.20251202"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libuci20250120",
+   "name": "libuci",
+   "version": "2025.12.02~66127cd7-r1",
+   "purl": "pkg:generic/openwrt/libuci@2025.12.02~66127cd7-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "LGPL-2.1"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/libuci.so.20250120"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libuclient20201210",
+   "name": "libuclient",
+   "version": "2026.06.07~daad21fa-r1",
+   "purl": "pkg:generic/openwrt/libuclient@2026.06.07~daad21fa-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libuclient.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libucode20230711",
+   "name": "libucode",
+   "version": "2026.01.16~85922056-r2",
+   "purl": "pkg:generic/openwrt/libucode@2026.01.16~85922056-r2?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libucode.so.20230711"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libudebug",
+   "name": "libudebug",
+   "version": "2026.01.16~875e1a7a",
+   "purl": "pkg:generic/openwrt/libudebug@2026.01.16~875e1a7a?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libudebug.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libustream-mbedtls20201210",
+   "name": "libustream-mbedtls",
+   "version": "2026.03.01~99f1c0db-r1",
+   "purl": "pkg:generic/openwrt/libustream-mbedtls@2026.03.01~99f1c0db-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/libustream-ssl.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg/libuuid1",
+   "name": "libuuid",
+   "version": "2.41.5-r1",
+   "purl": "pkg:generic/openwrt/libuuid@2.41.5-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libuuid.so.1.3.0"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/logd",
+   "name": "logd",
+   "version": "2025.10.30~6f78fa49-r1",
+   "purl": "pkg:generic/openwrt/logd@2025.10.30~6f78fa49-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "sbin/logd"
+     },
+     {
+      "location": "usr/libexec/logread-ubox"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/luci",
+   "name": "luci",
+   "version": "26.288.56989~75a306d",
+   "purl": "pkg:generic/openwrt/luci@26.288.56989~75a306d?arch=noarch",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/luci-app-attendedsysupgrade",
+   "name": "luci-app-attendedsysupgrade",
+   "version": "26.288.56989~75a306d",
+   "purl": "pkg:generic/openwrt/luci-app-attendedsysupgrade@26.288.56989~75a306d?arch=noarch",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/luci-app-firewall",
+   "name": "luci-app-firewall",
+   "version": "26.288.56989~75a306d",
+   "purl": "pkg:generic/openwrt/luci-app-firewall@26.288.56989~75a306d?arch=noarch",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/luci-app-package-manager",
+   "name": "luci-app-package-manager",
+   "version": "26.288.56989~75a306d",
+   "purl": "pkg:generic/openwrt/luci-app-package-manager@26.288.56989~75a306d?arch=noarch",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/luci-base",
+   "name": "luci-base",
+   "version": "26.288.56989~75a306d",
+   "purl": "pkg:generic/openwrt/luci-base@26.288.56989~75a306d?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/ucode/luci/core.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/luci-lib-uqr",
+   "name": "luci-lib-uqr",
+   "version": "26.288.56989~75a306d",
+   "purl": "pkg:generic/openwrt/luci-lib-uqr@26.288.56989~75a306d?arch=noarch",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/luci-light",
+   "name": "luci-light",
+   "version": "26.288.56989~75a306d",
+   "purl": "pkg:generic/openwrt/luci-light@26.288.56989~75a306d?arch=noarch",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/luci-mod-admin-full",
+   "name": "luci-mod-admin-full",
+   "version": "26.288.56989~75a306d",
+   "purl": "pkg:generic/openwrt/luci-mod-admin-full@26.288.56989~75a306d?arch=noarch",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/luci-mod-network",
+   "name": "luci-mod-network",
+   "version": "26.288.56989~75a306d",
+   "purl": "pkg:generic/openwrt/luci-mod-network@26.288.56989~75a306d?arch=noarch",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/luci-mod-status",
+   "name": "luci-mod-status",
+   "version": "26.288.56989~75a306d",
+   "purl": "pkg:generic/openwrt/luci-mod-status@26.288.56989~75a306d?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/bin/luci-bwc"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/luci-mod-system",
+   "name": "luci-mod-system",
+   "version": "26.288.56989~75a306d",
+   "purl": "pkg:generic/openwrt/luci-mod-system@26.288.56989~75a306d?arch=noarch",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/luci-proto-ipv6",
+   "name": "luci-proto-ipv6",
+   "version": "26.288.56989~75a306d",
+   "purl": "pkg:generic/openwrt/luci-proto-ipv6@26.288.56989~75a306d?arch=noarch",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/luci-proto-ppp",
+   "name": "luci-proto-ppp",
+   "version": "26.288.56989~75a306d",
+   "purl": "pkg:generic/openwrt/luci-proto-ppp@26.288.56989~75a306d?arch=noarch",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/luci-ssl",
+   "name": "luci-ssl",
+   "version": "26.288.56989~75a306d",
+   "purl": "pkg:generic/openwrt/luci-ssl@26.288.56989~75a306d?arch=noarch",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/luci-theme-bootstrap",
+   "name": "luci-theme-bootstrap",
+   "version": "26.288.56989~75a306d",
+   "purl": "pkg:generic/openwrt/luci-theme-bootstrap@26.288.56989~75a306d?arch=noarch",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/mkf2fs",
+   "name": "mkf2fs",
+   "version": "1.16.0-r4",
+   "purl": "pkg:generic/openwrt/mkf2fs@1.16.0-r4?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/sbin/mkfs.f2fs"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/mt7986-wo-firmware",
+   "name": "mt7986-wo-firmware",
+   "version": "20260221-r1",
+   "purl": "pkg:generic/openwrt/mt7986-wo-firmware@20260221-r1?arch=aarch64_cortex-a53"
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/mtd",
+   "name": "mtd",
+   "version": "27",
+   "purl": "pkg:generic/openwrt/mtd@27?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0+"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "sbin/mtd"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/netifd",
+   "name": "netifd",
+   "version": "2026.02.26~cbb83a18-r2",
+   "purl": "pkg:generic/openwrt/netifd@2026.02.26~cbb83a18-r2?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "sbin/netifd"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/nftables-json",
+   "name": "nftables-json",
+   "version": "1.1.6-r2",
+   "purl": "pkg:generic/openwrt/nftables-json@1.1.6-r2?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libnftables.so.1.1.0"
+     },
+     {
+      "location": "usr/sbin/nft"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/odhcp6c",
+   "name": "odhcp6c",
+   "version": "2026.06.27~10a52220-r3",
+   "purl": "pkg:generic/openwrt/odhcp6c@2026.06.27~10a52220-r3?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/sbin/odhcp6c"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/odhcpd-ipv6only",
+   "name": "odhcpd-ipv6only",
+   "version": "2026.06.29~5d7be43f-r1",
+   "purl": "pkg:generic/openwrt/odhcpd-ipv6only@2026.06.29~5d7be43f-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/sbin/odhcpd"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/openwrt-keyring",
+   "name": "openwrt-keyring",
+   "version": "2025.12.10~f0670054-r1",
+   "purl": "pkg:generic/openwrt/openwrt-keyring@2025.12.10~f0670054-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "etc/apk/keys/openwrt-25.12.pem"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/owut",
+   "name": "owut",
+   "version": "2026.08.30~9b51eeec-r1",
+   "purl": "pkg:generic/openwrt/owut@2026.08.30~9b51eeec-r1?arch=noarch",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/ppp",
+   "name": "ppp",
+   "version": "2.5.2-r4",
+   "purl": "pkg:generic/openwrt/ppp@2.5.2-r4?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-4-Clause"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/sbin/pppd"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/ppp-mod-pppoe",
+   "name": "ppp-mod-pppoe",
+   "version": "2.5.2-r4",
+   "purl": "pkg:generic/openwrt/ppp-mod-pppoe@2.5.2-r4?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-4-Clause"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/pppd/2.5.2/pppoe.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/procd",
+   "name": "procd",
+   "version": "2026.03.13~58eb263d-r1",
+   "purl": "pkg:generic/openwrt/procd@2026.03.13~58eb263d-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/libsetlbf.so"
+     },
+     {
+      "location": "sbin/askfirst"
+     },
+     {
+      "location": "sbin/init"
+     },
+     {
+      "location": "sbin/procd"
+     },
+     {
+      "location": "sbin/udevtrigger"
+     },
+     {
+      "location": "sbin/upgraded"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/procd-seccomp",
+   "name": "procd-seccomp",
+   "version": "2026.03.13~58eb263d-r1",
+   "purl": "pkg:generic/openwrt/procd-seccomp@2026.03.13~58eb263d-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/libpreload-seccomp.so"
+     },
+     {
+      "location": "lib/libpreload-trace.so"
+     },
+     {
+      "location": "sbin/utrace"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/procd-ujail",
+   "name": "procd-ujail",
+   "version": "2026.03.13~58eb263d-r1",
+   "purl": "pkg:generic/openwrt/procd-ujail@2026.03.13~58eb263d-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "sbin/ujail"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/px5g-mbedtls",
+   "name": "px5g-mbedtls",
+   "version": "11",
+   "purl": "pkg:generic/openwrt/px5g-mbedtls@11?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "LGPL-2.1"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/sbin/px5g"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/rpcd",
+   "name": "rpcd",
+   "version": "2026.10.04~d99f703e-r1",
+   "purl": "pkg:generic/openwrt/rpcd@2026.10.04~d99f703e-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "sbin/rpcd"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/rpcd-mod-file",
+   "name": "rpcd-mod-file",
+   "version": "2026.10.04~d99f703e-r1",
+   "purl": "pkg:generic/openwrt/rpcd-mod-file@2026.10.04~d99f703e-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/rpcd/file.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/rpcd-mod-iwinfo",
+   "name": "rpcd-mod-iwinfo",
+   "version": "2026.10.04~d99f703e-r1",
+   "purl": "pkg:generic/openwrt/rpcd-mod-iwinfo@2026.10.04~d99f703e-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/rpcd/iwinfo.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/rpcd-mod-luci",
+   "name": "rpcd-mod-luci",
+   "version": "20240305-r1",
+   "purl": "pkg:generic/openwrt/rpcd-mod-luci@20240305-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/rpcd/luci.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/rpcd-mod-rpcsys",
+   "name": "rpcd-mod-rpcsys",
+   "version": "2026.10.04~d99f703e-r1",
+   "purl": "pkg:generic/openwrt/rpcd-mod-rpcsys@2026.10.04~d99f703e-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/rpcd/rpcsys.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/rpcd-mod-rrdns",
+   "name": "rpcd-mod-rrdns",
+   "version": "20170710",
+   "purl": "pkg:generic/openwrt/rpcd-mod-rrdns@20170710?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/rpcd/rrdns.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/rpcd-mod-ucode",
+   "name": "rpcd-mod-ucode",
+   "version": "2026.10.04~d99f703e-r1",
+   "purl": "pkg:generic/openwrt/rpcd-mod-ucode@2026.10.04~d99f703e-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/rpcd/ucode.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/ubi-utils",
+   "name": "ubi-utils",
+   "version": "2.3.0-r1",
+   "purl": "pkg:generic/openwrt/ubi-utils@2.3.0-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPLv2"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/sbin/ubiattach"
+     },
+     {
+      "location": "usr/sbin/ubiblock"
+     },
+     {
+      "location": "usr/sbin/ubicrc32"
+     },
+     {
+      "location": "usr/sbin/ubidetach"
+     },
+     {
+      "location": "usr/sbin/ubiformat"
+     },
+     {
+      "location": "usr/sbin/ubihealthd"
+     },
+     {
+      "location": "usr/sbin/ubimkvol"
+     },
+     {
+      "location": "usr/sbin/ubinfo"
+     },
+     {
+      "location": "usr/sbin/ubinize"
+     },
+     {
+      "location": "usr/sbin/ubirename"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/uboot-envtools",
+   "name": "uboot-envtools",
+   "version": "2025.10-r2",
+   "purl": "pkg:generic/openwrt/uboot-envtools@2025.10-r2?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0 GPL-2.0+"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/sbin/fw_printenv"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/ubox",
+   "name": "ubox",
+   "version": "2025.10.30~6f78fa49-r1",
+   "purl": "pkg:generic/openwrt/ubox@2025.10.30~6f78fa49-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "lib/libvalidate.so"
+     },
+     {
+      "location": "sbin/kmodloader"
+     },
+     {
+      "location": "sbin/validate_data"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/ubus",
+   "name": "ubus",
+   "version": "2026.06.28~24864e78-r2",
+   "purl": "pkg:generic/openwrt/ubus@2026.06.28~24864e78-r2?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "LGPL-2.1"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "bin/ubus"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/ubusd",
+   "name": "ubusd",
+   "version": "2026.06.28~24864e78-r2",
+   "purl": "pkg:generic/openwrt/ubusd@2026.06.28~24864e78-r2?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "LGPL-2.1"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "sbin/ubusd"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/uci",
+   "name": "uci",
+   "version": "2025.12.02~66127cd7-r1",
+   "purl": "pkg:generic/openwrt/uci@2025.12.02~66127cd7-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "LGPL-2.1"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "sbin/uci"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/uclient-fetch",
+   "name": "uclient-fetch",
+   "version": "2026.06.07~daad21fa-r1",
+   "purl": "pkg:generic/openwrt/uclient-fetch@2026.06.07~daad21fa-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "bin/uclient-fetch"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/ucode",
+   "name": "ucode",
+   "version": "2026.01.16~85922056-r2",
+   "purl": "pkg:generic/openwrt/ucode@2026.01.16~85922056-r2?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/bin/ucode"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/ucode-mod-digest",
+   "name": "ucode-mod-digest",
+   "version": "2026.01.16~85922056-r2",
+   "purl": "pkg:generic/openwrt/ucode-mod-digest@2026.01.16~85922056-r2?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/ucode/digest.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/ucode-mod-fs",
+   "name": "ucode-mod-fs",
+   "version": "2026.01.16~85922056-r2",
+   "purl": "pkg:generic/openwrt/ucode-mod-fs@2026.01.16~85922056-r2?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/ucode/fs.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/ucode-mod-html",
+   "name": "ucode-mod-html",
+   "version": "1",
+   "purl": "pkg:generic/openwrt/ucode-mod-html@1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/ucode/html.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/ucode-mod-log",
+   "name": "ucode-mod-log",
+   "version": "2026.01.16~85922056-r2",
+   "purl": "pkg:generic/openwrt/ucode-mod-log@2026.01.16~85922056-r2?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/ucode/log.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/ucode-mod-math",
+   "name": "ucode-mod-math",
+   "version": "2026.01.16~85922056-r2",
+   "purl": "pkg:generic/openwrt/ucode-mod-math@2026.01.16~85922056-r2?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/ucode/math.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/ucode-mod-nl80211",
+   "name": "ucode-mod-nl80211",
+   "version": "2026.01.16~85922056-r2",
+   "purl": "pkg:generic/openwrt/ucode-mod-nl80211@2026.01.16~85922056-r2?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/ucode/nl80211.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/ucode-mod-rtnl",
+   "name": "ucode-mod-rtnl",
+   "version": "2026.01.16~85922056-r2",
+   "purl": "pkg:generic/openwrt/ucode-mod-rtnl@2026.01.16~85922056-r2?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/ucode/rtnl.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/ucode-mod-ubus",
+   "name": "ucode-mod-ubus",
+   "version": "2026.01.16~85922056-r2",
+   "purl": "pkg:generic/openwrt/ucode-mod-ubus@2026.01.16~85922056-r2?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/ucode/ubus.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/ucode-mod-uci",
+   "name": "ucode-mod-uci",
+   "version": "2026.01.16~85922056-r2",
+   "purl": "pkg:generic/openwrt/ucode-mod-uci@2026.01.16~85922056-r2?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/ucode/uci.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/ucode-mod-uclient",
+   "name": "ucode-mod-uclient",
+   "version": "2026.06.07~daad21fa-r1",
+   "purl": "pkg:generic/openwrt/ucode-mod-uclient@2026.06.07~daad21fa-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/ucode/uclient.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/ucode-mod-uloop",
+   "name": "ucode-mod-uloop",
+   "version": "2026.01.16~85922056-r2",
+   "purl": "pkg:generic/openwrt/ucode-mod-uloop@2026.01.16~85922056-r2?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/ucode/uloop.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/uhttpd",
+   "name": "uhttpd",
+   "version": "2026.08.24~373145f7-r1",
+   "purl": "pkg:generic/openwrt/uhttpd@2026.08.24~373145f7-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/sbin/uhttpd"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/uhttpd-mod-ubus",
+   "name": "uhttpd-mod-ubus",
+   "version": "2026.08.24~373145f7-r1",
+   "purl": "pkg:generic/openwrt/uhttpd-mod-ubus@2026.08.24~373145f7-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/uhttpd_ubus.so"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/urandom-seed",
+   "name": "urandom-seed",
+   "version": "3",
+   "purl": "pkg:generic/openwrt/urandom-seed@3?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/urngd",
+   "name": "urngd",
+   "version": "2025.10.03~f17e33d9-r1",
+   "purl": "pkg:generic/openwrt/urngd@2025.10.03~f17e33d9-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0 BSD-3-Clause"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "sbin/urngd"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/usign",
+   "name": "usign",
+   "version": "2025.10.03~c4c72b1b-r1",
+   "purl": "pkg:generic/openwrt/usign@2025.10.03~c4c72b1b-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/bin/usign"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/wifi-scripts",
+   "name": "wifi-scripts",
+   "version": "1.0-r1",
+   "purl": "pkg:generic/openwrt/wifi-scripts@1.0-r1?arch=noarch",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/wireless-regdb",
+   "name": "wireless-regdb",
+   "version": "2026.09.03-r1",
+   "purl": "pkg:generic/openwrt/wireless-regdb@2026.09.03-r1?arch=noarch",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/wpad-basic-mbedtls",
+   "name": "wpad-basic-mbedtls",
+   "version": "2025.08.26~ca266cc2-r6",
+   "purl": "pkg:generic/openwrt/wpad-basic-mbedtls@2025.08.26~ca266cc2-r6?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/sbin/wpad"
+     }
+    ]
+   }
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg/zlib",
+   "name": "zlib",
+   "version": "1.3.1-r1",
+   "purl": "pkg:generic/openwrt/zlib@1.3.1-r1?arch=aarch64_cortex-a53",
+   "licenses": [
+    {
+     "license": {
+      "id": "Zlib"
+     }
+    }
+   ],
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "usr/lib/libz.so.1.3.1"
+     }
+    ]
+   }
+  }
+ ],
+ "dependencies": [
+  {
+   "ref": "pkg/apk-mbedtls",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libmbedtls21",
+    "pkg/zlib"
+   ]
+  },
+  {
+   "ref": "pkg/attendedsysupgrade-common",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/rpcd",
+    "pkg/rpcd-mod-rpcsys"
+   ]
+  },
+  {
+   "ref": "pkg/base-files",
+   "dependsOn": [
+    "pkg/busybox",
+    "pkg/fstools",
+    "pkg/fwtool",
+    "pkg/jsonfilter",
+    "pkg/libc",
+    "pkg/netifd",
+    "pkg/openwrt-keyring",
+    "pkg/procd",
+    "pkg/procd-seccomp",
+    "pkg/ubi-utils",
+    "pkg/usign"
+   ]
+  },
+  {
+   "ref": "pkg/busybox",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/ca-bundle",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/cgi-io",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libubox20260213",
+    "pkg/libubus20251202"
+   ]
+  },
+  {
+   "ref": "pkg/dnsmasq",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libubus20251202"
+   ]
+  },
+  {
+   "ref": "pkg/dropbear",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/e2fsprogs",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libe2p2",
+    "pkg/libext2fs2",
+    "pkg/libuuid1"
+   ]
+  },
+  {
+   "ref": "pkg/eip197-mini-firmware",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/f2fsck",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libf2fs6"
+   ]
+  },
+  {
+   "ref": "pkg/firewall4",
+   "dependsOn": [
+    "pkg/kmod-nft-core",
+    "pkg/kmod-nft-fib",
+    "pkg/kmod-nft-nat",
+    "pkg/kmod-nft-offload",
+    "pkg/libc",
+    "pkg/nftables-json",
+    "pkg/ucode",
+    "pkg/ucode-mod-fs",
+    "pkg/ucode-mod-ubus",
+    "pkg/ucode-mod-uci"
+   ]
+  },
+  {
+   "ref": "pkg/fit-check-sign",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/fitblk",
+   "dependsOn": [
+    "pkg/fit-check-sign",
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/fstools",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/ubi-utils",
+    "pkg/ubox"
+   ]
+  },
+  {
+   "ref": "pkg/fwtool",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/getrandom",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/hostapd-common",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/iw",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libnl-tiny1"
+   ]
+  },
+  {
+   "ref": "pkg/jansson4",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/jshn",
+   "dependsOn": [
+    "pkg/libblobmsg-json20260213",
+    "pkg/libc",
+    "pkg/libjson-c5",
+    "pkg/libubox20260213"
+   ]
+  },
+  {
+   "ref": "pkg/jsonfilter",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libjson-c5",
+    "pkg/libubox20260213"
+   ]
+  },
+  {
+   "ref": "pkg/kernel",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-cfg80211",
+   "dependsOn": [
+    "pkg/iw",
+    "pkg/kernel",
+    "pkg/wifi-scripts",
+    "pkg/wireless-regdb"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-crypto-aead",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-crypto-null"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-crypto-authenc",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-crypto-manager",
+    "pkg/kmod-crypto-null"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-crypto-ccm",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-crypto-aead",
+    "pkg/kmod-crypto-ctr"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-crypto-cmac",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-crypto-hash"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-crypto-crc32c",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-crypto-hash"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-crypto-ctr",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-crypto-manager",
+    "pkg/kmod-crypto-seqiv"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-crypto-des",
+   "dependsOn": [
+    "pkg/kernel"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-crypto-gcm",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-crypto-ctr",
+    "pkg/kmod-crypto-ghash",
+    "pkg/kmod-crypto-null"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-crypto-geniv",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-crypto-aead",
+    "pkg/kmod-crypto-rng"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-crypto-gf128",
+   "dependsOn": [
+    "pkg/kernel"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-crypto-ghash",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-crypto-gf128",
+    "pkg/kmod-crypto-hash"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-crypto-hash",
+   "dependsOn": [
+    "pkg/kernel"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-crypto-hmac",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-crypto-hash",
+    "pkg/kmod-crypto-manager"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-crypto-hw-safexcel",
+   "dependsOn": [
+    "pkg/eip197-mini-firmware",
+    "pkg/kernel",
+    "pkg/kmod-crypto-authenc",
+    "pkg/kmod-crypto-des",
+    "pkg/kmod-crypto-hmac",
+    "pkg/kmod-crypto-md5",
+    "pkg/kmod-crypto-sha1",
+    "pkg/kmod-crypto-sha256",
+    "pkg/kmod-crypto-sha512"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-crypto-manager",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-crypto-aead",
+    "pkg/kmod-crypto-hash"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-crypto-md5",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-crypto-hash"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-crypto-null",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-crypto-hash"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-crypto-rng",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-crypto-hash",
+    "pkg/kmod-crypto-hmac",
+    "pkg/kmod-crypto-sha3",
+    "pkg/kmod-crypto-sha512"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-crypto-seqiv",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-crypto-aead",
+    "pkg/kmod-crypto-geniv",
+    "pkg/kmod-crypto-rng"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-crypto-sha1",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-crypto-hash"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-crypto-sha256",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-crypto-hash"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-crypto-sha3",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-crypto-hash"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-crypto-sha512",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-crypto-hash"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-gpio-button-hotplug",
+   "dependsOn": [
+    "pkg/kernel"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-hwmon-core",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-i2c-core"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-i2c-core",
+   "dependsOn": [
+    "pkg/kernel"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-leds-gpio",
+   "dependsOn": [
+    "pkg/kernel"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-lib-crc-ccitt",
+   "dependsOn": [
+    "pkg/kernel"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-lib-crc32c",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-crypto-crc32c"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-mac80211",
+   "dependsOn": [
+    "pkg/hostapd-common",
+    "pkg/kernel",
+    "pkg/kmod-cfg80211",
+    "pkg/kmod-crypto-ccm",
+    "pkg/kmod-crypto-cmac",
+    "pkg/kmod-crypto-gcm"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-mt76-connac",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-mac80211",
+    "pkg/kmod-mt76-core"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-mt76-core",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-mac80211"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-mt7915e",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-hwmon-core",
+    "pkg/kmod-mac80211",
+    "pkg/kmod-mt76-connac",
+    "pkg/kmod-thermal"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-mt7986-firmware",
+   "dependsOn": [
+    "pkg/kernel"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-nf-conntrack",
+   "dependsOn": [
+    "pkg/kernel"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-nf-conntrack6",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-nf-conntrack"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-nf-flow",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-nf-conntrack"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-nf-log",
+   "dependsOn": [
+    "pkg/kernel"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-nf-log6",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-nf-log"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-nf-nat",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-nf-conntrack"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-nf-reject",
+   "dependsOn": [
+    "pkg/kernel"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-nf-reject6",
+   "dependsOn": [
+    "pkg/kernel"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-nfnetlink",
+   "dependsOn": [
+    "pkg/kernel"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-nft-core",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-lib-crc32c",
+    "pkg/kmod-nf-conntrack6",
+    "pkg/kmod-nf-log",
+    "pkg/kmod-nf-log6",
+    "pkg/kmod-nf-nat",
+    "pkg/kmod-nf-reject",
+    "pkg/kmod-nf-reject6",
+    "pkg/kmod-nfnetlink"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-nft-fib",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-nft-core"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-nft-nat",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-nf-nat",
+    "pkg/kmod-nft-core"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-nft-offload",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-nf-flow",
+    "pkg/kmod-nft-nat"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-nls-base",
+   "dependsOn": [
+    "pkg/kernel"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-ppp",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-lib-crc-ccitt",
+    "pkg/kmod-slhc"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-pppoe",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-ppp",
+    "pkg/kmod-pppox"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-pppox",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-ppp"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-slhc",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-lib-crc-ccitt"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-thermal",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-hwmon-core"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-usb-common",
+   "dependsOn": [
+    "pkg/kernel"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-usb-core",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-nls-base",
+    "pkg/kmod-usb-common"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-usb-xhci-hcd",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-usb-core"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-usb-xhci-mtk",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-usb-core",
+    "pkg/kmod-usb-xhci-hcd"
+   ]
+  },
+  {
+   "ref": "pkg/kmod-usb3",
+   "dependsOn": [
+    "pkg/kernel",
+    "pkg/kmod-usb-core",
+    "pkg/kmod-usb-xhci-hcd",
+    "pkg/kmod-usb-xhci-mtk"
+   ]
+  },
+  {
+   "ref": "pkg/libblkid1",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libuuid1"
+   ]
+  },
+  {
+   "ref": "pkg/libblobmsg-json20260213",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libjson-c5",
+    "pkg/libubox20260213"
+   ]
+  },
+  {
+   "ref": "pkg/libc",
+   "dependsOn": [
+    "pkg/libgcc1"
+   ]
+  },
+  {
+   "ref": "pkg/libcomerr0",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libuuid1"
+   ]
+  },
+  {
+   "ref": "pkg/libe2p2",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libuuid1"
+   ]
+  },
+  {
+   "ref": "pkg/libext2fs2",
+   "dependsOn": [
+    "pkg/libblkid1",
+    "pkg/libc",
+    "pkg/libcomerr0",
+    "pkg/libss2",
+    "pkg/libuuid1"
+   ]
+  },
+  {
+   "ref": "pkg/libf2fs6",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libuuid1"
+   ]
+  },
+  {
+   "ref": "pkg/libgcc1",
+   "dependsOn": []
+  },
+  {
+   "ref": "pkg/libiwinfo-data",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/libiwinfo20230701",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libiwinfo-data",
+    "pkg/libnl-tiny1",
+    "pkg/libubus20251202",
+    "pkg/libuci20250120"
+   ]
+  },
+  {
+   "ref": "pkg/libjson-c5",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/libjson-script20260213",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libubox20260213"
+   ]
+  },
+  {
+   "ref": "pkg/liblucihttp-ucode",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/liblucihttp0",
+    "pkg/libucode20230711"
+   ]
+  },
+  {
+   "ref": "pkg/liblucihttp0",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/libmbedtls21",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/libmnl0",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/libnftnl11",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libmnl0"
+   ]
+  },
+  {
+   "ref": "pkg/libnl-tiny1",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/libpthread",
+   "dependsOn": [
+    "pkg/libgcc1"
+   ]
+  },
+  {
+   "ref": "pkg/librt",
+   "dependsOn": [
+    "pkg/libpthread"
+   ]
+  },
+  {
+   "ref": "pkg/libss2",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libcomerr0"
+   ]
+  },
+  {
+   "ref": "pkg/libubox20260213",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/libubus20251202",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libubox20260213"
+   ]
+  },
+  {
+   "ref": "pkg/libuci20250120",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libubox20260213"
+   ]
+  },
+  {
+   "ref": "pkg/libuclient20201210",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libubox20260213"
+   ]
+  },
+  {
+   "ref": "pkg/libucode20230711",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libjson-c5"
+   ]
+  },
+  {
+   "ref": "pkg/libudebug",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libubox20260213",
+    "pkg/libubus20251202"
+   ]
+  },
+  {
+   "ref": "pkg/libustream-mbedtls20201210",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libmbedtls21",
+    "pkg/libubox20260213"
+   ]
+  },
+  {
+   "ref": "pkg/libuuid1",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/librt"
+   ]
+  },
+  {
+   "ref": "pkg/logd",
+   "dependsOn": [
+    "pkg/libblobmsg-json20260213",
+    "pkg/libc",
+    "pkg/libubox20260213",
+    "pkg/libubus20251202",
+    "pkg/libudebug"
+   ]
+  },
+  {
+   "ref": "pkg/luci",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/luci-app-package-manager",
+    "pkg/luci-light"
+   ]
+  },
+  {
+   "ref": "pkg/luci-app-attendedsysupgrade",
+   "dependsOn": [
+    "pkg/attendedsysupgrade-common",
+    "pkg/cgi-io",
+    "pkg/libc",
+    "pkg/luci-base"
+   ]
+  },
+  {
+   "ref": "pkg/luci-app-firewall",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/luci-base"
+   ]
+  },
+  {
+   "ref": "pkg/luci-app-package-manager",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/luci-base"
+   ]
+  },
+  {
+   "ref": "pkg/luci-base",
+   "dependsOn": [
+    "pkg/cgi-io",
+    "pkg/libc",
+    "pkg/liblucihttp-ucode",
+    "pkg/rpcd",
+    "pkg/rpcd-mod-file",
+    "pkg/rpcd-mod-luci",
+    "pkg/rpcd-mod-ucode",
+    "pkg/ucode",
+    "pkg/ucode-mod-fs",
+    "pkg/ucode-mod-html",
+    "pkg/ucode-mod-log",
+    "pkg/ucode-mod-math",
+    "pkg/ucode-mod-ubus",
+    "pkg/ucode-mod-uci"
+   ]
+  },
+  {
+   "ref": "pkg/luci-lib-uqr",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/luci-light",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/luci-app-firewall",
+    "pkg/luci-mod-admin-full",
+    "pkg/luci-proto-ipv6",
+    "pkg/luci-proto-ppp",
+    "pkg/luci-theme-bootstrap",
+    "pkg/rpcd-mod-rrdns",
+    "pkg/uhttpd",
+    "pkg/uhttpd-mod-ubus"
+   ]
+  },
+  {
+   "ref": "pkg/luci-mod-admin-full",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/luci-base",
+    "pkg/luci-mod-network",
+    "pkg/luci-mod-status",
+    "pkg/luci-mod-system"
+   ]
+  },
+  {
+   "ref": "pkg/luci-mod-network",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/luci-base",
+    "pkg/luci-lib-uqr",
+    "pkg/rpcd-mod-iwinfo"
+   ]
+  },
+  {
+   "ref": "pkg/luci-mod-status",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libiwinfo20230701",
+    "pkg/luci-base",
+    "pkg/rpcd-mod-iwinfo"
+   ]
+  },
+  {
+   "ref": "pkg/luci-mod-system",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/luci-base"
+   ]
+  },
+  {
+   "ref": "pkg/luci-proto-ipv6",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/luci-proto-ppp",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/luci-ssl",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libustream-mbedtls20201210",
+    "pkg/luci-app-package-manager",
+    "pkg/luci-light",
+    "pkg/px5g-mbedtls"
+   ]
+  },
+  {
+   "ref": "pkg/luci-theme-bootstrap",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/luci-base"
+   ]
+  },
+  {
+   "ref": "pkg/mkf2fs",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libf2fs6"
+   ]
+  },
+  {
+   "ref": "pkg/mt7986-wo-firmware",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/mtd",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libubox20260213"
+   ]
+  },
+  {
+   "ref": "pkg/netifd",
+   "dependsOn": [
+    "pkg/jshn",
+    "pkg/libc",
+    "pkg/libnl-tiny1",
+    "pkg/libubox20260213",
+    "pkg/libubus20251202",
+    "pkg/libuci20250120",
+    "pkg/libudebug",
+    "pkg/ubus",
+    "pkg/ubusd",
+    "pkg/ucode",
+    "pkg/ucode-mod-fs",
+    "pkg/ucode-mod-ubus",
+    "pkg/ucode-mod-uci",
+    "pkg/ucode-mod-uloop"
+   ]
+  },
+  {
+   "ref": "pkg/nftables-json",
+   "dependsOn": [
+    "pkg/jansson4",
+    "pkg/kmod-nft-core",
+    "pkg/libc",
+    "pkg/libnftnl11"
+   ]
+  },
+  {
+   "ref": "pkg/odhcp6c",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libubox20260213",
+    "pkg/libubus20251202"
+   ]
+  },
+  {
+   "ref": "pkg/odhcpd-ipv6only",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libjson-c5",
+    "pkg/libnl-tiny1",
+    "pkg/libubox20260213",
+    "pkg/libubus20251202",
+    "pkg/libuci20250120"
+   ]
+  },
+  {
+   "ref": "pkg/openwrt-keyring",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/owut",
+   "dependsOn": [
+    "pkg/attendedsysupgrade-common",
+    "pkg/libc",
+    "pkg/rpcd-mod-file",
+    "pkg/ucode",
+    "pkg/ucode-mod-fs",
+    "pkg/ucode-mod-ubus",
+    "pkg/ucode-mod-uci",
+    "pkg/ucode-mod-uclient",
+    "pkg/ucode-mod-uloop"
+   ]
+  },
+  {
+   "ref": "pkg/ppp",
+   "dependsOn": [
+    "pkg/kmod-ppp",
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/ppp-mod-pppoe",
+   "dependsOn": [
+    "pkg/kmod-pppoe",
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/procd",
+   "dependsOn": [
+    "pkg/jshn",
+    "pkg/libblobmsg-json20260213",
+    "pkg/libc",
+    "pkg/libjson-c5",
+    "pkg/libjson-script20260213",
+    "pkg/libubox20260213",
+    "pkg/libubus20251202",
+    "pkg/libudebug",
+    "pkg/ubox",
+    "pkg/ubus",
+    "pkg/ubusd"
+   ]
+  },
+  {
+   "ref": "pkg/procd-seccomp",
+   "dependsOn": [
+    "pkg/libblobmsg-json20260213",
+    "pkg/libc",
+    "pkg/libubox20260213"
+   ]
+  },
+  {
+   "ref": "pkg/procd-ujail",
+   "dependsOn": [
+    "pkg/libblobmsg-json20260213",
+    "pkg/libc",
+    "pkg/libubox20260213",
+    "pkg/libubus20251202",
+    "pkg/libuci20250120"
+   ]
+  },
+  {
+   "ref": "pkg/px5g-mbedtls",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libmbedtls21"
+   ]
+  },
+  {
+   "ref": "pkg/rpcd",
+   "dependsOn": [
+    "pkg/libblobmsg-json20260213",
+    "pkg/libc",
+    "pkg/libjson-c5",
+    "pkg/libubox20260213",
+    "pkg/libubus20251202",
+    "pkg/libuci20250120"
+   ]
+  },
+  {
+   "ref": "pkg/rpcd-mod-file",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libubox20260213",
+    "pkg/libubus20251202",
+    "pkg/rpcd"
+   ]
+  },
+  {
+   "ref": "pkg/rpcd-mod-iwinfo",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libiwinfo20230701",
+    "pkg/libubox20260213",
+    "pkg/libubus20251202",
+    "pkg/rpcd"
+   ]
+  },
+  {
+   "ref": "pkg/rpcd-mod-luci",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libnl-tiny1",
+    "pkg/libubox20260213",
+    "pkg/libubus20251202",
+    "pkg/rpcd"
+   ]
+  },
+  {
+   "ref": "pkg/rpcd-mod-rpcsys",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libubox20260213",
+    "pkg/libubus20251202",
+    "pkg/rpcd"
+   ]
+  },
+  {
+   "ref": "pkg/rpcd-mod-rrdns",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libubox20260213",
+    "pkg/libubus20251202",
+    "pkg/rpcd"
+   ]
+  },
+  {
+   "ref": "pkg/rpcd-mod-ucode",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libubox20260213",
+    "pkg/libubus20251202",
+    "pkg/libucode20230711",
+    "pkg/rpcd"
+   ]
+  },
+  {
+   "ref": "pkg/ubi-utils",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/uboot-envtools",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/ubox",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libubox20260213",
+    "pkg/libubus20251202",
+    "pkg/libuci20250120",
+    "pkg/ubus",
+    "pkg/ubusd"
+   ]
+  },
+  {
+   "ref": "pkg/ubus",
+   "dependsOn": [
+    "pkg/libblobmsg-json20260213",
+    "pkg/libc",
+    "pkg/libubus20251202",
+    "pkg/ubusd"
+   ]
+  },
+  {
+   "ref": "pkg/ubusd",
+   "dependsOn": [
+    "pkg/libblobmsg-json20260213",
+    "pkg/libc",
+    "pkg/libubox20260213"
+   ]
+  },
+  {
+   "ref": "pkg/uci",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libuci20250120"
+   ]
+  },
+  {
+   "ref": "pkg/uclient-fetch",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libuclient20201210"
+   ]
+  },
+  {
+   "ref": "pkg/ucode",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libucode20230711"
+   ]
+  },
+  {
+   "ref": "pkg/ucode-mod-digest",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/ucode"
+   ]
+  },
+  {
+   "ref": "pkg/ucode-mod-fs",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/ucode"
+   ]
+  },
+  {
+   "ref": "pkg/ucode-mod-html",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libucode20230711"
+   ]
+  },
+  {
+   "ref": "pkg/ucode-mod-log",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libubox20260213",
+    "pkg/ucode"
+   ]
+  },
+  {
+   "ref": "pkg/ucode-mod-math",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/ucode"
+   ]
+  },
+  {
+   "ref": "pkg/ucode-mod-nl80211",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libnl-tiny1",
+    "pkg/libubox20260213",
+    "pkg/ucode"
+   ]
+  },
+  {
+   "ref": "pkg/ucode-mod-rtnl",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libnl-tiny1",
+    "pkg/libubox20260213",
+    "pkg/ucode"
+   ]
+  },
+  {
+   "ref": "pkg/ucode-mod-ubus",
+   "dependsOn": [
+    "pkg/libblobmsg-json20260213",
+    "pkg/libc",
+    "pkg/libubus20251202",
+    "pkg/ucode"
+   ]
+  },
+  {
+   "ref": "pkg/ucode-mod-uci",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libuci20250120",
+    "pkg/ucode"
+   ]
+  },
+  {
+   "ref": "pkg/ucode-mod-uclient",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libuclient20201210",
+    "pkg/libucode20230711"
+   ]
+  },
+  {
+   "ref": "pkg/ucode-mod-uloop",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libubox20260213",
+    "pkg/ucode"
+   ]
+  },
+  {
+   "ref": "pkg/uhttpd",
+   "dependsOn": [
+    "pkg/libblobmsg-json20260213",
+    "pkg/libc",
+    "pkg/libjson-c5",
+    "pkg/libjson-script20260213",
+    "pkg/libubox20260213"
+   ]
+  },
+  {
+   "ref": "pkg/uhttpd-mod-ubus",
+   "dependsOn": [
+    "pkg/libblobmsg-json20260213",
+    "pkg/libc",
+    "pkg/libubus20251202",
+    "pkg/uhttpd"
+   ]
+  },
+  {
+   "ref": "pkg/urandom-seed",
+   "dependsOn": [
+    "pkg/getrandom",
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/urngd",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libubox20260213"
+   ]
+  },
+  {
+   "ref": "pkg/usign",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/libubox20260213"
+   ]
+  },
+  {
+   "ref": "pkg/wifi-scripts",
+   "dependsOn": [
+    "pkg/libc",
+    "pkg/netifd",
+    "pkg/ucode",
+    "pkg/ucode-mod-digest",
+    "pkg/ucode-mod-nl80211",
+    "pkg/ucode-mod-rtnl",
+    "pkg/ucode-mod-ubus",
+    "pkg/ucode-mod-uci"
+   ]
+  },
+  {
+   "ref": "pkg/wireless-regdb",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  },
+  {
+   "ref": "pkg/wpad-basic-mbedtls",
+   "dependsOn": [
+    "pkg/hostapd-common",
+    "pkg/libblobmsg-json20260213",
+    "pkg/libc",
+    "pkg/libmbedtls21",
+    "pkg/libnl-tiny1",
+    "pkg/libubus20251202",
+    "pkg/libucode20230711",
+    "pkg/libudebug",
+    "pkg/ucode",
+    "pkg/ucode-mod-fs",
+    "pkg/ucode-mod-nl80211",
+    "pkg/ucode-mod-rtnl",
+    "pkg/ucode-mod-ubus",
+    "pkg/ucode-mod-uloop"
+   ]
+  },
+  {
+   "ref": "pkg/zlib",
+   "dependsOn": [
+    "pkg/libc"
+   ]
+  }
+ ]
+}

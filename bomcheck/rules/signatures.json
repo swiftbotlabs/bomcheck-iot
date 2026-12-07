@@ -1,0 +1,140 @@
+{
+ "_doc": "Binary version signatures. Each: component (canonical upstream name), path regex the file must match, byte regex with one version group. Add a line to support a new component.",
+ "signatures": [
+  {
+   "component": "busybox",
+   "path": "busybox$",
+   "regex": "BusyBox v(\\d+\\.\\d+\\.\\d+)"
+  },
+  {
+   "component": "busybox",
+   "path": "busybox$",
+   "regex": "started, v(\\d+\\.\\d+\\.\\d+)"
+  },
+  {
+   "component": "dropbear",
+   "path": "dropbear$|dbclient$",
+   "regex": "\\x00(20\\d\\d\\.\\d{2})\\x00"
+  },
+  {
+   "component": "dnsmasq",
+   "path": "dnsmasq$",
+   "regex": "dnsmasq-(\\d+\\.\\d+[a-z0-9]*)"
+  },
+  {
+   "component": "dnsmasq",
+   "path": "dnsmasq$",
+   "regex": "\\x00(2\\.\\d{2,3})\\x00"
+  },
+  {
+   "component": "openssl",
+   "path": "libcrypto\\.so|openssl$",
+   "regex": "OpenSSL (\\d+\\.\\d+\\.\\d+[a-z]?) "
+  },
+  {
+   "component": "mbedtls",
+   "path": "libmbedcrypto\\.so\\.\\d+\\.\\d+\\.\\d+$",
+   "fromname": "libmbedcrypto\\.so\\.(\\d+\\.\\d+\\.\\d+)$"
+  },
+  {
+   "component": "mbedtls",
+   "path": "libmbedtls\\.so",
+   "regex": "(?:mbed TLS|Mbed TLS) (\\d+\\.\\d+\\.\\d+)"
+  },
+  {
+   "component": "wolfssl",
+   "path": "libwolfssl",
+   "regex": "wolfSSL (\\d+\\.\\d+\\.\\d+)"
+  },
+  {
+   "component": "wolfssl",
+   "path": "libwolfssl\\.so\\.\\d+\\.\\d+\\.\\d+",
+   "fromname": "libwolfssl\\.so\\.\\d+\\.(\\d+\\.\\d+\\.\\d+)"
+  },
+  {
+   "component": "hostapd",
+   "path": "wpad|hostapd",
+   "regex": "hostapd v(\\d+\\.\\d+[\\w.-]*)"
+  },
+  {
+   "component": "wpa_supplicant",
+   "path": "wpad|wpa_supplicant",
+   "regex": "wpa_supplicant v(\\d+\\.\\d+[\\w.-]*)"
+  },
+  {
+   "component": "zlib",
+   "path": "libz\\.so",
+   "regex": "(?:inflate|deflate) (\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?) Copyright"
+  },
+  {
+   "component": "lua",
+   "path": "liblua|/lua$",
+   "regex": "Lua (5\\.\\d\\.\\d)"
+  },
+  {
+   "component": "musl",
+   "path": "libc\\.so|ld-musl",
+   "regex": "musl libc"
+  },
+  {
+   "component": "ppp",
+   "path": "pppd$",
+   "regex": "\\x00(2\\.\\d\\.\\d+)\\x00"
+  },
+  {
+   "component": "curl",
+   "path": "libcurl\\.so|/curl$",
+   "regex": "libcurl/(\\d+\\.\\d+\\.\\d+)"
+  },
+  {
+   "component": "iptables",
+   "path": "iptables|xtables",
+   "regex": "iptables v(\\d+\\.\\d+\\.\\d+)"
+  },
+  {
+   "component": "linux",
+   "path": "^lib/modules/",
+   "dirname": "^lib/modules/(\\d+\\.\\d+\\.\\d+)"
+  },
+  {
+   "component": "libtomcrypt",
+   "path": "dropbear$",
+   "regex": "(LibTomCrypt) "
+  },
+  {
+   "component": "openssh",
+   "path": "sshd?$",
+   "regex": "OpenSSH_(\\d+\\.\\d+p?\\d*)"
+  },
+  {
+   "component": "onnxruntime",
+   "path": "libonnxruntime",
+   "regex": "onnxruntime[ _/-]v?(\\d+\\.\\d+\\.\\d+)"
+  },
+  {
+   "component": "onnxruntime",
+   "path": "libonnxruntime\\.so\\.\\d+\\.\\d+\\.\\d+",
+   "fromname": "libonnxruntime\\.so\\.(\\d+\\.\\d+\\.\\d+)$"
+  },
+  {
+   "component": "tensorflow-lite",
+   "path": "libtensorflow-?lite",
+   "regex": "TfLite(?:Version)?[ :]+(\\d+\\.\\d+\\.\\d+)"
+  },
+  {
+   "component": "tensorflow-lite",
+   "path": "libtensorflow-?lite.*\\.so\\.\\d+\\.\\d+\\.\\d+",
+   "fromname": "\\.so\\.(\\d+\\.\\d+\\.\\d+)$"
+  },
+  {
+   "component": "ncnn",
+   "path": "libncnn",
+   "regex": "ncnn[ _-]v?(\\d{8})"
+  },
+  {
+   "component": "openvino",
+   "path": "libopenvino",
+   "regex": "OpenVINO(?: Runtime)? (\\d{4}\\.\\d+\\.\\d+)"
+  }
+ ]
+}

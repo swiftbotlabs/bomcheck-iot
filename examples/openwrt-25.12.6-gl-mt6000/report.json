@@ -1,0 +1,3982 @@
+{
+ "tool": {
+  "name": "bomcheck-iot",
+  "version": "0.1.0"
+ },
+ "subject": {
+  "release": "25.12.6",
+  "target": "mediatek/filogic",
+  "device": "glinet_gl-mt6000",
+  "image_sha256": "a25a05977027deae000b10b025b75ed3e9c12a4b7d42ae57e8d5a8a019493658",
+  "image": "data/openwrt/25.12.6/mediatek-filogic/openwrt-25.12.6-mediatek-filogic-glinet_gl-mt6000-squashfs-sysupgrade.bin",
+  "image_name": "openwrt-25.12.6-mediatek-filogic-glinet_gl-mt6000-squashfs-sysupgrade.bin",
+  "unpack": "squashfs-carve",
+  "squashfs_offsets": [
+   4348928
+  ],
+  "notes": [],
+  "sbom": "data/openwrt/25.12.6/mediatek-filogic/bom.cdx.json",
+  "pkgdb": "apk",
+  "kernel": "6.12.112",
+  "evidence": {
+   "files": 928,
+   "elf": 178,
+   "packages": 177,
+   "unowned": 0
+  },
+  "runtime_s": {
+   "unpack": 0.23,
+   "evidence": 0.06,
+   "checks": 0.26
+  }
+ },
+ "summary": {
+  "total": 404,
+  "by_class": {
+   "CBOM-DEPRECATED-PRIMITIVE": 7,
+   "CBOM-QUANTUM-VULNERABLE": 6,
+   "SBOM-LICENSE-MISSING": 1,
+   "SBOM-LICENSE-NONSPDX": 138,
+   "SBOM-MISSING-COMPONENT": 42,
+   "SBOM-NO-DEPENDENCY-GRAPH": 1,
+   "SBOM-NO-IDENTIFIER": 87,
+   "SBOM-NTIA-MINIMUM": 3,
+   "SBOM-PROVENANCE-UNVERIFIABLE": 3,
+   "SBOM-VERSION-INCOMPLETE": 111,
+   "SBOM-VULNERABLE-COMPONENT": 4,
+   "XBOM-CRYPTO-LIB-UNDECLARED": 1
+  },
+  "by_bom": {
+   "SBOM": 390,
+   "CBOM": 13,
+   "XBOM": 1
+  },
+  "by_verification": {
+   "automated": 393,
+   "unverifiable": 3,
+   "needs-review": 8
+  },
+  "by_severity": {
+   "medium": 129,
+   "high": 20,
+   "low": 249,
+   "info": 6
+  }
+ },
+ "findings": [
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "e2fsprogs",
+   "detail": "installed package e2fsprogs 1.47.3-r1 not in SBOM",
+   "evidence": [
+    "apk:e2fsprogs",
+    "etc/e2fsck.conf",
+    "lib/apk/packages/e2fsprogs.conffiles",
+    "lib/apk/packages/e2fsprogs.conffiles_static"
+   ],
+   "severity": "high",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "f2fsck",
+   "detail": "installed package f2fsck 1.16.0-r4 not in SBOM",
+   "evidence": [
+    "apk:f2fsck",
+    "lib/apk/packages/f2fsck.list",
+    "usr/sbin/defrag.f2fs",
+    "usr/sbin/dump.f2fs"
+   ],
+   "severity": "high",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "iw",
+   "detail": "installed package iw 6.17-r1 not in SBOM",
+   "evidence": [
+    "apk:iw",
+    "lib/apk/packages/iw.list",
+    "usr/sbin/iw"
+   ],
+   "severity": "high",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-mt7986-firmware",
+   "detail": "installed firmware blob kmod-mt7986-firmware 6.12.112.2026.03.19~39c960c3-r3 not in SBOM",
+   "evidence": [
+    "apk:kmod-mt7986-firmware",
+    "lib/apk/packages/kmod-mt7986-firmware.list",
+    "lib/firmware/mediatek/mt7986_rom_patch.bin",
+    "lib/firmware/mediatek/mt7986_rom_patch_mt7975.bin"
+   ],
+   "severity": "high",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "libblkid",
+   "detail": "installed package libblkid1 2.41.5-r1 not in SBOM",
+   "evidence": [
+    "apk:libblkid1",
+    "lib/apk/packages/libblkid1.list",
+    "usr/lib/libblkid.so.1",
+    "usr/lib/libblkid.so.1.1.0"
+   ],
+   "severity": "high",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "libcomerr",
+   "detail": "installed package libcomerr0 1.47.3-r1 not in SBOM",
+   "evidence": [
+    "apk:libcomerr0",
+    "lib/apk/packages/libcomerr0.list",
+    "usr/lib/libcom_err.so.0",
+    "usr/lib/libcom_err.so.0.0"
+   ],
+   "severity": "high",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "libe2p",
+   "detail": "installed package libe2p2 1.47.3-r1 not in SBOM",
+   "evidence": [
+    "apk:libe2p2",
+    "lib/apk/packages/libe2p2.list",
+    "usr/lib/libe2p.so.2",
+    "usr/lib/libe2p.so.2.3"
+   ],
+   "severity": "high",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "libext2fs",
+   "detail": "installed package libext2fs2 1.47.3-r1 not in SBOM",
+   "evidence": [
+    "apk:libext2fs2",
+    "lib/apk/packages/libext2fs2.list",
+    "usr/lib/libext2fs.so.2",
+    "usr/lib/libext2fs.so.2.4"
+   ],
+   "severity": "high",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "libf2fs",
+   "detail": "installed package libf2fs6 1.16.0-r4 not in SBOM",
+   "evidence": [
+    "apk:libf2fs6",
+    "lib/apk/packages/libf2fs6.list",
+    "usr/lib/libf2fs.so.10",
+    "usr/lib/libf2fs.so.10.0.0"
+   ],
+   "severity": "high",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "libpthread",
+   "detail": "installed package libpthread 1.2.5-r5 not in SBOM",
+   "evidence": [
+    "apk:libpthread",
+    "lib/apk/packages/libpthread.list"
+   ],
+   "severity": "high",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "librt",
+   "detail": "installed package librt 1.2.5-r5 not in SBOM",
+   "evidence": [
+    "apk:librt",
+    "lib/apk/packages/librt.list"
+   ],
+   "severity": "high",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "libss",
+   "detail": "installed package libss2 1.47.3-r1 not in SBOM",
+   "evidence": [
+    "apk:libss2",
+    "lib/apk/packages/libss2.list",
+    "usr/lib/libss.so.2",
+    "usr/lib/libss.so.2.0"
+   ],
+   "severity": "high",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "libuuid",
+   "detail": "installed package libuuid1 2.41.5-r1 not in SBOM",
+   "evidence": [
+    "apk:libuuid1",
+    "lib/apk/packages/libuuid1.list",
+    "usr/lib/libuuid.so.1",
+    "usr/lib/libuuid.so.1.3.0"
+   ],
+   "severity": "high",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "mkf2fs",
+   "detail": "installed package mkf2fs 1.16.0-r4 not in SBOM",
+   "evidence": [
+    "apk:mkf2fs",
+    "lib/apk/packages/mkf2fs.list",
+    "usr/sbin/mkfs.f2fs"
+   ],
+   "severity": "high",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "mt7986-wo-firmware",
+   "detail": "installed firmware blob mt7986-wo-firmware 20260221-r1 not in SBOM",
+   "evidence": [
+    "apk:mt7986-wo-firmware",
+    "lib/apk/packages/mt7986-wo-firmware.list",
+    "lib/firmware/mediatek/mt7986_wo_0.bin",
+    "lib/firmware/mediatek/mt7986_wo_1.bin"
+   ],
+   "severity": "high",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "ucode-mod-digest",
+   "detail": "installed package ucode-mod-digest 2026.01.16~85922056-r2 not in SBOM",
+   "evidence": [
+    "apk:ucode-mod-digest",
+    "lib/apk/packages/ucode-mod-digest.list",
+    "usr/lib/ucode/digest.so"
+   ],
+   "severity": "high",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "wifi-scripts",
+   "detail": "installed package wifi-scripts 1.0-r1 not in SBOM",
+   "evidence": [
+    "apk:wifi-scripts",
+    "etc/hotplug.d/ieee80211/10-wifi-detect",
+    "etc/hotplug.d/ieee80211/11-ath12k-trigger",
+    "etc/rc.button/wps"
+   ],
+   "severity": "high",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "wireless-regdb",
+   "detail": "installed package wireless-regdb 2026.09.03-r1 not in SBOM",
+   "evidence": [
+    "apk:wireless-regdb",
+    "lib/apk/packages/wireless-regdb.list",
+    "lib/firmware/regulatory.db"
+   ],
+   "severity": "high",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VULNERABLE-COMPONENT",
+   "subject": "kernel",
+   "detail": "402 NVD CVEs match cpe:2.3:o:linux:linux_kernel:6.12.112:*:*:*:*:*:*:* (shared by 34 packages) (identity from sbom); top: CVE-2026-31536(9.8), CVE-2026-31608(9.8), CVE-2026-31609(9.8), CVE-2026-43185(9.8), CVE-2026-43198(9.8)",
+   "evidence": [
+    "CVE-2006-2916",
+    "CVE-2014-3532",
+    "CVE-2019-3819",
+    "CVE-2019-3887",
+    "CVE-2019-3016",
+    "CVE-2021-20194",
+    "CVE-2021-3564",
+    "CVE-2022-38096",
+    "CVE-2024-57995",
+    "CVE-2025-21709",
+    "CVE-2024-52560",
+    "CVE-2024-58015",
+    "CVE-2025-21751",
+    "CVE-2025-21752",
+    "CVE-2025-21807",
+    "CVE-2024-58074",
+    "CVE-2025-21833",
+    "CVE-2025-21949",
+    "CVE-2024-58093",
+    "CVE-2024-58094"
+   ],
+   "severity": "high",
+   "verification": "needs-review",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "XBOM-CRYPTO-LIB-UNDECLARED",
+   "subject": "libtomcrypt",
+   "detail": "crypto provider libtomcrypt (in usr/sbin/dropbear) has no SBOM component; vendored inside dropbear",
+   "evidence": [
+    "usr/sbin/dropbear"
+   ],
+   "severity": "high",
+   "verification": "automated",
+   "kind": "XBOM"
+  },
+  {
+   "cls": "CBOM-DEPRECATED-PRIMITIVE",
+   "subject": "Blowfish",
+   "detail": "Blowfish: 64-bit block (Sweet32); used by 1 file(s)",
+   "evidence": [
+    "lib/libc.so"
+   ],
+   "severity": "medium",
+   "verification": "needs-review",
+   "kind": "CBOM"
+  },
+  {
+   "cls": "CBOM-DEPRECATED-PRIMITIVE",
+   "subject": "DES",
+   "detail": "DES: 56-bit key; used by 1 file(s)",
+   "evidence": [
+    "lib/functions/system.sh"
+   ],
+   "severity": "medium",
+   "verification": "needs-review",
+   "kind": "CBOM"
+  },
+  {
+   "cls": "CBOM-DEPRECATED-PRIMITIVE",
+   "subject": "MD5",
+   "detail": "MD5: collisions (RFC 6151); used by 16 file(s)",
+   "evidence": [
+    "bin/busybox",
+    "etc/init.d/bootcount",
+    "etc/init.d/dnsmasq",
+    "lib/functions/network.sh",
+    "lib/libc.so",
+    "lib/libfstools.so",
+    "lib/netifd/hostapd.sh",
+    "lib/upgrade/stage2"
+   ],
+   "severity": "medium",
+   "verification": "needs-review",
+   "kind": "CBOM"
+  },
+  {
+   "cls": "CBOM-DEPRECATED-PRIMITIVE",
+   "subject": "RC4",
+   "detail": "RC4: RFC 7465 prohibits; used by 2 file(s)",
+   "evidence": [
+    "lib/netifd/netifd-wireless.sh",
+    "usr/sbin/wpad"
+   ],
+   "severity": "medium",
+   "verification": "needs-review",
+   "kind": "CBOM"
+  },
+  {
+   "cls": "CBOM-DEPRECATED-PRIMITIVE",
+   "subject": "SHA-1",
+   "detail": "SHA-1: collisions; NIST SP 800-131A r2 disallows for signatures, retires SHA-1 by 2030; used by 3 file(s)",
+   "evidence": [
+    "bin/busybox",
+    "usr/sbin/dropbear",
+    "usr/share/hostap/hostapd.uc"
+   ],
+   "severity": "medium",
+   "verification": "needs-review",
+   "kind": "CBOM"
+  },
+  {
+   "cls": "CBOM-DEPRECATED-PRIMITIVE",
+   "subject": "TKIP",
+   "detail": "TKIP: deprecated by IEEE 802.11-2012; used by 2 file(s)",
+   "evidence": [
+    "lib/netifd/netifd-wireless.sh",
+    "usr/sbin/wpad"
+   ],
+   "severity": "medium",
+   "verification": "needs-review",
+   "kind": "CBOM"
+  },
+  {
+   "cls": "CBOM-DEPRECATED-PRIMITIVE",
+   "subject": "ssh-rsa (SHA-1 sig)",
+   "detail": "ssh-rsa (SHA-1 sig): RFC 8332/9142: SHA-1 RSA signatures. Evidence is the string ssh-rsa, which is also the RSA key-type name used with rsa-sha2-256/512; whether SHA-1 signatures are offered depends on the build option (dropbear DROPBEAR_RSA_SHA1), so confirm against the build config; used by 1 file(s)",
+   "evidence": [
+    "usr/sbin/dropbear"
+   ],
+   "severity": "medium",
+   "verification": "needs-review",
+   "kind": "CBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-MISSING",
+   "subject": "eip197-mini-firmware",
+   "detail": "no licence declared",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-cfg80211",
+   "detail": "installed kernel module kmod-cfg80211 6.12.112.6.18.55-r2 not in SBOM",
+   "evidence": [
+    "apk:kmod-cfg80211",
+    "lib/apk/packages/kmod-cfg80211.list",
+    "lib/modules/6.12.112/cfg80211.ko",
+    "lib/modules/6.12.112/compat.ko"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-crypto-ccm",
+   "detail": "installed kernel module kmod-crypto-ccm 6.12.112-r1 not in SBOM",
+   "evidence": [
+    "apk:kmod-crypto-ccm",
+    "etc/modules.d/09-crypto-ccm",
+    "lib/apk/packages/kmod-crypto-ccm.list"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-crypto-cmac",
+   "detail": "installed kernel module kmod-crypto-cmac 6.12.112-r1 not in SBOM",
+   "evidence": [
+    "apk:kmod-crypto-cmac",
+    "etc/modules.d/09-crypto-cmac",
+    "lib/apk/packages/kmod-crypto-cmac.list"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-crypto-ctr",
+   "detail": "installed kernel module kmod-crypto-ctr 6.12.112-r1 not in SBOM",
+   "evidence": [
+    "apk:kmod-crypto-ctr",
+    "etc/modules.d/09-crypto-ctr",
+    "lib/apk/packages/kmod-crypto-ctr.list"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-crypto-gcm",
+   "detail": "installed kernel module kmod-crypto-gcm 6.12.112-r1 not in SBOM",
+   "evidence": [
+    "apk:kmod-crypto-gcm",
+    "etc/modules.d/09-crypto-gcm",
+    "lib/apk/packages/kmod-crypto-gcm.list"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-crypto-geniv",
+   "detail": "installed kernel module kmod-crypto-geniv 6.12.112-r1 not in SBOM",
+   "evidence": [
+    "apk:kmod-crypto-geniv",
+    "etc/modules.d/09-crypto-geniv",
+    "lib/apk/packages/kmod-crypto-geniv.list",
+    "lib/modules/6.12.112/geniv.ko"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-crypto-gf128",
+   "detail": "installed kernel module kmod-crypto-gf128 6.12.112-r1 not in SBOM",
+   "evidence": [
+    "apk:kmod-crypto-gf128",
+    "etc/modules.d/09-crypto-gf128",
+    "lib/apk/packages/kmod-crypto-gf128.list"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-crypto-ghash",
+   "detail": "installed kernel module kmod-crypto-ghash 6.12.112-r1 not in SBOM",
+   "evidence": [
+    "apk:kmod-crypto-ghash",
+    "etc/modules.d/09-crypto-ghash",
+    "lib/apk/packages/kmod-crypto-ghash.list"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-crypto-rng",
+   "detail": "installed kernel module kmod-crypto-rng 6.12.112-r1 not in SBOM",
+   "evidence": [
+    "apk:kmod-crypto-rng",
+    "etc/modules.d/09-crypto-rng",
+    "lib/apk/packages/kmod-crypto-rng.list"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-crypto-seqiv",
+   "detail": "installed kernel module kmod-crypto-seqiv 6.12.112-r1 not in SBOM",
+   "evidence": [
+    "apk:kmod-crypto-seqiv",
+    "etc/modules.d/09-crypto-seqiv",
+    "lib/apk/packages/kmod-crypto-seqiv.list",
+    "lib/modules/6.12.112/seqiv.ko"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-crypto-sha3",
+   "detail": "installed kernel module kmod-crypto-sha3 6.12.112-r1 not in SBOM",
+   "evidence": [
+    "apk:kmod-crypto-sha3",
+    "etc/modules.d/09-crypto-sha3",
+    "lib/apk/packages/kmod-crypto-sha3.list"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-hwmon-core",
+   "detail": "installed kernel module kmod-hwmon-core 6.12.112-r1 not in SBOM",
+   "evidence": [
+    "apk:kmod-hwmon-core",
+    "lib/apk/packages/kmod-hwmon-core.list"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-i2c-core",
+   "detail": "installed kernel module kmod-i2c-core 6.12.112-r1 not in SBOM",
+   "evidence": [
+    "apk:kmod-i2c-core",
+    "etc/modules.d/51-i2c-core",
+    "lib/apk/packages/kmod-i2c-core.list"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-mac80211",
+   "detail": "installed kernel module kmod-mac80211 6.12.112.6.18.55-r2 not in SBOM",
+   "evidence": [
+    "apk:kmod-mac80211",
+    "lib/apk/packages/kmod-mac80211.list",
+    "lib/modules/6.12.112/mac80211.ko"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-mt76-connac",
+   "detail": "installed kernel module kmod-mt76-connac 6.12.112.2026.03.19~39c960c3-r3 not in SBOM",
+   "evidence": [
+    "apk:kmod-mt76-connac",
+    "lib/apk/packages/kmod-mt76-connac.list",
+    "lib/modules/6.12.112/mt76-connac-lib.ko"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-mt76-core",
+   "detail": "installed kernel module kmod-mt76-core 6.12.112.2026.03.19~39c960c3-r3 not in SBOM",
+   "evidence": [
+    "apk:kmod-mt76-core",
+    "lib/apk/packages/kmod-mt76-core.list",
+    "lib/modules/6.12.112/mt76.ko"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-mt7915e",
+   "detail": "installed kernel module kmod-mt7915e 6.12.112.2026.03.19~39c960c3-r3 not in SBOM",
+   "evidence": [
+    "apk:kmod-mt7915e",
+    "etc/modules.d/mt7915e",
+    "lib/apk/packages/kmod-mt7915e.list",
+    "lib/modules/6.12.112/mt7915e.ko"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-nls-base",
+   "detail": "installed kernel module kmod-nls-base 6.12.112-r1 not in SBOM",
+   "evidence": [
+    "apk:kmod-nls-base",
+    "lib/apk/packages/kmod-nls-base.list"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-thermal",
+   "detail": "installed kernel module kmod-thermal 6.12.112-r1 not in SBOM",
+   "evidence": [
+    "apk:kmod-thermal",
+    "lib/apk/packages/kmod-thermal.list"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-usb-common",
+   "detail": "installed kernel module kmod-usb-common 6.12.112-r1 not in SBOM",
+   "evidence": [
+    "apk:kmod-usb-common",
+    "etc/modules-boot.d/20-usb-common",
+    "etc/modules.d/20-usb-common",
+    "lib/apk/packages/kmod-usb-common.list"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-usb-core",
+   "detail": "installed kernel module kmod-usb-core 6.12.112-r1 not in SBOM",
+   "evidence": [
+    "apk:kmod-usb-core",
+    "etc/modules-boot.d/20-usb-core",
+    "etc/modules.d/20-usb-core",
+    "lib/apk/packages/kmod-usb-core.list"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-usb-xhci-hcd",
+   "detail": "installed kernel module kmod-usb-xhci-hcd 6.12.112-r1 not in SBOM",
+   "evidence": [
+    "apk:kmod-usb-xhci-hcd",
+    "etc/modules-boot.d/54-usb-xhci-hcd",
+    "etc/modules.d/54-usb-xhci-hcd",
+    "lib/apk/packages/kmod-usb-xhci-hcd.list"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-usb-xhci-mtk",
+   "detail": "installed kernel module kmod-usb-xhci-mtk 6.12.112-r1 not in SBOM",
+   "evidence": [
+    "apk:kmod-usb-xhci-mtk",
+    "etc/modules-boot.d/54-usb-xhci-mtk",
+    "etc/modules.d/54-usb-xhci-mtk",
+    "lib/apk/packages/kmod-usb-xhci-mtk.list"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-MISSING-COMPONENT",
+   "subject": "kmod-usb3",
+   "detail": "installed kernel module kmod-usb3 6.12.112-r1 not in SBOM",
+   "evidence": [
+    "apk:kmod-usb3",
+    "etc/modules-boot.d/54-usb3",
+    "etc/modules.d/54-usb3",
+    "lib/apk/packages/kmod-usb3.list"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-DEPENDENCY-GRAPH",
+   "subject": "document",
+   "detail": "0 dependency relationships for 135 components",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "apk-mbedtls",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "attendedsysupgrade-common",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "base-files",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "ca-bundle",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "cgi-io",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "eip197-mini-firmware",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "firewall4",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "fit-check-sign",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "fitblk",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "fstools",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "fwtool",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "getrandom",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "jshn",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "jsonfilter",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "kmod-gpio-button-hotplug",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "libblobmsg-json",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "libc",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "libgcc",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "libiwinfo",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "libiwinfo-data",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "libjson-script",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "liblucihttp",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "liblucihttp-ucode",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "libnl-tiny",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "libubox",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "libubus",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "libuci",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "libuclient",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "libucode",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "libudebug",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "libustream-mbedtls",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "logd",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "luci",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "luci-app-attendedsysupgrade",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "luci-app-firewall",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "luci-app-package-manager",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "luci-base",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "luci-lib-uqr",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "luci-light",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "luci-mod-admin-full",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "luci-mod-network",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "luci-mod-status",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "luci-mod-system",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "luci-proto-ipv6",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "luci-proto-ppp",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "luci-ssl",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "luci-theme-bootstrap",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "mtd",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "netifd",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "nftables-json",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "odhcp6c",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "odhcpd-ipv6only",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "openwrt-keyring",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "owut",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "procd",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "procd-seccomp",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "procd-ujail",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "px5g-mbedtls",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "rpcd",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "rpcd-mod-file",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "rpcd-mod-iwinfo",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "rpcd-mod-luci",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "rpcd-mod-rpcsys",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "rpcd-mod-rrdns",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "rpcd-mod-ucode",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "uboot-envtools",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "ubox",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "ubus",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "ubusd",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "uci",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "uclient-fetch",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "ucode",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "ucode-mod-fs",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "ucode-mod-html",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "ucode-mod-log",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "ucode-mod-math",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "ucode-mod-nl80211",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "ucode-mod-rtnl",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "ucode-mod-ubus",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "ucode-mod-uci",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "ucode-mod-uclient",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "ucode-mod-uloop",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "uhttpd",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "uhttpd-mod-ubus",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "urandom-seed",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "urngd",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NO-IDENTIFIER",
+   "subject": "usign",
+   "detail": "no cpe or purl",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NTIA-MINIMUM",
+   "subject": "element:author",
+   "detail": "document names no SBOM author",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NTIA-MINIMUM",
+   "subject": "element:supplier",
+   "detail": "135/135 components lack supplier",
+   "evidence": [
+    "apk-mbedtls",
+    "attendedsysupgrade-common",
+    "base-files",
+    "busybox",
+    "ca-bundle",
+    "cgi-io",
+    "dnsmasq",
+    "dropbear",
+    "eip197-mini-firmware",
+    "firewall4"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-NTIA-MINIMUM",
+   "subject": "element:unique identifier (purl/cpe/hash)",
+   "detail": "87/135 components lack unique identifier (purl/cpe/hash)",
+   "evidence": [
+    "apk-mbedtls",
+    "attendedsysupgrade-common",
+    "base-files",
+    "ca-bundle",
+    "cgi-io",
+    "eip197-mini-firmware",
+    "firewall4",
+    "fit-check-sign",
+    "fitblk",
+    "fstools"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-PROVENANCE-UNVERIFIABLE",
+   "subject": "document",
+   "detail": "no metadata.component: SBOM does not say which device/image it describes",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "unverifiable",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-PROVENANCE-UNVERIFIABLE",
+   "subject": "document",
+   "detail": "no component hashes: declared artefacts cannot be bound to the shipped bytes",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "unverifiable",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-PROVENANCE-UNVERIFIABLE",
+   "subject": "document",
+   "detail": "document is unsigned",
+   "evidence": [],
+   "severity": "medium",
+   "verification": "unverifiable",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VULNERABLE-COMPONENT",
+   "subject": "busybox",
+   "detail": "2 NVD CVEs match cpe:2.3:a:busybox:busybox:1.37.0:*:*:*:*:*:*:* (identity from sbom); top: CVE-2025-60876(6.5), CVE-2025-46394(3.2)",
+   "evidence": [
+    "CVE-2025-46394",
+    "CVE-2025-60876"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VULNERABLE-COMPONENT",
+   "subject": "libmbedtls",
+   "detail": "1 NVD CVEs match cpe:2.3:a:arm:mbed_tls:3.6.7:*:*:*:*:*:*:* (identity from sbom); top: CVE-2025-66442(5.1)",
+   "evidence": [
+    "CVE-2025-66442"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VULNERABLE-COMPONENT",
+   "subject": "zlib",
+   "detail": "2 NVD CVEs match cpe:2.3:a:zlib:zlib:1.3.1:*:*:*:*:*:*:* (identity from sbom); top: CVE-2026-22184(4.6), CVE-2026-27171(2.9)",
+   "evidence": [
+    "CVE-2026-22184",
+    "CVE-2026-27171"
+   ],
+   "severity": "medium",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "apk-mbedtls",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "attendedsysupgrade-common",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "base-files",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "busybox",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "ca-bundle",
+   "detail": "valid SPDX id 'GPL-2.0-or-later' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "ca-bundle",
+   "detail": "valid SPDX id 'MPL-2.0' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "cgi-io",
+   "detail": "valid SPDX id 'GPL-2.0-or-later' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "dnsmasq",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "dropbear",
+   "detail": "valid SPDX id 'MIT' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "firewall4",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "fit-check-sign",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "fit-check-sign",
+   "detail": "deprecated SPDX id 'GPL-2.0+'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "fitblk",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "fstools",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "fwtool",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "getrandom",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "hostapd-common",
+   "detail": "valid SPDX id 'BSD-3-Clause' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "jansson",
+   "detail": "valid SPDX id 'MIT' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "jshn",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "jsonfilter",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kernel",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-crypto-aead",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-crypto-authenc",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-crypto-crc32c",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-crypto-des",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-crypto-hash",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-crypto-hmac",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-crypto-hw-safexcel",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-crypto-manager",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-crypto-md5",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-crypto-null",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-crypto-sha1",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-crypto-sha256",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-crypto-sha512",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-gpio-button-hotplug",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-leds-gpio",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-lib-crc-ccitt",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-lib-crc32c",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-nf-conntrack",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-nf-conntrack6",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-nf-flow",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-nf-log",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-nf-log6",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-nf-nat",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-nf-reject",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-nf-reject6",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-nfnetlink",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-nft-core",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-nft-fib",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-nft-nat",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-nft-offload",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-ppp",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-pppoe",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-pppox",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "kmod-slhc",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "libblobmsg-json",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "libc",
+   "detail": "deprecated SPDX id 'GPL-3.0-with-GCC-exception'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "libgcc",
+   "detail": "deprecated SPDX id 'GPL-3.0-with-GCC-exception'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "libiwinfo",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "libiwinfo-data",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "libjson-c",
+   "detail": "valid SPDX id 'MIT' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "libjson-script",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "liblucihttp",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "liblucihttp-ucode",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "libmbedtls",
+   "detail": "valid SPDX id 'GPL-2.0-or-later' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "libmnl",
+   "detail": "deprecated SPDX id 'LGPL-2.1+'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "libnftnl",
+   "detail": "valid SPDX id 'GPL-2.0-or-later' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "libnl-tiny",
+   "detail": "deprecated SPDX id 'LGPL-2.1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "libubox",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "libubus",
+   "detail": "deprecated SPDX id 'LGPL-2.1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "libuci",
+   "detail": "deprecated SPDX id 'LGPL-2.1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "libuclient",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "libucode",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "libudebug",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "libustream-mbedtls",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "logd",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "luci",
+   "detail": "valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "luci-app-attendedsysupgrade",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "luci-app-firewall",
+   "detail": "valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "luci-app-package-manager",
+   "detail": "valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "luci-base",
+   "detail": "valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "luci-lib-uqr",
+   "detail": "valid SPDX id 'MIT' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "luci-light",
+   "detail": "valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "luci-mod-admin-full",
+   "detail": "valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "luci-mod-network",
+   "detail": "valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "luci-mod-status",
+   "detail": "valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "luci-mod-system",
+   "detail": "valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "luci-proto-ipv6",
+   "detail": "valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "luci-proto-ppp",
+   "detail": "valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "luci-ssl",
+   "detail": "valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "luci-theme-bootstrap",
+   "detail": "valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "mtd",
+   "detail": "deprecated SPDX id 'GPL-2.0+'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "netifd",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "nftables-json",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "odhcp6c",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "odhcpd-ipv6only",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "openwrt-keyring",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "owut",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "ppp",
+   "detail": "valid SPDX id 'BSD-4-Clause' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "ppp-mod-pppoe",
+   "detail": "valid SPDX id 'BSD-4-Clause' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "procd",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "procd-seccomp",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "procd-ujail",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "px5g-mbedtls",
+   "detail": "deprecated SPDX id 'LGPL-2.1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "rpcd",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "rpcd-mod-file",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "rpcd-mod-iwinfo",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "rpcd-mod-luci",
+   "detail": "valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "rpcd-mod-rpcsys",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "rpcd-mod-rrdns",
+   "detail": "valid SPDX id 'Apache-2.0' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "rpcd-mod-ucode",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "ubi-utils",
+   "detail": "'GPLv2' is not an SPDX licence id/expression",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "uboot-envtools",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "uboot-envtools",
+   "detail": "deprecated SPDX id 'GPL-2.0+'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "ubox",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "ubus",
+   "detail": "deprecated SPDX id 'LGPL-2.1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "ubusd",
+   "detail": "deprecated SPDX id 'LGPL-2.1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "uci",
+   "detail": "deprecated SPDX id 'LGPL-2.1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "uclient-fetch",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "ucode",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "ucode-mod-fs",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "ucode-mod-html",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "ucode-mod-log",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "ucode-mod-math",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "ucode-mod-nl80211",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "ucode-mod-rtnl",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "ucode-mod-ubus",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "ucode-mod-uci",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "ucode-mod-uclient",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "ucode-mod-uloop",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "uhttpd",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "uhttpd-mod-ubus",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "urandom-seed",
+   "detail": "valid SPDX id 'GPL-2.0-only' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "urngd",
+   "detail": "deprecated SPDX id 'GPL-2.0'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "urngd",
+   "detail": "valid SPDX id 'BSD-3-Clause' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "usign",
+   "detail": "valid SPDX id 'ISC' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "wpad-basic-mbedtls",
+   "detail": "valid SPDX id 'BSD-3-Clause' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-LICENSE-NONSPDX",
+   "subject": "zlib",
+   "detail": "valid SPDX id 'Zlib' placed in license.name (not license.id): tools treat it as free text",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "apk-mbedtls",
+   "detail": "declared '3.0.5', installed '3.0.5-r3'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "busybox",
+   "detail": "declared '1.37.0', installed '1.37.0-r6'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "ca-bundle",
+   "detail": "declared '20260816', installed '20260816-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "cgi-io",
+   "detail": "declared '2026.07.21~31cb3c89', installed '2026.07.21~31cb3c89-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "dnsmasq",
+   "detail": "declared '2.93', installed '2.93-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "dropbear",
+   "detail": "declared '2025.89', installed '2025.89-r3'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "eip197-mini-firmware",
+   "detail": "declared '20260221', installed '20260221-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "firewall4",
+   "detail": "declared '2025.03.17~b6e51575', installed '2025.03.17~b6e51575-r2'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "fit-check-sign",
+   "detail": "declared '2025.10', installed '2025.10-r2'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "fstools",
+   "detail": "declared '2026.05.23~16718b6e', installed '2026.05.23~16718b6e-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "fwtool",
+   "detail": "declared '2025.10.03~04cd252e', installed '2025.10.03~04cd252e-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "getrandom",
+   "detail": "declared '2025.10.30~6f78fa49', installed '2025.10.30~6f78fa49-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "hostapd-common",
+   "detail": "declared '2025.08.26~ca266cc2', installed '2025.08.26~ca266cc2-r6'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "jansson",
+   "detail": "declared '2.14.1', installed '2.14.1-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "jshn",
+   "detail": "declared '2026.06.19~7dd12784', installed '2026.06.19~7dd12784-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "jsonfilter",
+   "detail": "declared '2026.03.16~b9034210', installed '2026.03.16~b9034210-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kernel",
+   "detail": "declared '6.12.112', installed '6.12.112~f0a7348f9cb959e1bf4d0447669b031e-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-crypto-aead",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-crypto-authenc",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-crypto-crc32c",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-crypto-des",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-crypto-hash",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-crypto-hmac",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-crypto-hw-safexcel",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-crypto-manager",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-crypto-md5",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-crypto-null",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-crypto-sha1",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-crypto-sha256",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-crypto-sha512",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-gpio-button-hotplug",
+   "detail": "declared '6.12.112', installed '6.12.112-r5'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-leds-gpio",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-lib-crc-ccitt",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-lib-crc32c",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-nf-conntrack",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-nf-conntrack6",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-nf-flow",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-nf-log",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-nf-log6",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-nf-nat",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-nf-reject",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-nf-reject6",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-nfnetlink",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-nft-core",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-nft-fib",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-nft-nat",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-nft-offload",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-ppp",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-pppoe",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-pppox",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "kmod-slhc",
+   "detail": "declared '6.12.112', installed '6.12.112-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "libblobmsg-json",
+   "detail": "declared '2026.06.19~7dd12784', installed '2026.06.19~7dd12784-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "libc",
+   "detail": "declared '1.2.5', installed '1.2.5-r5'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "libgcc",
+   "detail": "declared '14.3.0', installed '14.3.0-r5'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "libiwinfo",
+   "detail": "declared '2026.05.26~66bdd1a0', installed '2026.05.26~66bdd1a0-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "libiwinfo-data",
+   "detail": "declared '2026.05.26~66bdd1a0', installed '2026.05.26~66bdd1a0-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "libjson-c",
+   "detail": "declared '0.18', installed '0.18-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "libjson-script",
+   "detail": "declared '2026.06.19~7dd12784', installed '2026.06.19~7dd12784-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "liblucihttp",
+   "detail": "declared '2023.03.15~9b5b683f', installed '2023.03.15~9b5b683f-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "liblucihttp-ucode",
+   "detail": "declared '2023.03.15~9b5b683f', installed '2023.03.15~9b5b683f-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "libmbedtls",
+   "detail": "declared '3.6.7', installed '3.6.7-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "libmnl",
+   "detail": "declared '1.0.5', installed '1.0.5-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "libnftnl",
+   "detail": "declared '1.3.1', installed '1.3.1-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "libnl-tiny",
+   "detail": "declared '2025.12.02~40493a65', installed '2025.12.02~40493a65-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "libubox",
+   "detail": "declared '2026.06.19~7dd12784', installed '2026.06.19~7dd12784-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "libubus",
+   "detail": "declared '2026.06.28~24864e78', installed '2026.06.28~24864e78-r2'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "libuci",
+   "detail": "declared '2025.12.02~66127cd7', installed '2025.12.02~66127cd7-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "libuclient",
+   "detail": "declared '2026.06.07~daad21fa', installed '2026.06.07~daad21fa-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "libucode",
+   "detail": "declared '2026.01.16~85922056', installed '2026.01.16~85922056-r2'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "libustream-mbedtls",
+   "detail": "declared '2026.03.01~99f1c0db', installed '2026.03.01~99f1c0db-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "logd",
+   "detail": "declared '2025.10.30~6f78fa49', installed '2025.10.30~6f78fa49-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "netifd",
+   "detail": "declared '2026.02.26~cbb83a18', installed '2026.02.26~cbb83a18-r2'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "nftables-json",
+   "detail": "declared '1.1.6', installed '1.1.6-r2'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "odhcp6c",
+   "detail": "declared '2026.06.27~10a52220', installed '2026.06.27~10a52220-r3'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "odhcpd-ipv6only",
+   "detail": "declared '2026.06.29~5d7be43f', installed '2026.06.29~5d7be43f-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "openwrt-keyring",
+   "detail": "declared '2025.12.10~f0670054', installed '2025.12.10~f0670054-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "owut",
+   "detail": "declared '2026.08.30~9b51eeec', installed '2026.08.30~9b51eeec-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "ppp",
+   "detail": "declared '2.5.2', installed '2.5.2-r4'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "ppp-mod-pppoe",
+   "detail": "declared '2.5.2', installed '2.5.2-r4'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "procd",
+   "detail": "declared '2026.03.13~58eb263d', installed '2026.03.13~58eb263d-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "procd-seccomp",
+   "detail": "declared '2026.03.13~58eb263d', installed '2026.03.13~58eb263d-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "procd-ujail",
+   "detail": "declared '2026.03.13~58eb263d', installed '2026.03.13~58eb263d-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "rpcd",
+   "detail": "declared '2026.10.04~d99f703e', installed '2026.10.04~d99f703e-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "rpcd-mod-file",
+   "detail": "declared '2026.10.04~d99f703e', installed '2026.10.04~d99f703e-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "rpcd-mod-iwinfo",
+   "detail": "declared '2026.10.04~d99f703e', installed '2026.10.04~d99f703e-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "rpcd-mod-luci",
+   "detail": "declared '20240305', installed '20240305-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "rpcd-mod-rpcsys",
+   "detail": "declared '2026.10.04~d99f703e', installed '2026.10.04~d99f703e-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "rpcd-mod-ucode",
+   "detail": "declared '2026.10.04~d99f703e', installed '2026.10.04~d99f703e-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "ubi-utils",
+   "detail": "declared '2.3.0', installed '2.3.0-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "uboot-envtools",
+   "detail": "declared '2025.10', installed '2025.10-r2'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "ubox",
+   "detail": "declared '2025.10.30~6f78fa49', installed '2025.10.30~6f78fa49-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "ubus",
+   "detail": "declared '2026.06.28~24864e78', installed '2026.06.28~24864e78-r2'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "ubusd",
+   "detail": "declared '2026.06.28~24864e78', installed '2026.06.28~24864e78-r2'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "uci",
+   "detail": "declared '2025.12.02~66127cd7', installed '2025.12.02~66127cd7-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "uclient-fetch",
+   "detail": "declared '2026.06.07~daad21fa', installed '2026.06.07~daad21fa-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "ucode",
+   "detail": "declared '2026.01.16~85922056', installed '2026.01.16~85922056-r2'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "ucode-mod-fs",
+   "detail": "declared '2026.01.16~85922056', installed '2026.01.16~85922056-r2'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "ucode-mod-log",
+   "detail": "declared '2026.01.16~85922056', installed '2026.01.16~85922056-r2'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "ucode-mod-math",
+   "detail": "declared '2026.01.16~85922056', installed '2026.01.16~85922056-r2'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "ucode-mod-nl80211",
+   "detail": "declared '2026.01.16~85922056', installed '2026.01.16~85922056-r2'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "ucode-mod-rtnl",
+   "detail": "declared '2026.01.16~85922056', installed '2026.01.16~85922056-r2'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "ucode-mod-ubus",
+   "detail": "declared '2026.01.16~85922056', installed '2026.01.16~85922056-r2'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "ucode-mod-uci",
+   "detail": "declared '2026.01.16~85922056', installed '2026.01.16~85922056-r2'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "ucode-mod-uclient",
+   "detail": "declared '2026.06.07~daad21fa', installed '2026.06.07~daad21fa-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "ucode-mod-uloop",
+   "detail": "declared '2026.01.16~85922056', installed '2026.01.16~85922056-r2'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "uhttpd",
+   "detail": "declared '2026.08.24~373145f7', installed '2026.08.24~373145f7-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "uhttpd-mod-ubus",
+   "detail": "declared '2026.08.24~373145f7', installed '2026.08.24~373145f7-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "urngd",
+   "detail": "declared '2025.10.03~f17e33d9', installed '2025.10.03~f17e33d9-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "usign",
+   "detail": "declared '2025.10.03~c4c72b1b', installed '2025.10.03~c4c72b1b-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "wpad-basic-mbedtls",
+   "detail": "declared '2025.08.26~ca266cc2', installed '2025.08.26~ca266cc2-r6'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "SBOM-VERSION-INCOMPLETE",
+   "subject": "zlib",
+   "detail": "declared '1.3.1', installed '1.3.1-r1'",
+   "evidence": [],
+   "severity": "low",
+   "verification": "automated",
+   "kind": "SBOM"
+  },
+  {
+   "cls": "CBOM-QUANTUM-VULNERABLE",
+   "subject": "DH-group14-SHA256",
+   "detail": "DH-group14-SHA256 is not post-quantum safe",
+   "evidence": [
+    "usr/lib/libmbedtls.so.3.6.7",
+    "usr/sbin/dropbear"
+   ],
+   "severity": "info",
+   "verification": "automated",
+   "kind": "CBOM"
+  },
+  {
+   "cls": "CBOM-QUANTUM-VULNERABLE",
+   "subject": "ECDH",
+   "detail": "ECDH is not post-quantum safe",
+   "evidence": [
+    "usr/lib/libmbedtls.so.3.6.7",
+    "usr/sbin/wpad"
+   ],
+   "severity": "info",
+   "verification": "automated",
+   "kind": "CBOM"
+  },
+  {
+   "cls": "CBOM-QUANTUM-VULNERABLE",
+   "subject": "Ed25519",
+   "detail": "Ed25519 is not post-quantum safe",
+   "evidence": [
+    "usr/sbin/dropbear"
+   ],
+   "severity": "info",
+   "verification": "automated",
+   "kind": "CBOM"
+  },
+  {
+   "cls": "CBOM-QUANTUM-VULNERABLE",
+   "subject": "RSA",
+   "detail": "RSA is not post-quantum safe",
+   "evidence": [
+    "usr/sbin/dropbear",
+    "usr/sbin/px5g",
+    "usr/sbin/wpad"
+   ],
+   "severity": "info",
+   "verification": "automated",
+   "kind": "CBOM"
+  },
+  {
+   "cls": "CBOM-QUANTUM-VULNERABLE",
+   "subject": "X25519",
+   "detail": "X25519 is not post-quantum safe",
+   "evidence": [
+    "usr/sbin/dropbear"
+   ],
+   "severity": "info",
+   "verification": "automated",
+   "kind": "CBOM"
+  },
+  {
+   "cls": "CBOM-QUANTUM-VULNERABLE",
+   "subject": "ssh-rsa (SHA-1 sig)",
+   "detail": "ssh-rsa (SHA-1 sig) is not post-quantum safe",
+   "evidence": [
+    "usr/sbin/dropbear"
+   ],
+   "severity": "info",
+   "verification": "automated",
+   "kind": "CBOM"
+  }
+ ]
+}
