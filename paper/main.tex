@@ -127,7 +127,7 @@ The standard tier is detected completely; misses come from the \emph{hard tier} 
 \textbf{RQ4: Cost.} A full check (unpack, evidence, SBOM+CBOM+AI-BOM, NVD lookup from an offline cache) takes a median of \secMedian\,s and at most \secMax\,s per image on one ARM core of a small VM; the whole 225~MB corpus takes 13\,s. The CBOM trend in Fig.~\ref{fig:crypto} illustrates longitudinal use in a CI pipeline: the same rules show crypto agility improving release over release.
 
 \section{Discussion and Limitations}
-\textbf{What stays manual or unverifiable.} Deprecated-primitive findings need review (MD5 for an overlay checksum is not MD5 for signatures); kernel CVE matches over-count because distributions backport fixes, so we mark them for review until a VEX statement exists. Provenance claims without hashes or signatures cannot be bound to an image. Encrypted or obfuscated artefacts and opkg images without digests are reported as unverifiable rather than passed; statically linked binaries without symbols fall back to constant tables and version strings. The benchmark's AI stack shows that the AI-BOM checks work on real model and runtime files, but not yet how often AI artefacts occur in shipped IoT firmware.
+\textbf{What stays manual or unverifiable.} Deprecated-primitive findings need review (MD5 for an overlay checksum is not MD5 for signatures); kernel CVE matches over-count because distributions backport fixes, so we mark them for review until a VEX statement exists. Provenance claims without hashes or signatures cannot be bound to an image. Encrypted or obfuscated artefacts and opkg images without digests are reported as unverifiable rather than passed; statically linked binaries without symbols fall back to constant tables and version strings.
 \textbf{Threats to validity.} The benchmark injector and the verifier share a taxonomy and the gold BOMs come from our extraction, so the standard tier measures rule conformance; the hard tier, the recipe-based real-data study and the labelled CBOM images counter this. The baselines are re-implementations, not the third-party tools themselves. CBOM labels come from a single annotator; we publish them for re-labelling. The corpus is one (open) vendor; OpenWrt is, however, the base of many commercial router firmwares, and the checks are format-driven (opkg, apk, dpkg; CycloneDX, SPDX) rather than OpenWrt-specific.
 \textbf{Impact.} Manufacturers can gate releases on \tool{} (a per-device SBOM instead of a per-target one fixes most findings here); auditors and labs get evidence-linked findings; regulators and buyers get a reproducible way to test SBOM claims required by the CRA and requested in U.S.\ federal procurement (EO~14028). New devices need only an image; new formats or rules are JSON entries or one parser function.
 
@@ -156,7 +156,7 @@ Declared BOMs for IoT firmware should be verified, not trusted. On official Open
 \appendix
 \section{Reproducing the Results}
 All commands run from the repository root; the full list is in \texttt{REPRODUCE.md}, and \texttt{examples/} holds a complete report (JSON, SARIF, Markdown) for the GL.iNet GL-MT6000 image.
-{\scriptsize
+{\tiny
 \begin{verbatim}
 pip install -r requirements.txt
 python3 scripts/fetch_openwrt.py data/openwrt
