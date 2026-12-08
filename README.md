@@ -229,8 +229,14 @@ share; BOMwitness, written for the same event, reaches it independently. What `b
 5. **apk-based OpenWrt 25.12** and the full SBOM-quality layer (schema, NTIA elements, SPDX licences, identifiers,
    dependency graph).
 
-External tools: BomTrace, Syft and cve-bin-tool were **not run** here (see Limitations). The paper quotes the
-results BOMwitness published for them on its own benchmark, clearly marked, next to our measured rows.
+External tools: **Syft 1.57.2 was run** on every held-out case (936 BOM and firmware errors, 12 images),
+built from its tagged source and run offline in a no-network sandbox (`bench/syftbench.py`, `bench/syftreport.py`,
+`results/syft_heldout.json`). The adapter that turns Syft's inventory into missing, phantom and version findings is ours,
+and a finding Syft already reports on the clean image does not count as a detection. Detected: honest database
+216/216, colluding 1/216, stripped 73/216, unaware 0/288; on clean images it reports
+43-73 components per image that the SBOM lacks (kernel modules Syft names by module, the SBOM by package).
+Like our DB-diff row, it trusts the device database. BomTrace and cve-bin-tool were **not run**; the paper quotes the
+results BOMwitness published for them on its own benchmark, clearly marked.
 
 ## Evaluation and reproducibility
 
@@ -241,6 +247,7 @@ Every number in the paper comes from the scripts below. The step-by-step command
 | Real vendor SBOMs | 24 official OpenWrt images (23.05.5, 24.10.8, 25.12.6; 5 targets) and the SBOMs OpenWrt publishes; ground truth from OpenWrt's build recipes | `scripts/run_corpus.py`, `scripts/analyze_real.py` |
 | Adversarial benchmark | held-out: 12 official images on 3 targets never used in development (ipq40xx, mvebu, rockchip; 23.05.5 and 24.10.8). Tuning: 6 ath79/ramips images. BOM errors are scored under honest, colluding and stripped databases; firmware errors are unaware (implant, 1-byte patch, cross-release swap, deleted package). Rules frozen at a commit before the held-out run | `bench/advbench.py`, `bench/advreport.py` |
 | Taxonomy benchmark | 72 variants, 2,058 faults of 28 classes, plus 545 hard-tier evasions | `bench/faultbench.py`, `bench/metrics.py` |
+| Syft baseline | the same held-out cases, Syft 1.57.2 built from source (tag v1.57.2), offline sandbox | `bench/syftbench.py`, `bench/syftreport.py`, `scripts/syft_macros.py`, `results/syft_heldout.json` |
 | Clean controls | all 36 official images above, untouched, with the exact SBOM: false alarms per declared component | `bench/cleanctl.py` |
 | CBOM evidence | manual (algorithm, file) labels on 6 images from 6 targets and 3 releases: 1 tuning, 3 post hoc (misses analysed), 2 labelled after the rules were frozen | `data/labels/`, `scripts/cbom_label_v2.py`, `docs/cbom-misses.md` |
 | Real edge-AI firmware | Home Assistant Voice PE and ESP32-S3-BOX-3 (ESPHome), Raspberry Pi AI Camera and AI Kit model packages | `scripts/edgeai_study.py`, `results/edgeai.json` |
@@ -255,10 +262,10 @@ https://lists.openwrt.org/pipermail/openwrt-devel/2026-December/045320.html
 
 ## Limitations
 
-- **Third-party tools were not run.** BomTrace, Syft, Trivy, cdxgen, cve-bin-tool and EMBA were not executed: the
-  machine this work was built on blocks running third-party prebuilt code, and we did not route around that block.
-  The DB-diff baseline is our own re-implementation of what a package-database reader sees. The paper's external
-  baseline table quotes published numbers (from BOMwitness's README, on its own benchmark), marked "not run by us".
+- **Only one third-party tool was run.** Syft 1.57.2 was built from source and run in a no-network sandbox, since
+  the machine this work was built on does not execute third-party prebuilt code. BomTrace, Trivy, cdxgen,
+  cve-bin-tool and EMBA were not executed. The paper's external baseline table quotes BOMwitness's published numbers
+  for BomTrace and cve-bin-tool (on its own benchmark), marked "not run by us".
 - **Reference coverage.** The signed reference covers opkg releases (23.05, 24.10) down to the file level. apk
   releases (25.12) are covered at the index level, and their per-file digests come from the device database.
 - **Feed drift.** Feed packages are rebuilt during a release's life. Without a sibling image, a differing feed file

@@ -1,0 +1,188 @@
+{
+ "images": 12,
+ "rows": 936,
+ "clean_findings_per_image": [
+  60,
+  60,
+  73,
+  54,
+  48,
+  47,
+  56,
+  56,
+  73,
+  53,
+  44,
+  43
+ ],
+ "syft_components": [
+  203,
+  206,
+  221,
+  187,
+  172,
+  165,
+  203,
+  206,
+  225,
+  190,
+  171,
+  163
+ ],
+ "syft_types": {
+  "linux-kernel-module": 59,
+  "deb": 288,
+  "binary": 1
+ },
+ "syft_seconds": [
+  2.08,
+  1.94,
+  1.9,
+  1.95,
+  1.88,
+  1.88,
+  2.04,
+  1.93,
+  1.87,
+  1.95,
+  2.15,
+  1.93
+ ],
+ "by_state": {
+  "honest": {
+   "n": 216,
+   "syft-diff": {
+    "detected": 216,
+    "fp": 0
+   },
+   "syft-diff strict": {
+    "detected": 216,
+    "fp": 0
+   },
+   "pkgdb-diff": {
+    "detected": 216,
+    "fp": 0
+   },
+   "db": {
+    "detected": 216,
+    "fp": 0
+   },
+   "ref": {
+    "detected": 214,
+    "fp": 0
+   },
+   "ref+sibling": {
+    "detected": 216,
+    "fp": 0
+   }
+  },
+  "colluding": {
+   "n": 216,
+   "syft-diff": {
+    "detected": 10,
+    "fp": 0
+   },
+   "syft-diff strict": {
+    "detected": 1,
+    "fp": 0
+   },
+   "pkgdb-diff": {
+    "detected": 5,
+    "fp": 0
+   },
+   "db": {
+    "detected": 5,
+    "fp": 86
+   },
+   "ref": {
+    "detected": 214,
+    "fp": 0
+   },
+   "ref+sibling": {
+    "detected": 216,
+    "fp": 0
+   }
+  },
+  "stripped": {
+   "n": 216,
+   "syft-diff": {
+    "detected": 82,
+    "fp": 29324
+   },
+   "syft-diff strict": {
+    "detected": 73,
+    "fp": 29324
+   },
+   "pkgdb-diff": {
+    "detected": 72,
+    "fp": 29539
+   },
+   "db": {
+    "detected": 0,
+    "fp": 22853
+   },
+   "ref": {
+    "detected": 214,
+    "fp": 0
+   },
+   "ref+sibling": {
+    "detected": 216,
+    "fp": 0
+   }
+  },
+  "unaware": {
+   "n": 288,
+   "syft-diff": {
+    "detected": 1,
+    "fp": 1
+   },
+   "syft-diff strict": {
+    "detected": 0,
+    "fp": 1
+   },
+   "pkgdb-diff": {
+    "detected": 0,
+    "fp": 0
+   },
+   "db": {
+    "detected": 70,
+    "fp": 0
+   },
+   "ref": {
+    "detected": 272,
+    "fp": 0
+   },
+   "ref+sibling": {
+    "detected": 284,
+    "fp": 0
+   }
+  },
+  "all": {
+   "n": 936,
+   "syft-diff": {
+    "detected": 309,
+    "fp": 29325
+   },
+   "syft-diff strict": {
+    "detected": 290,
+    "fp": 29325
+   },
+   "pkgdb-diff": {
+    "detected": 293,
+    "fp": 29539
+   },
+   "db": {
+    "detected": 291,
+    "fp": 22939
+   },
+   "ref": {
+    "detected": 914,
+    "fp": 0
+   },
+   "ref+sibling": {
+    "detected": 932,
+    "fp": 0
+   }
+  }
+ }
+}

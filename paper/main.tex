@@ -7,6 +7,7 @@
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
 \input{numbers.tex}
+\input{syft_numbers.tex}
 \newcommand{\tool}{\textsc{bomcheck-iot}}
 
 \begin{document}
@@ -159,7 +160,7 @@ We reported these points with reproduction steps to the OpenWrt developers' list
 
 \emph{Clean controls.} We ran reference mode on all \clImgs{} untouched official images, the 24 development and the 12 held-out ones, with the exact SBOM. Any missing, phantom, version, integrity, unowned-file or database-conflict finding is a false alarm. Without a sibling (\clRefImgs{} opkg images, \clRefComps{} components) there were \clRefFA{} false alarms (\clRefRate\% of components), all \emph{needs review} and \clRefAuto{} automated: same-version feed rebuilds of \texttt{wpad}, \texttt{e2fsprogs} and \texttt{px5g}. With a sibling (\clSibImgs{} images, \clSibComps{} components) the count was \clSibFA{} (\clSibRate\%); \clSibClean{} of \clSibImgs{} images had none. \clSibVerPct\% of components were verified byte-for-byte at a confirmed version; the rest were meta packages with no files (\clSibMeta), drift (\clSibDrift) or bytes matching a signed build at an unconfirmed version (\clSibUnconf). On the \clApkImgs{} apk-based 25.12 images, database mode with per-file apk digests raised \clApkFA{} false alarms on \clApkComps{} components.
 
-\emph{External baselines.} We did not run BomTrace, Syft or cve-bin-tool: the machine this work was built on blocks executing third-party prebuilt code, and we did not route around that block. Table~\ref{tab:ext} instead quotes the numbers BOMwitness published for these tools on its own held-out benchmark with the same four database states~\cite{bomwitness}, next to our measured rows. Database-reading tools fail exactly where our DB-diff row does: they find all errors with an honest database and none when it colludes. Without a database, the Syft-based diff reports every declared component as absent (158 to 251 findings per clean image in~\cite{bomwitness}).
+\emph{External baselines.} We ran Syft~1.57.2 on every held-out case (\syftN{} errors, \syftImgs{} images). We built it from its tagged source and ran it offline in a no-network sandbox, since this machine does not execute third-party prebuilt binaries. The adapter that turns its inventory into missing, phantom and version findings is ours, and a finding Syft already reports on the clean image does not count as a detection. Syft reads the same package database as our DB-diff row and fails where it does: recall \syftHonestR{} with an honest database, \syftColludingR{} when it colludes (\syftColludingHits{} hit: an omitted \texttt{busybox}, which Syft also identifies from the binary), \syftStrippedR{} when it is stripped (median \syftStrippedFPmed{} false findings per stripped case), \syftUnawareR{} on unaware errors. On clean images it reports \syftCleanMin--\syftCleanMax{} components per image that the BOM lacks, all kernel modules that Syft names by module and the BOM by package; a scan took at most \syftSecMax\,s. This matches the Syft-diff row BOMwitness published~\cite{bomwitness}. We did not run BomTrace or cve-bin-tool; Table~\ref{tab:ext} quotes BOMwitness's numbers for them on its own held-out benchmark.
 
 \begin{table}[t]
 \caption{Held-out adversarial benchmark (ours, run): recall (precision) per database state. \advN{} injected errors on \advImages{} official images of three targets never used in development; rules frozen before the run.}
@@ -169,22 +170,22 @@ We reported these points with reproduction steps to the OpenWrt developers' list
 \end{table}
 
 \begin{table}[t]
-\caption{Recall of external baselines as \emph{published} in~\cite{bomwitness} on its 10-image held-out set (480 BOM errors per state, 420 unaware; not run by us), beside our measured rows (936 errors, 12 images). Clean: false alarms per declared component on untouched images.}
+\caption{Recall of external baselines as \emph{published} in~\cite{bomwitness} on its 10-image held-out set (480 BOM errors per state, 420 unaware; not run by us), beside our measured rows (936 errors, 12 images), including Syft~1.57.2 run by us. Clean FA: false alarms on untouched images, per image for Syft-diff, per declared component for ref+sib.}
 \label{tab:ext}
 \footnotesize
 \setlength{\tabcolsep}{2pt}
-\begin{tabular}{@{}lccccc@{}}
+\begin{tabular}{@{}lcccccc@{}}
 \toprule
-& \multicolumn{3}{c}{published, not run by us} & \multicolumn{2}{c}{ours, run} \\
-\cmidrule(lr){2-4}\cmidrule(l){5-6}
-DB state & BomTrace & Syft-diff & cve-bin-tool & DB diff & ref+sib \\
+& \multicolumn{3}{c}{published, not run by us} & \multicolumn{3}{c}{run by us} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+DB state & BomTrace & Syft-diff & cve-bin-tool & Syft-diff & DB diff & ref+sib \\
 \midrule
-honest & 1.00 & 1.00 & 0.03 & \advHonestDiffR & \advHonestSibR \\
-colluding & 0.00 & 0.00 & 0.03 & \advColludingDiffR & \advColludingSibR \\
-stripped & no result & 0.25 & 0.03 & \advStrippedDiffR & \advStrippedSibR \\
-unaware & 0.00 & 0.00 & 0.06 & \advUnawareDiffR & \advUnawareSibR \\
+honest & 1.00 & 1.00 & 0.03 & \syftHonestR & \advHonestDiffR & \advHonestSibR \\
+colluding & 0.00 & 0.00 & 0.03 & \syftColludingR & \advColludingDiffR & \advColludingSibR \\
+stripped & no result & 0.25 & 0.03 & \syftStrippedR & \advStrippedDiffR & \advStrippedSibR \\
+unaware & 0.00 & 0.00 & 0.06 & \syftUnawareR & \advUnawareDiffR & \advUnawareSibR \\
 \midrule
-clean FA & -- & 44--251/img & -- & -- & \clSibRate\% \\
+clean FA & -- & 44--251 & -- & \syftCleanMin--\syftCleanMax & -- & \clSibRate\% \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -200,7 +201,7 @@ We labelled every (algorithm, file) pair that either method reported, for the ei
 
 \section{Discussion and Limitations}
 \begin{itemize}
-\item Third-party tools were not run (RQ3); Table~\ref{tab:ext} quotes published numbers on a different benchmark, so its columns are comparable in pattern, not cell by cell.
+\item Syft is the only third-party tool we ran, built from source (RQ3); BomTrace and cve-bin-tool are quoted from published numbers on a different benchmark, so those columns are comparable in pattern, not cell by cell.
 \item Reference mode covers OpenWrt opkg releases at file level and apk releases at index level. Another vendor needs a reference that yields authenticated \texttt{\{path: sha256\}} per package; Debian-family images can use signed \texttt{Release} files and \texttt{md5sums}. OpenWrt is the base of many commercial router firmwares, and the CBOM and AI-BOM checks are format-driven, not OpenWrt-specific.
 \item Without a sibling, feed rebuilds limit what can be concluded about feed packages; we report that limit instead of guessing.
 \item One annotator labelled the crypto pairs; with \cbFreshN{} fresh positives the recall interval is wide. Eight pairs are name-only and are reported as unverifiable from the bytes.
@@ -235,7 +236,7 @@ A BOM checked against the device's own database is checked against a witness tha
 \appendix
 \section{Objections Answered}
 \small
-\noindent\textbf{``Your only baseline is your own mode.''} The DB-diff row is a separate, database-reading baseline, and Table~\ref{tab:ext} adds the published results for BomTrace, a Syft-based diff and cve-bin-tool. We did not execute third-party code (RQ3), and say so.
+\noindent\textbf{``Your only baseline is your own mode.''} The DB-diff row is a separate, database-reading baseline. We also ran Syft~1.57.2, built from source, on all \syftN{} held-out errors: it scores \syftColludingR{} with a colluding database (Table~\ref{tab:ext}). BomTrace and cve-bin-tool are quoted from published results, and we say so.
 
 \noindent\textbf{``No false alarm on injected cases says nothing about clean images.''} RQ3 measures it on \clImgs{} untouched official images: \clSibRate\% of \clSibComps{} components with a sibling, \clRefRate\% without one, and every one is a \emph{needs review} same-version rebuild, none automated. Per-image counts are in \texttt{results/cleanctl.json}.
 

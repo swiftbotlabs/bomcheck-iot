@@ -96,3 +96,18 @@ data/edgeai/SOURCES2.md):
 
     python3 -I scripts/edgeai_fetch/fetch_esphome.py ...   # see the script header for arguments
     python3 -I scripts/edgeai_scale.py --data data/edgeai2 --data1 data/edgeai --out results/edgeai2.json
+
+## Syft baseline (2026-12-08)
+Syft 1.57.2 is built from its tagged source (no prebuilt binary) and run offline with no network. Any sandbox with no
+network and no access to your home directory will do; we used a bubblewrap allowlist sandbox. Every held-out case of the
+adversarial benchmark is rebuilt from `results/raw/adv_heldout_rows.jsonl` (same image, case, type, state, expected).
+
+    git clone --depth 1 --branch v1.57.2 https://github.com/anchore/syft && cd syft
+    CGO_ENABLED=0 GOTOOLCHAIN=local go build -mod=readonly -o ../syft-bin ./cmd/syft && cd ..
+    python3 bench/syftbench.py data/openwrt-heldout/corpus.json results/raw/adv_heldout_rows.jsonl \
+        results/syft_heldout work/syftbench ./syft-bin <sandbox-wrapper> 6 --ref-cache ref-cache
+    python3 bench/syftreport.py results/syft_heldout results/raw/adv_heldout_rows.jsonl --json results/syft_heldout.json
+    python3 scripts/syft_macros.py results/syft_heldout.json results/syft_heldout paper/syft_numbers.tex
+
+`<sandbox-wrapper> <workdir> <tool> args...` must run the tool inside the sandbox. A case counts as detected by
+`syft-diff strict` only through a finding that Syft does not already report on the clean image.
