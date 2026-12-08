@@ -46,6 +46,9 @@ The declared BOMs below pass schema and minimum-element checks. Checked against 
 The OpenWrt findings were reported to the developers' list on 2026-12-07:
 https://lists.openwrt.org/pipermail/openwrt-devel/2026-December/045320.html
 
+The Voice PE findings were reported to the vendor through its support channel on 2026-12-07; the vendor
+acknowledged them on 2026-12-08 and pointed to the firmware build repository, where the models are set.
+
 ## Try it in one command
 
 ```sh

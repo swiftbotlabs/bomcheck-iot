@@ -34,7 +34,7 @@ SBOMs promise that a buyer, auditor or regulator can see what a device contains.
 \item \emph{Undeclared crypto.} OpenWrt's SSH server (dropbear) statically bundles libtomcrypt and libtommath. No published SBOM lists them, on all \nImages{} images we checked (RQ1). A CVE in libtomcrypt would not reach these devices through their SBOMs.
 \item \emph{Wrong versions.} \nVersionMismatch{} backported Wi-Fi modules (mac80211, ath9k, mt76) are declared at the host kernel's version, so CVE matching scopes the wrong code (RQ1).
 \end{itemize}
-We reported the OpenWrt findings to the developers' list (archive message 045320).
+We reported the OpenWrt findings to the developers' list (archive message 045320), and the Voice PE findings to the vendor through its support channel on 7~December; the vendor acknowledged them on 8~December and pointed to the firmware build repository, where the models are set.
 
 \textbf{Contributions.}
 \begin{enumerate}
@@ -148,7 +148,7 @@ We reported these points with reproduction steps to the OpenWrt developers' list
 \begin{itemize}
 \item Filename matching finds \aiFn{} of \aiInst{} instances, and \aiEspFn{} of the \aiEspInst{} in the flat MCU images, where models are linked into the program. It also misses a voice-activity model that moved to a ggml \texttt{.bin} in 8 of 8 releases. Whole-file hashing finds \aiHash. \tool{} finds \aiContent, and \aiCarvedPub{} of them are byte-identical to a published model file, which pins their provenance.
 \item \emph{Undeclared models.} No ESPHome manifest or image declares a model, a model version or a licence. In Voice PE 26.9.0, the \aiPeModels{} carved models (wake words, stop word, voice-activity detector) are byte-identical to the published files.
-\item \emph{Undeclared model changes.} The ``Okay Nabu'' model's bytes changed \aiSwaps{} times under the same name; \aiSwapsUndecl{} changes had no release-note mention (e.g.\ Voice PE 25.1.0, whose only note is a crash fix). The current BOX-3 and Voice PE images ship different ``Okay Nabu'' models. A name-only AI-BOM cannot show either.
+\item \emph{Undeclared model changes.} The ``Okay Nabu'' model's bytes changed \aiSwaps{} times under the same name; \aiSwapsUndecl{} changes had no release-note mention (e.g.\ Voice PE 25.1.0, whose only note is a crash fix). The current BOX-3 and Voice PE images ship different ``Okay Nabu'' models. A name-only AI-BOM cannot show either. We reported these points to the vendor through its support channel on 7~December 2026; the vendor acknowledged them on 8~December and pointed to the firmware build repository.
 \item \emph{Licences} (\aiLicFind{} findings, needs review). A PyPI wheel declared Apache-2.0 ships four wake-word models whose names match openWakeWord's pre-trained set, licensed CC BY-NC-SA~4.0 upstream. Twelve Hailo YOLO models are declared MIT, while upstream YOLOv5/v8/v11 is AGPL-3.0; one is byte-identical to the vendor's model-zoo file. Coral's archive ships 26 models with no licence file.
 \end{itemize}
 
