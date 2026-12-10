@@ -273,7 +273,7 @@ if CL:
     for t, k in (("ref", "Ref"), ("ref+sibling", "Sib")):
         x = S[t]
         M[f"cl{k}Imgs"], M[f"cl{k}Comps"], M[f"cl{k}FA"], M[f"cl{k}Auto"] = x["images"], x["components"], x["false_alarms"], x["automated"]
-        M[f"cl{k}Rate"] = f"{100 * x['rate']:.2f}"
+        M[f"cl{k}Rate"] = f"{100 * x['false_alarms'] / x['components']:.2f}"
         M[f"cl{k}AutoRate"] = f"{100 * x['automated_rate']:.2f}"
         M[f"cl{k}Clean"] = sum(1 for n in x["per_image"] if n == 0)
         M[f"cl{k}Max"] = max(x["per_image"]) if x["per_image"] else 0

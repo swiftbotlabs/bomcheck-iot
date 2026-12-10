@@ -22,7 +22,8 @@ python3 -c "import json; c=json.load(open('data/openwrt/corpus.json')); json.dum
 
 # 2. RQ1 (paper): adversarial benchmark, database-independent reference
 #    The verdict rules were frozen at commit 083548f ("Freeze verdict rules before held-out scoring") before the
-#    held-out run; `git diff 083548f -- bomcheck/` shows any later change to them.
+#    held-out run (tag heldout-rules-freeze); `git diff heldout-rules-freeze -- bomcheck/` shows any later change
+#    to them (only CBOM/AI-BOM modules; see docs/FREEZE.md). Check results and logs: sha256sum -c results/SHA256SUMS
 python3 bench/advbench.py data/tuning_corpus.json results/adv_tuning work/adv_tuning 6 --ref-cache ref-cache
 python3 bench/advbench.py data/openwrt-heldout/corpus.json results/adv_heldout work/adv_heldout 6 --ref-cache ref-cache
 python3 bench/advreport.py results/adv_tuning  --json results/adv_tuning.json
@@ -84,6 +85,7 @@ Clean controls (false alarms on untouched official images, correct SBOM):
 
     python3 bench/cleanctl.py results/cleanctl.json data/openwrt-heldout/corpus.json data/openwrt/corpus.json \
         --work work/cleanctl --ref-cache ref-cache
+    python3 scripts/clean_alarms.py results/cleanctl.json docs/clean-alarms.md   # the 28 false alarms by cause
 
 CBOM rule version 2 (miss analysis in docs/cbom-misses.md; freeze record in docs/cbom-freeze.txt; the two `*_fresh`
 label files were made after that freeze):

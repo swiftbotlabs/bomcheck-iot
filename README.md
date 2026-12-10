@@ -45,6 +45,8 @@ The declared BOMs below pass schema and minimum-element checks. Checked against 
 
 The OpenWrt findings were reported to the developers' list on 2026-12-07:
 https://lists.openwrt.org/pipermail/openwrt-devel/2026-December/045320.html
+A list member replied on 2026-12-09 that the kernel patches could be a blind spot in the SBOM and that the backported
+wireless subsystem is a concern: https://lists.openwrt.org/pipermail/openwrt-devel/2026-December/045331.html
 
 The Voice PE findings were reported to the vendor through its support channel on 2026-12-07; the vendor
 acknowledged them on 2026-12-08 and pointed to the firmware build repository, where the models are set.
@@ -96,7 +98,7 @@ False alarms on the untouched images (all / automated): trusting the device DB 0
 
 | mode | images | declared components | false alarms | rate | automated | verified byte-for-byte |
 |---|---|---|---|---|---|---|
-| `--reference` | 28 | 4090 | 28 | 0.69% | 0 | 85.2% |
+| `--reference` | 28 | 4090 | 28 | 0.68% | 0 | 85.2% |
 | `--reference --sibling` | 24 | 3441 | 1 | 0.03% | 0 | 93.6% |
 | database mode, apk 25.12 (per-file apk digests) | 8 | 1307 | 0 | 0.00% | -- | -- |
 
@@ -248,10 +250,14 @@ Every number in the paper comes from the scripts below. The step-by-step command
 | Adversarial benchmark | held-out: 12 official images on 3 targets never used in development (ipq40xx, mvebu, rockchip; 23.05.5 and 24.10.8). Tuning: 6 ath79/ramips images. BOM errors are scored under honest, colluding and stripped databases; firmware errors are unaware (implant, 1-byte patch, cross-release swap, deleted package). Rules frozen at a commit before the held-out run | `bench/advbench.py`, `bench/advreport.py` |
 | Taxonomy benchmark | 72 variants, 2,058 faults of 28 classes, plus 545 hard-tier evasions | `bench/faultbench.py`, `bench/metrics.py` |
 | Syft baseline | the same held-out cases, Syft 1.57.2 built from source (tag v1.57.2), offline sandbox | `bench/syftbench.py`, `bench/syftreport.py`, `scripts/syft_macros.py`, `results/syft_heldout.json` |
-| Clean controls | all 36 official images above, untouched, with the exact SBOM: false alarms per declared component | `bench/cleanctl.py` |
+| Clean controls | all 36 official images above, untouched, with the exact SBOM: false alarms per declared component; every one of the 28 broken down by cause in [docs/clean-alarms.md](docs/clean-alarms.md) | `bench/cleanctl.py`, `scripts/clean_alarms.py` |
 | CBOM evidence | manual (algorithm, file) labels on 6 images from 6 targets and 3 releases: 1 tuning, 3 post hoc (misses analysed), 2 labelled after the rules were frozen | `data/labels/`, `scripts/cbom_label_v2.py`, `docs/cbom-misses.md` |
 | Real edge-AI firmware | Home Assistant Voice PE and ESP32-S3-BOX-3 (ESPHome), Raspberry Pi AI Camera and AI Kit model packages | `scripts/edgeai_study.py`, `results/edgeai.json` |
 | AI-BOM at scale | 108 artefacts: 71 ESPHome OTA images of 5 voice devices, Raspberry Pi IMX500/Hailo packages, Google Coral models, 31 PyPI voice-library releases; filename and hash baselines | `scripts/edgeai_scale.py`, `scripts/edgeai_fetch/`, `results/edgeai2.json`, `data/edgeai/SOURCES2.md` |
+
+Audit trail: the verdict rules are tagged `heldout-rules-freeze` (before the held-out run) and the CBOM rules `cbom-v2-freeze`;
+[docs/FREEZE.md](docs/FREEZE.md) shows how to check that nothing on the SBOM verdict path changed since. The console logs of the
+held-out, clean-control and Syft runs are in `results/logs/`, and `sha256sum -c results/SHA256SUMS` checks every result file and log.
 
 Tests: `python3 -m pytest tests`. They include positive and negative controls for signature checks, carving and
 tampering.

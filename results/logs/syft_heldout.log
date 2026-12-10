@@ -1,0 +1,116 @@
+23.05.5_ipq40xx-generic_glinet_gl-b1300 cases rebuilt from the recorded rows: 12
+23.05.5_ipq40xx-generic_glinet_gl-b1300 42 cases
+23.05.5_ipq40xx-generic_avm_fritzbox-4040 cases rebuilt from the recorded rows: 12
+23.05.5_ipq40xx-generic_avm_fritzbox-4040 42 cases
+23.05.5_mvebu-cortexa9_linksys_wrt3200acm cases rebuilt from the recorded rows: 12
+23.05.5_mvebu-cortexa9_linksys_wrt3200acm 42 cases
+23.05.5_mvebu-cortexa9_linksys_wrt1900acs cases rebuilt from the recorded rows: 12
+23.05.5_mvebu-cortexa9_linksys_wrt1900acs 42 cases
+23.05.5_rockchip-armv8_friendlyarm_nanopi-r4s cases rebuilt from the recorded rows: 11
+23.05.5_rockchip-armv8_friendlyarm_nanopi-r4s 42 cases
+23.05.5_rockchip-armv8_radxa_rock-pi-4a cases rebuilt from the recorded rows: 12
+23.05.5_rockchip-armv8_radxa_rock-pi-4a 42 cases
+24.10.8_ipq40xx-generic_glinet_gl-b1300 cases rebuilt from the recorded rows: 11
+24.10.8_ipq40xx-generic_glinet_gl-b1300 42 cases
+cannot rebuild U1 24.10.8_ipq40xx-generic_avm_fritzbox-4040/21: []
+23.05.5_ipq40xx-generic_glinet_gl-b1300 cases rebuilt from the recorded rows: 12
+23.05.5_ipq40xx-generic_glinet_gl-b1300 42 cases
+23.05.5_ipq40xx-generic_avm_fritzbox-4040 cases rebuilt from the recorded rows: 12
+23.05.5_ipq40xx-generic_avm_fritzbox-4040 42 cases
+23.05.5_mvebu-cortexa9_linksys_wrt3200acm cases rebuilt from the recorded rows: 12
+23.05.5_mvebu-cortexa9_linksys_wrt3200acm 42 cases
+23.05.5_mvebu-cortexa9_linksys_wrt1900acs cases rebuilt from the recorded rows: 12
+23.05.5_mvebu-cortexa9_linksys_wrt1900acs 42 cases
+23.05.5_rockchip-armv8_friendlyarm_nanopi-r4s cases rebuilt from the recorded rows: 11
+23.05.5_rockchip-armv8_friendlyarm_nanopi-r4s 42 cases
+23.05.5_rockchip-armv8_radxa_rock-pi-4a cases rebuilt from the recorded rows: 12
+23.05.5_rockchip-armv8_radxa_rock-pi-4a 42 cases
+24.10.8_ipq40xx-generic_glinet_gl-b1300 cases rebuilt from the recorded rows: 11
+24.10.8_ipq40xx-generic_glinet_gl-b1300 42 cases
+U1 24.10.8_ipq40xx-generic_avm_fritzbox-4040/21: feed file now usr/lib/libevent_extra-2.1.so.7.0.2; implanted under the recorded path usr/lib/libevent_extra-2.1.so.7.0.1
+24.10.8_ipq40xx-generic_avm_fritzbox-4040 cases rebuilt from the recorded rows: 13
+24.10.8_ipq40xx-generic_avm_fritzbox-4040 42 cases
+24.10.8_mvebu-cortexa9_linksys_wrt3200acm cases rebuilt from the recorded rows: 12
+24.10.8_mvebu-cortexa9_linksys_wrt3200acm 42 cases
+24.10.8_mvebu-cortexa9_linksys_wrt1900acs cases rebuilt from the recorded rows: 12
+24.10.8_mvebu-cortexa9_linksys_wrt1900acs 42 cases
+24.10.8_rockchip-armv8_friendlyarm_nanopi-r4s cases rebuilt from the recorded rows: 12
+24.10.8_rockchip-armv8_friendlyarm_nanopi-r4s 42 cases
+Traceback (most recent call last):
+  File "bench/syftbench.py", line 237, in <module>
+    main(a[0], a[1], a[2], a[3], a[4], a[5], int(a[6]) if len(a) > 6 else 6, opts.get("--ref-cache"),
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         int(opts["--limit-images"]) if "--limit-images" in opts else None)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "bench/syftbench.py", line 190, in main
+    built = A.build_cases(it, root, ev, ref, other_root, rng, k)
+  File "bench/advbench.py", line 187, in build_cases
+    pf = ref.package_files(n)
+  File "bomcheck/reference.py", line 295, in package_files
+    blob = self._get(rec["_url"])
+  File "bomcheck/reference.py", line 197, in _get
+    raise RefError(f"fetch failed {url}: {err}")
+bomcheck.reference.RefError: fetch failed https://downloads.openwrt.org/releases/24.10.8/packages/aarch64_generic/base/mlxsw_spectrum2-firmware_20241110-r2_aarch64_generic.ipk: IncompleteRead(8273383 bytes read, 13207025 more expected)
+23.05.5_ipq40xx-generic_glinet_gl-b1300 cases rebuilt from the recorded rows: 12
+23.05.5_ipq40xx-generic_glinet_gl-b1300 42 cases
+23.05.5_ipq40xx-generic_avm_fritzbox-4040 cases rebuilt from the recorded rows: 12
+23.05.5_ipq40xx-generic_avm_fritzbox-4040 42 cases
+23.05.5_mvebu-cortexa9_linksys_wrt3200acm cases rebuilt from the recorded rows: 12
+23.05.5_mvebu-cortexa9_linksys_wrt3200acm 42 cases
+23.05.5_mvebu-cortexa9_linksys_wrt1900acs cases rebuilt from the recorded rows: 12
+23.05.5_mvebu-cortexa9_linksys_wrt1900acs 42 cases
+23.05.5_rockchip-armv8_friendlyarm_nanopi-r4s cases rebuilt from the recorded rows: 11
+23.05.5_rockchip-armv8_friendlyarm_nanopi-r4s 42 cases
+23.05.5_rockchip-armv8_radxa_rock-pi-4a cases rebuilt from the recorded rows: 12
+23.05.5_rockchip-armv8_radxa_rock-pi-4a 42 cases
+24.10.8_ipq40xx-generic_glinet_gl-b1300 cases rebuilt from the recorded rows: 11
+24.10.8_ipq40xx-generic_glinet_gl-b1300 42 cases
+U1 24.10.8_ipq40xx-generic_avm_fritzbox-4040/21: feed file now usr/lib/libevent_extra-2.1.so.7.0.2; implanted under the recorded path usr/lib/libevent_extra-2.1.so.7.0.1
+24.10.8_ipq40xx-generic_avm_fritzbox-4040 cases rebuilt from the recorded rows: 13
+24.10.8_ipq40xx-generic_avm_fritzbox-4040 42 cases
+24.10.8_mvebu-cortexa9_linksys_wrt3200acm cases rebuilt from the recorded rows: 12
+24.10.8_mvebu-cortexa9_linksys_wrt3200acm 42 cases
+24.10.8_mvebu-cortexa9_linksys_wrt1900acs cases rebuilt from the recorded rows: 12
+24.10.8_mvebu-cortexa9_linksys_wrt1900acs 42 cases
+24.10.8_rockchip-armv8_friendlyarm_nanopi-r4s cases rebuilt from the recorded rows: 12
+24.10.8_rockchip-armv8_friendlyarm_nanopi-r4s 42 cases
+Traceback (most recent call last):
+  File "bench/syftbench.py", line 237, in <module>
+    main(a[0], a[1], a[2], a[3], a[4], a[5], int(a[6]) if len(a) > 6 else 6, opts.get("--ref-cache"),
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         int(opts["--limit-images"]) if "--limit-images" in opts else None)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "bench/syftbench.py", line 190, in main
+    built = A.build_cases(it, root, ev, ref, other_root, rng, k)
+  File "bench/advbench.py", line 187, in build_cases
+    pf = ref.package_files(n)
+  File "bomcheck/reference.py", line 295, in package_files
+    blob = self._get(rec["_url"])
+  File "bomcheck/reference.py", line 197, in _get
+    raise RefError(f"fetch failed {url}: {err}")
+bomcheck.reference.RefError: fetch failed https://downloads.openwrt.org/releases/24.10.8/packages/aarch64_generic/base/mlxsw_spectrum2-firmware_20241110-r2_aarch64_generic.ipk: IncompleteRead(6127079 bytes read, 15353329 more expected)
+23.05.5_ipq40xx-generic_glinet_gl-b1300 cases rebuilt from the recorded rows: 12
+23.05.5_ipq40xx-generic_glinet_gl-b1300 42 cases
+23.05.5_ipq40xx-generic_avm_fritzbox-4040 cases rebuilt from the recorded rows: 12
+23.05.5_ipq40xx-generic_avm_fritzbox-4040 42 cases
+23.05.5_mvebu-cortexa9_linksys_wrt3200acm cases rebuilt from the recorded rows: 12
+23.05.5_mvebu-cortexa9_linksys_wrt3200acm 42 cases
+23.05.5_mvebu-cortexa9_linksys_wrt1900acs cases rebuilt from the recorded rows: 12
+23.05.5_mvebu-cortexa9_linksys_wrt1900acs 42 cases
+23.05.5_rockchip-armv8_friendlyarm_nanopi-r4s cases rebuilt from the recorded rows: 11
+23.05.5_rockchip-armv8_friendlyarm_nanopi-r4s 42 cases
+23.05.5_rockchip-armv8_radxa_rock-pi-4a cases rebuilt from the recorded rows: 12
+23.05.5_rockchip-armv8_radxa_rock-pi-4a 42 cases
+24.10.8_ipq40xx-generic_glinet_gl-b1300 cases rebuilt from the recorded rows: 11
+24.10.8_ipq40xx-generic_glinet_gl-b1300 42 cases
+U1 24.10.8_ipq40xx-generic_avm_fritzbox-4040/21: feed file now usr/lib/libevent_extra-2.1.so.7.0.2; implanted under the recorded path usr/lib/libevent_extra-2.1.so.7.0.1
+24.10.8_ipq40xx-generic_avm_fritzbox-4040 cases rebuilt from the recorded rows: 13
+24.10.8_ipq40xx-generic_avm_fritzbox-4040 42 cases
+24.10.8_mvebu-cortexa9_linksys_wrt3200acm cases rebuilt from the recorded rows: 12
+24.10.8_mvebu-cortexa9_linksys_wrt3200acm 42 cases
+24.10.8_mvebu-cortexa9_linksys_wrt1900acs cases rebuilt from the recorded rows: 12
+24.10.8_mvebu-cortexa9_linksys_wrt1900acs 42 cases
+24.10.8_rockchip-armv8_friendlyarm_nanopi-r4s cases rebuilt from the recorded rows: 12
+24.10.8_rockchip-armv8_friendlyarm_nanopi-r4s 42 cases
+24.10.8_rockchip-armv8_radxa_rock-pi-4a cases rebuilt from the recorded rows: 12
+24.10.8_rockchip-armv8_radxa_rock-pi-4a 42 cases

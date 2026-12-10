@@ -238,7 +238,7 @@ A BOM checked against the device's own database is checked against a witness tha
 \small
 \noindent\textbf{``Your only baseline is your own mode.''} The DB-diff row is a separate, database-reading baseline. We also ran Syft~1.57.2, built from source, on all \syftN{} held-out errors: it scores \syftColludingR{} with a colluding database (Table~\ref{tab:ext}). BomTrace and cve-bin-tool are quoted from published results, and we say so.
 
-\noindent\textbf{``No false alarm on injected cases says nothing about clean images.''} RQ3 measures it on \clImgs{} untouched official images: \clSibRate\% of \clSibComps{} components with a sibling, \clRefRate\% without one, and every one is a \emph{needs review} same-version rebuild, none automated. Per-image counts are in \texttt{results/cleanctl.json}.
+\noindent\textbf{``No false alarm on injected cases says nothing about clean images.''} RQ3 measures it on \clImgs{} untouched official images: \clSibRate\% of \clSibComps{} components with a sibling, \clRefRate\% without one, and every one is a \emph{needs review} same-version rebuild, none automated. All \clRefFA{} come from four executables of three packages (\texttt{e2fsck} and \texttt{mke2fs} 8 each, \texttt{wpad} 7, \texttt{px5g} 5) whose bytes differ from the feed build of the same version; an official sibling image clears 18 of the 19 that have one, and the 9 on the four images without one stay for review. Breakdown: \texttt{docs/clean-alarms.md}.
 
 \noindent\textbf{``How do you differ from BOMwitness?''} It uses the same signed-reference idea, which we reached independently. Beyond it: the real findings (undeclared wake-word models, undeclared libtomcrypt on \nImages/\nImages{} images, \nVersionMismatch{} wrong versions, reported upstream); CBOM detection scored against manual labels on fresh held-out images (\cbFreshP/\cbFreshR), where BOMwitness reports self-consistency only; AI-BOM checks on models carved from shipping firmware, where BOMwitness checks file presence on synthetic fixtures; apk-based 25.12; naming the lying database record (\texttt{SBOM-DEVICE-\allowbreak DB-CONFLICT}).
 
@@ -262,7 +262,7 @@ A BOM checked against the device's own database is checked against a witness tha
 The fault benchmark (\texttt{bench/faultbench.py}, measured with CBOM rule version~1) covers \benchFaults{} faults of \benchClasses{} classes in \benchCases{} variants plus \benchHard{} harder evasions; its gold BOMs come from our extraction, so it measures rule conformance, not extraction. \tool{} finds all standard faults without a false positive, detects \hardDet{} evasions and flags \hardFlagTotal{} more as unverifiable.
 
 \section{Reproducing the Results}
-From the repository root (the full list is in \texttt{REPRODUCE.md}):
+From the repository root (the full list is in \texttt{REPRODUCE.md}). Tag \texttt{heldout-rules-freeze} (commit \texttt{083548f}) fixes the verdict rules before the held-out run; \texttt{git diff heldout-rules-freeze -- bomcheck/} touches only the CBOM and AI-BOM modules, frozen separately (\texttt{docs/FREEZE.md}). SHA-256 of every result file and run log: \texttt{results/SHA256SUMS}.
 {\tiny
 \begin{verbatim}
 sh pipeline/pipeline_harness/bomcheck-iot/run.sh          # one-command proof

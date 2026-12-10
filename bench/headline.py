@@ -64,7 +64,7 @@ def main():
                   "|---|---|---|---|---|---|---|"]
         for lab, x in (("`--reference`", r), ("`--reference --sibling`", sb)):
             lines.append(f"| {lab} | {x['images']} | {x['components']} | {x['false_alarms']} | "
-                         f"{100 * x['rate']:.2f}% | {x['automated']} | "
+                         f"{100 * x['false_alarms'] / max(1, x['components']):.2f}% | {x['automated']} | "
                          f"{100 * x['status']['verified'] / max(1, x['components']):.1f}% |")
         lines.append(f"| database mode, apk 25.12 (per-file apk digests) | {a['images']} | {a['components']} | "
                      f"{a['false_alarms']} | {100 * a['false_alarms'] / max(1, a['components']):.2f}% | -- | -- |")

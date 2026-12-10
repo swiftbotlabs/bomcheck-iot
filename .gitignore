@@ -15,3 +15,5 @@ data/ai/
 !data/labels/
 .pipeline-work/
 data/edgeai2/
+!results/logs/
+!results/SHA256SUMS

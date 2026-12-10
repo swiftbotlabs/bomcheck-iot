@@ -1,0 +1,81 @@
+23.05.5_ipq40xx-generic_glinet_gl-b1300 reference {'ref': 1, 'ref+sibling': 0}
+23.05.5_ipq40xx-generic_avm_fritzbox-4040 reference {'ref': 1, 'ref+sibling': 0}
+23.05.5_mvebu-cortexa9_linksys_wrt3200acm reference {'ref': 0, 'ref+sibling': 0}
+23.05.5_mvebu-cortexa9_linksys_wrt1900acs reference {'ref': 0, 'ref+sibling': 0}
+23.05.5_rockchip-armv8_friendlyarm_nanopi-r4s reference {'ref': 3, 'ref+sibling': 0}
+23.05.5_rockchip-armv8_radxa_rock-pi-4a reference {'ref': 3, 'ref+sibling': 0}
+24.10.8_ipq40xx-generic_glinet_gl-b1300 reference {'ref': 0, 'ref+sibling': 0}
+24.10.8_ipq40xx-generic_avm_fritzbox-4040 reference {'ref': 0, 'ref+sibling': 0}
+24.10.8_mvebu-cortexa9_linksys_wrt3200acm reference {'ref': 0, 'ref+sibling': 0}
+24.10.8_mvebu-cortexa9_linksys_wrt1900acs reference {'ref': 0, 'ref+sibling': 0}
+24.10.8_rockchip-armv8_friendlyarm_nanopi-r4s reference {'ref': 2, 'ref+sibling': 0}
+24.10.8_rockchip-armv8_radxa_rock-pi-4a reference {'ref': 2, 'ref+sibling': 0}
+23.05.5_ath79-generic_tplink_archer-c7-v2 reference {'ref': 1, 'ref+sibling': 0}
+23.05.5_ath79-generic_glinet_gl-ar300m16 reference {'ref': 1, 'ref+sibling': 0}
+23.05.5_ramips-mt7621_xiaomi_mi-router-4a-gigabit reference {'ref': 1, 'ref+sibling': 1}
+23.05.5_ramips-mt7621_ubnt_edgerouter-x reference {'ref': 0, 'ref+sibling': 0}
+23.05.5_mediatek-filogic_glinet_gl-mt6000 reference {'ref': 2, 'ref+sibling': 0}
+23.05.5_mediatek-filogic_bananapi_bpi-r3 reference {'ref': 2, 'ref+sibling': 0}
+23.05.5_x86-64_generic reference {'ref': 2}
+23.05.5_bcm27xx-bcm2711_rpi-4 reference {'ref': 3}
+24.10.8_ath79-generic_tplink_archer-c7-v2 reference {'ref': 0, 'ref+sibling': 0}
+24.10.8_ath79-generic_glinet_gl-ar300m16 reference {'ref': 0, 'ref+sibling': 0}
+24.10.8_ramips-mt7621_xiaomi_mi-router-4a-gigabit reference {'ref': 0, 'ref+sibling': 0}
+24.10.8_ramips-mt7621_ubnt_edgerouter-x reference {'ref': 0, 'ref+sibling': 0}
+24.10.8_mediatek-filogic_glinet_gl-mt6000 reference {'ref': 0, 'ref+sibling': 0}
+24.10.8_mediatek-filogic_bananapi_bpi-r3 reference {'ref': 0, 'ref+sibling': 0}
+24.10.8_x86-64_generic reference {'ref': 2}
+24.10.8_bcm27xx-bcm2711_rpi-4 reference {'ref': 2}
+25.12.6_ath79-generic_tplink_archer-c7-v2 db (apk digests) {}
+25.12.6_ath79-generic_glinet_gl-ar300m16 db (apk digests) {}
+25.12.6_ramips-mt7621_xiaomi_mi-router-4a-gigabit db (apk digests) {}
+25.12.6_ramips-mt7621_ubnt_edgerouter-x db (apk digests) {}
+25.12.6_mediatek-filogic_glinet_gl-mt6000 db (apk digests) {}
+25.12.6_mediatek-filogic_bananapi_bpi-r3 db (apk digests) {}
+25.12.6_x86-64_generic db (apk digests) {}
+25.12.6_bcm27xx-bcm2711_rpi-4 db (apk digests) {}
+{
+ "ref": {
+  "images": 28,
+  "components": 4090,
+  "false_alarms": 28,
+  "automated": 0,
+  "rate": 0.00685,
+  "automated_rate": 0.0,
+  "status": {
+   "verified": 3484,
+   "unconfirmed": 119,
+   "drift": 190,
+   "differs": 20,
+   "meta": 249,
+   "absent": 28
+  },
+  "by_class": {
+   "SBOM-INTEGRITY": 28
+  }
+ },
+ "ref+sibling": {
+  "images": 24,
+  "components": 3441,
+  "false_alarms": 1,
+  "automated": 0,
+  "rate": 0.00029,
+  "automated_rate": 0.0,
+  "status": {
+   "verified": 3220,
+   "unconfirmed": 17,
+   "drift": 2,
+   "differs": 1,
+   "meta": 201,
+   "absent": 0
+  },
+  "by_class": {
+   "SBOM-INTEGRITY": 1
+  }
+ },
+ "db_apk": {
+  "images": 8,
+  "components": 1307,
+  "false_alarms": 0
+ }
+}
